@@ -34,12 +34,34 @@ const toSecs = (text) => (text && /^\d+(:\d+)+$/.test(text) ? text.split(':').re
 export function videosFrom(data) {
   return collect(data, 'lockupViewModel')
     .filter((l) => /^[\w-]{11}$/.test(l.contentId || '') && (!l.contentType || l.contentType.endsWith('VIDEO')))
-    .map((l) => ({
-      id: l.contentId,
-      secs: toSecs(collect(l.contentImage, 'thumbnailBadgeViewModel')[0]?.text),
-      short: false,
-      raw: l.metadata?.lockupMetadataViewModel?.title?.content || '',
-    }));
+    .map((l) => {
+      const parts = collect(l.metadata, 'metadataParts').flat().map((p) => p?.text?.content || '');
+      return {
+        id: l.contentId,
+        secs: toSecs(collect(l.contentImage, 'thumbnailBadgeViewModel')[0]?.text),
+        short: false,
+        ago: parts.find((p) => /ago$/.test(p)) || '',
+        raw: l.metadata?.lockupMetadataViewModel?.title?.content || '',
+      };
+    });
+}
+
+const DAYS = { min: 0, minute: 0, h: 0, hour: 0, d: 1, day: 1, w: 7, week: 7, mo: 30, month: 30, y: 365, year: 365 };
+/** '2d ago', 'Streamed 3 days ago', '1mo ago' -> an approximate ISO date. */
+export function approxDate(ago, now = new Date()) {
+  const m = String(ago).match(/(\d+)\s*(min|minute|h|hour|d|day|w|week|mo|month|y|year)s?\s+ago/i);
+  if (!m) return null;
+  const unit = m[2].toLowerCase();
+  const hours = unit.startsWith('h') ? Number(m[1]) : 0;
+  const date = new Date(now.getTime() - (Number(m[1]) * DAYS[unit] * 24 + hours) * 3600 * 1000);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Exact upload dates from the channel's public feed (the newest 15 uploads). */
+export function feedDates(xml) {
+  const map = new Map();
+  for (const [, id, date] of String(xml).matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[\s\S]*?<published>(\d{4}-\d{2}-\d{2})/g)) map.set(id, date);
+  return map;
 }
 
 export function shortsFrom(data) {
@@ -81,26 +103,36 @@ async function main() {
   const known = new Map();
   try { for (const v of JSON.parse(await readFile(OUT, 'utf8')).videos) known.set(v.id, v); } catch { /* first run */ }
 
-  const [videosPage, shortsPage] = await Promise.all([
-    get(`https://www.youtube.com/channel/${CHANNEL}/videos`),
-    get(`https://www.youtube.com/channel/${CHANNEL}/shorts`),
+  // YouTube sometimes answers with an empty page; try each tab twice.
+  const tab = async (name, read) => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const list = read(readInitialData(await get(`https://www.youtube.com/channel/${CHANNEL}/${name}`).catch(() => '')) || {});
+      if (list.length) return list.slice(0, PER_TAB);
+    }
+    return [];
+  };
+  const [videoList, shortList, feed] = await Promise.all([
+    tab('videos', videosFrom),
+    tab('shorts', shortsFrom),
+    get(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL}`).catch(() => ''),
   ]);
-  const found = [
-    ...videosFrom(readInitialData(videosPage)).slice(0, PER_TAB),
-    ...shortsFrom(readInitialData(shortsPage)).slice(0, PER_TAB),
-  ];
+  const found = [...videoList, ...shortList];
   if (!found.length) throw new Error('YouTube returned no videos (page layout may have changed)');
+  const dates = feedDates(feed);
 
+  // Date sources, best first: the feed, the video's own page, then "2d ago" on the Videos tab.
   const videos = await Promise.all(found.map(async (v) => {
     if (known.has(v.id)) return known.get(v.id);
-    const date = publishDate(await get(`https://www.youtube.com/watch?v=${v.id}`).catch(() => ''));
+    const date = dates.get(v.id)
+      || publishDate(await get(`https://www.youtube.com/watch?v=${v.id}`).catch(() => ''))
+      || approxDate(v.ago);
     if (!date) return null;
     const title = cleanTitle(v.raw);
     return { id: v.id, date, secs: v.secs, short: v.short, cat: classify(v.raw), title: [title, title] };
   }));
   const list = videos.filter(Boolean);
   await writeFile(OUT, JSON.stringify({ fetchedAt: new Date().toISOString(), videos: list }, null, 1));
-  console.log(`Saved ${list.length} recent videos to ${OUT}`);
+  console.log(`Saved ${list.length} of ${found.length} recent videos (feed gave ${dates.size} dates) to ${OUT}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
