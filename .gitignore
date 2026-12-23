@@ -1,0 +1,7 @@
+# Full-size originals and internal notes stay on the office computer
+AMR Photos/
+docs/
+.claude/
+
+# Built by the publish workflow
+site/
