@@ -1,13 +1,14 @@
 import office from '../../content/office.mjs';
 import { t, option, picture } from '../helpers.mjs';
-import { pageHead, hoursText } from '../layout.mjs';
+import { helpNav, pageHead, hoursText } from '../layout.mjs';
 import { field, nameField, phoneField, mandalField, villageField, ticketDialog, officeData } from './parts.mjs';
 
 const radio = (name, value, pair, checked) =>
   `<label class="choice"><input type="radio" name="${name}" value="${value}"${checked ? ' checked' : ''}><span>${t(pair)}</span></label>`;
 
 const body = `
-${pageHead(['Book an office appointment', 'కార్యాలయ అపాయింట్‌మెంట్ కోరండి'], ['Ask to meet the MLA in Nirmal or Hyderabad. The office calls you to fix the day and time.', 'నిర్మల్‌లో లేదా హైదరాబాద్‌లో ఎమ్మెల్యేను కలవడానికి కోరండి. రోజు, సమయం ఖరారు చేయడానికి కార్యాలయం ఫోన్ చేస్తుంది.'])}
+${pageHead(['Book an office appointment', 'కార్యాలయ అపాయింట్‌మెంట్ కోరండి'], ['Ask to meet Sri Alleti Maheshwar Reddy in Nirmal or Hyderabad. The office calls you to fix the day and time.', 'నిర్మల్‌లో లేదా హైదరాబాద్‌లో ఎమ్మెల్యేను కలవడానికి కోరండి. రోజు, సమయం ఖరారు చేయడానికి కార్యాలయం ఫోన్ చేస్తుంది.'])}
+${helpNav('appointments.html')}
 <div class="wrap split">
   <form class="form" id="appointment-form" novalidate>
     <fieldset>

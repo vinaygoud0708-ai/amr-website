@@ -36,9 +36,9 @@ export default {
   ],
 
   social: [
-    { name: 'Facebook', handle: 'MaheshwarReddyOfficial', url: 'https://www.facebook.com/MaheshwarReddyOfficial/' },
-    { name: 'X', handle: '@maheshreddy_bjp', url: 'https://x.com/maheshreddy_bjp' },
-    { name: 'Instagram', handle: '@alletimaheshwarreddy', url: 'https://www.instagram.com/alletimaheshwarreddy/' },
-    { name: 'YouTube', handle: 'AlletiMaheshwarReddy', url: 'https://www.youtube.com/c/AlletiMaheshwarReddy' },
+    { name: 'Facebook', handle: 'MaheshwarReddyOfficial', url: 'https://www.facebook.com/MaheshwarReddyOfficial/', count: '93K+' },
+    { name: 'X', handle: '@maheshreddy_bjp', url: 'https://x.com/maheshreddy_bjp', count: null },
+    { name: 'Instagram', handle: '@alletimaheshwarreddy', url: 'https://www.instagram.com/alletimaheshwarreddy/', count: null },
+    { name: 'YouTube', handle: 'AlletiMaheshwarReddy', url: 'https://www.youtube.com/@AlletiMaheshwarReddy', count: '12.9K' },
   ],
 };

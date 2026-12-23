@@ -1,29 +1,51 @@
 import office from '../content/office.mjs';
-import { t, attr, esc, icon } from './helpers.mjs';
-
-export const nav = [
-  { file: 'praja-darbar.html', name: ['Praja Darbar', 'ప్రజా దర్బార్'] },
-  { file: 'appointments.html', name: ['Appointments', 'అపాయింట్‌మెంట్లు'] },
-  { file: 'development.html', name: ['Development', 'అభివృద్ధి'] },
-  { file: 'schemes.html', name: ['Schemes', 'పథకాలు'] },
-  { file: 'trust.html', name: ['Trust', 'ట్రస్ట్'] },
-  { file: 'media.html', name: ['Media', 'మీడియా'] },
-  { file: 'contact.html', name: ['Contact', 'సంప్రదించండి'] },
-];
+import { news } from '../content/news.mjs';
+import { role } from '../content/leader.mjs';
+import { t, attr, esc, icon, dateText } from './helpers.mjs';
+import { playerDialog } from './video-ui.mjs';
 
 export const NAME = ['Alleti Maheshwar Reddy', 'ఏలేటి మహేశ్వర్ రెడ్డి'];
 
+export const nav = [
+  { file: 'assembly.html', name: ['Assembly', 'అసెంబ్లీ'] },
+  { file: 'campaigns.html', name: ['Across Telangana', 'రాష్ట్రవ్యాప్తంగా'] },
+  { file: 'videos.html', name: ['Videos', 'వీడియోలు'] },
+  { file: 'media.html', name: ['News', 'వార్తలు'] },
+  { file: 'development.html', name: ['Nirmal', 'నిర్మల్'] },
+  { file: 'praja-darbar.html', name: ['Help desk', 'సహాయ కేంద్రం'], also: ['appointments.html', 'schemes.html'] },
+  { file: 'contact.html', name: ['Contact', 'సంప్రదించండి'] },
+];
+
+const HELP = [
+  { file: 'praja-darbar.html', name: ['Register a grievance', 'ఫిర్యాదు నమోదు'] },
+  { file: 'appointments.html', name: ['Book an appointment', 'అపాయింట్‌మెంట్'] },
+  { file: 'schemes.html', name: ['Schemes and CMRF', 'పథకాలు, సీఎంఆర్‌ఎఫ్'] },
+];
+const FORM_PAGES = ['praja-darbar.html', 'appointments.html'];
+
 const ext = 'target="_blank" rel="noopener"';
+const isCurrent = (n, file) => n.file === file || (n.also || []).includes(file);
+
+/** Latest statements, scrolling under the header. The copy is for the seamless loop and is hidden from screen readers. */
+const ticker = () => {
+  const items = news.filter((n) => n.topic !== 'nirmal').slice(0, 8);
+  const list = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${items.map((n) => `<li><a href="${n.url}" ${ext}${hidden ? ' tabindex="-1"' : ''}>${t(n.title)}<span class="ticker-src">${esc(n.source)}</span></a></li>`).join('')}</ul>`;
+  return `
+<div class="ticker" role="region" ${attr('aria-label', ['Latest statements', 'తాజా ప్రకటనలు'])}>
+  <p class="ticker-label">${t('Latest', 'తాజా')}</p>
+  <div class="ticker-window"><div class="ticker-track">${list(false)}${list(true)}</div></div>
+</div>`;
+};
 
 const header = (current) => `
 <a class="skip" href="#main">${t('Skip to main content', 'ప్రధాన విషయానికి వెళ్లండి')}</a>
 <div class="topbar">
   <div class="wrap topbar-in">
-    <p class="topbar-title">${t('Office of Sri Alleti Maheshwar Reddy | MLA – Nirmal | BJLP Floor Leader, Telangana', 'శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి కార్యాలయం | ఎమ్మెల్యే – నిర్మల్ | బీజేఎల్పీ నేత, తెలంగాణ')}</p>
+    <p class="topbar-title">${t(`Sri ${NAME[0]} | ${role[0]} | MLA, Nirmal`, `శ్రీ ${NAME[1]} | ${role[1]} | ఎమ్మెల్యే, నిర్మల్`)}</p>
     <a class="topbar-phone" href="tel:${office.helpline.tel}">${icon('phone')}<span class="topbar-phone-label">${t('Helpline', 'హెల్ప్‌లైన్')}</span> ${office.helpline.display}</a>
     <div class="lang" role="group" ${attr('aria-label', ['Language', 'భాష'])}>
-      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
-      <button type="button" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
+      <button type="button" data-lang="te" lang="te" aria-pressed="true">తెలుగు</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
     </div>
   </div>
 </div>
@@ -31,16 +53,19 @@ const header = (current) => `
   <div class="wrap header-in">
     <a class="brand" href="index.html"${current === 'index.html' ? ' aria-current="page"' : ''}>
       <span class="brand-mark" aria-hidden="true"></span>
-      <span><span class="brand-name">${t(NAME)}</span><span class="brand-role">${t('MLA, Nirmal', 'ఎమ్మెల్యే, నిర్మల్')}</span></span>
+      <span><span class="brand-name">${t(NAME)}</span><span class="brand-role">${t('BJP Floor Leader, Telangana', 'బీజేపీ శాసనసభాపక్ష నేత')}</span></span>
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">
       <span class="when-closed">${icon('menu')}${t('Menu', 'మెనూ')}</span><span class="when-open">${icon('close')}${t('Close', 'మూసివేయి')}</span>
     </button>
     <nav class="nav" id="nav" ${attr('aria-label', ['Main', 'ప్రధాన'])}>
-      <ul>${nav.map((n) => `<li><a href="${n.file}"${n.file === current ? ' aria-current="page"' : ''}>${t(n.name)}</a></li>`).join('')}</ul>
+      <ul>${nav.map((n) => `<li><a href="${n.file}"${isCurrent(n, current) ? ' aria-current="page"' : ''}>${t(n.name)}</a></li>`).join('')}</ul>
     </nav>
   </div>
-</header>`;
+</header>
+${FORM_PAGES.includes(current) ? '' : ticker()}`;
+
+const followLinks = () => office.social.map((s) => `<li><a href="${s.url}" ${ext}><b>${s.name}</b>${s.count ? ` <span>${esc(s.count)}</span>` : ''}</a></li>`).join('');
 
 const footer = (current) => `
 <footer class="footer">
@@ -56,20 +81,18 @@ const footer = (current) => `
     </div>
     <div>
       <h2>${t('On this website', 'ఈ వెబ్‌సైట్‌లో')}</h2>
-      <ul>${nav.map((n) => `<li><a href="${n.file}">${t(n.name)}</a></li>`).join('')}</ul>
+      <ul>${nav.filter((n) => n.file !== 'praja-darbar.html').map((n) => `<li><a href="${n.file}">${t(n.name)}</a></li>`).join('')}<li><a href="trust.html">${t('Maheshwara Trust', 'మహేశ్వర ట్రస్ట్')}</a></li></ul>
     </div>
     <div>
-      <h2>${t('Government websites', 'ప్రభుత్వ వెబ్‌సైట్లు')}</h2>
-      <ul>
-        <li><a href="https://nirmal.telangana.gov.in/" ${ext}>${t('Nirmal district', 'నిర్మల్ జిల్లా')}</a></li>
-        <li><a href="https://www.telangana.gov.in/" ${ext}>${t('Telangana state portal', 'తెలంగాణ రాష్ట్ర పోర్టల్')}</a></li>
+      <h2>${t('Help desk', 'సహాయ కేంద్రం')}</h2>
+      <ul>${HELP.map((h) => `<li><a href="${h.file}">${t(h.name)}</a></li>`).join('')}
+        <li><a href="https://cmrf.telangana.gov.in/" ${ext}>${t('CM Relief Fund website', 'సీఎం సహాయ నిధి వెబ్‌సైట్')}</a></li>
         <li><a href="https://bhubharati.telangana.gov.in/" ${ext}>${t('Bhu Bharati land records', 'భూభారతి భూ రికార్డులు')}</a></li>
-        <li><a href="https://cmrf.telangana.gov.in/" ${ext}>${t('CM Relief Fund', 'ముఖ్యమంత్రి సహాయ నిధి')}</a></li>
       </ul>
     </div>
     <div>
-      <h2>${t('Follow', 'సోషల్ మీడియా')}</h2>
-      <ul>${office.social.map((s) => `<li><a href="${s.url}" ${ext}>${s.name}</a></li>`).join('')}</ul>
+      <h2>${t('Follow', 'ఫాలో అవ్వండి')}</h2>
+      <ul class="footer-follow">${followLinks()}</ul>
     </div>
   </div>
   <div class="wrap footer-end">
@@ -77,18 +100,25 @@ const footer = (current) => `
     <p>${t('© 2026 Office of Sri Alleti Maheshwar Reddy', '© 2026 శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి కార్యాలయం')}</p>
   </div>
 </footer>
-${['praja-darbar.html', 'appointments.html'].includes(current) ? '' : `
-<div class="phonebar">
-  <a href="tel:${office.helpline.tel}">${icon('phone')}${t('Call helpline', 'ఫోన్ చేయండి')}</a>
-  <a class="phonebar-main" href="praja-darbar.html">${t('Register a grievance', 'ఫిర్యాదు చేయండి')}</a>
-</div>`}`;
+${FORM_PAGES.includes(current) ? '' : `
+<nav class="phonebar" ${attr('aria-label', ['Quick links', 'త్వరిత లింకులు'])}>
+  <a href="tel:${office.helpline.tel}">${icon('phone')}${t('Call', 'ఫోన్')}</a>
+  <a href="videos.html">${icon('play')}${t('Videos', 'వీడియోలు')}</a>
+  <a class="phonebar-main" href="praja-darbar.html">${t('Help desk', 'సహాయ కేంద్రం')}</a>
+</nav>`}`;
 
 /** Title block used by every page except home. */
-export const pageHead = (title, intro) => `
-<div class="pagehead"><div class="wrap">
+export const pageHead = (title, intro, { dark = false } = {}) => `
+<div class="pagehead${dark ? ' pagehead-dark' : ''}"><div class="wrap">
   <h1>${t(title)}</h1>
   <p class="lead">${t(intro)}</p>
 </div></div>`;
+
+/** Tabs across the three help desk pages. */
+export const helpNav = (current) => `
+<nav class="helpnav" ${attr('aria-label', ['Help desk', 'సహాయ కేంద్రం'])}><div class="wrap"><ul>
+  ${HELP.map((h) => `<li><a href="${h.file}"${h.file === current ? ' aria-current="page"' : ''}>${t(h.name)}</a></li>`).join('')}
+</ul></div></nav>`;
 
 export const mapFrame = () => `
 <div class="map">
@@ -101,28 +131,31 @@ export const hoursText = () =>
     ? t(office.visitingHours)
     : t('To be confirmed. Please call before you travel.', 'త్వరలో తెలియజేస్తాం. బయలుదేరే ముందు ఫోన్ చేయండి.');
 
+/** A dated link to a news report. */
+export const newsItem = (n) => `<li><time datetime="${n.date}">${t(dateText(n.date))}</time><a href="${n.url}" ${ext}>${t(n.title)}</a><span>${esc(n.source)}</span></li>`;
+
 export const page = ({ file, title, description, body, scripts = [] }) => {
-  const fullTitle = file === 'index.html' ? title : [`${title[0]} | ${NAME[0]}, MLA Nirmal`, `${title[1]} | ${NAME[1]}, నిర్మల్ ఎమ్మెల్యే`];
+  const fullTitle = file === 'index.html' ? title : [`${title[0]} | ${NAME[0]}, BJP Floor Leader`, `${title[1]} | ${NAME[1]}, బీజేపీ పక్ష నేత`];
   const base = office.siteUrl ? office.siteUrl.replace(/\/$/, '') + '/' : '';
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en-text="${esc(fullTitle[0])}" data-te-text="${esc(fullTitle[1])}">${esc(fullTitle[0])}</title>
+<title data-en-text="${esc(fullTitle[0])}" data-te-text="${esc(fullTitle[1])}">${esc(fullTitle[1])}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0F2747">
+<meta name="theme-color" content="#0A1C35">
 <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(fullTitle[0])}">
+<meta property="og:title" content="${esc(`${fullTitle[1]} | ${fullTitle[0]}`)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${base}img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 ${base ? `<link rel="canonical" href="${base}${file === 'index.html' ? '' : file}">` : ''}
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('amr-lang');if(l==='te')document.documentElement.lang='te'}catch(e){}</script>
+<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('amr-lang');if(l==='en')document.documentElement.lang='en'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -131,6 +164,7 @@ ${header(file)}
 ${body}
 </main>
 ${footer(file)}
+${playerDialog()}
 <script src="js/core.js"></script>
 <script src="js/site.js"></script>
 ${scripts.map((s) => `<script src="js/${s}"></script>`).join('\n')}

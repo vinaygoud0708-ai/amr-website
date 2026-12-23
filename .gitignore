@@ -5,3 +5,6 @@ docs/
 
 # Built by the publish workflow
 site/
+
+# Written by tools/videos.mjs on every publish
+content/latest-videos.json

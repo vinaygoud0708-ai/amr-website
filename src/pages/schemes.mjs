@@ -1,7 +1,7 @@
 import schemes, { cmrf } from '../../content/schemes.mjs';
 import office from '../../content/office.mjs';
 import { t, attr, icon } from '../helpers.mjs';
-import { pageHead } from '../layout.mjs';
+import { helpNav, pageHead } from '../layout.mjs';
 
 const link = (l) => `<a class="button" href="${l.url}" target="_blank" rel="noopener">${t(l.label)}${icon('external')}</a>`;
 
@@ -27,6 +27,7 @@ const section = (s) => `
 
 const body = `
 ${pageHead(['Government schemes and CMRF help', 'ప్రభుత్వ పథకాలు, సీఎంఆర్‌ఎఫ్ సహాయం'], ['What each scheme gives, who can apply and which papers to take. Applying is free.', 'ప్రతి పథకంలో ఏం లభిస్తుంది, ఎవరు అర్హులు, ఏ పత్రాలు కావాలి. దరఖాస్తుకు ఎలాంటి రుసుము లేదు.'])}
+${helpNav('schemes.html')}
 <div class="wrap guide">
   <nav class="guide-nav" ${attr('aria-label', ['Schemes', 'పథకాలు'])}>
     <ul>

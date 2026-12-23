@@ -1,10 +1,11 @@
 import { departments } from '../../content/lists.mjs';
 import { t, option } from '../helpers.mjs';
-import { pageHead } from '../layout.mjs';
+import { helpNav, pageHead } from '../layout.mjs';
 import { field, nameField, phoneField, mandalField, villageField, ticketDialog, trackForm, officeData } from './parts.mjs';
 
 const body = `
-${pageHead(['Praja Darbar: register a grievance', 'ప్రజా దర్బార్: ఫిర్యాదు నమోదు'], ['Tell the office about a problem in your village or ward. You get a ticket number to follow it up.', 'మీ గ్రామం లేదా వార్డులోని సమస్యను కార్యాలయానికి తెలియజేయండి. పురోగతి తెలుసుకోవడానికి మీకు టికెట్ నంబర్ వస్తుంది.'])}
+${pageHead(['Help desk: Praja Darbar', 'సహాయ కేంద్రం: ప్రజా దర్బార్'], ['Tell the office about a problem in your village or ward. You get a ticket number to follow it up.', 'మీ గ్రామం లేదా వార్డులోని సమస్యను కార్యాలయానికి తెలియజేయండి. పురోగతి తెలుసుకోవడానికి మీకు టికెట్ నంబర్ వస్తుంది.'])}
+${helpNav('praja-darbar.html')}
 <div class="wrap split">
   <form class="form" id="grievance-form" novalidate>
     <fieldset>

@@ -2,20 +2,27 @@
 
 Live site: https://vinaygoud0708-ai.github.io/amr-website/
 
-A static website in English and Telugu. Every change pushed to `main` is tested, built and published
-to GitHub Pages automatically.
+A static website in Telugu (default) and English. Every change pushed to `main` is tested, built and
+published to GitHub Pages automatically. It also republishes every morning at 7 am to pick up new
+YouTube uploads from his channel.
 
 ## Changing content
 
 | To change | Edit |
 |---|---|
-| Office hours, phone numbers, address, social accounts | `content/office.mjs` |
-| Projects | `content/projects.mjs` |
-| News, press releases, tour photos | `content/news.mjs` |
+| Hero text, headline numbers, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
+| Hand-picked videos and their titles | `content/videos.mjs` |
+| News reports (the ticker shows the newest) | `content/news.mjs` |
+| Office hours, phone numbers, address, social accounts and follower counts | `content/office.mjs` |
+| Nirmal works | `content/projects.mjs` |
 | Schemes and CMRF | `content/schemes.mjs` |
 | Mandals and departments | `content/lists.mjs` |
 
 Text is written as `['English', 'Telugu']`. The build stops if the Telugu is missing.
+
+Every news item and claim should link to a published source. New YouTube uploads appear on the Videos
+page automatically with their YouTube title; to show one on the home page with a proper title in both
+languages, add it to `content/videos.mjs`.
 
 ## How complaints reach the office
 

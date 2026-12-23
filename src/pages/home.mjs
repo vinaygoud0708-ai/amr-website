@@ -1,117 +1,140 @@
 import office from '../../content/office.mjs';
-import projects, { statuses } from '../../content/projects.mjs';
+import projects from '../../content/projects.mjs';
 import { news } from '../../content/news.mjs';
-import { mandals, departments } from '../../content/lists.mjs';
+import { role, hero, numbers, topics, journey, campaigns } from '../../content/leader.mjs';
+import { channel } from '../../content/videos.mjs';
 import { t, attr, icon, picture, dateText } from '../helpers.mjs';
-import { mapFrame, hoursText } from '../layout.mjs';
-import { trackForm } from './parts.mjs';
+import { videos, rail, playButton, length } from '../video-ui.mjs';
 
-const byDate = [...projects].sort((a, b) => b.date.localeCompare(a.date));
-const inMandal = (id) => byDate.filter((p) => p.mandals.includes(id));
-const wide = byDate.filter((p) => p.mandals.includes('all'));
+// The home page shows only categorised videos; uncategorised new uploads stay on the Videos page.
+const shown = videos.filter((v) => v.cat !== 'other');
+const landscape = shown.filter((v) => !v.short);
+const featured = landscape.find((v) => v.cat === 'assembly');
+const upNext = landscape.filter((v) => v !== featured).slice(0, 4);
+const stateNews = news.filter((n) => n.topic !== 'nirmal');
+const ext = 'target="_blank" rel="noopener"';
 
-const workItem = (p) => `
-<li class="work-line">
-  <span class="status status-${p.status}">${t(statuses[p.status])}</span>
-  <span class="work-line-title">${t(p.title)}</span>
-  <span class="work-line-meta">${t(p.place)}${p.amount ? `<b>${t(p.amount, p.amountTe)}</b>` : ''}</span>
-</li>`;
-
-const panel = (m, i) => {
-  const own = inMandal(m.id);
+const topicRow = ([key, topic]) => {
+  const items = stateNews.filter((n) => n.topic === key).slice(0, 2);
+  const events = items.length ? [] : campaigns.filter((c) => c.topic === key).slice(0, 2);
+  const clip = shown.find((v) => v.topic === key);
   return `
-<div class="mandal-panel" id="works-${m.id}" role="tabpanel" aria-labelledby="tab-${m.id}"${i ? ' hidden' : ''}>
-  <h3>${t(m.name)}</h3>
-  ${own.length ? `<ul>${own.slice(0, 4).map(workItem).join('')}</ul>` : `<p class="mandal-empty">${t(`No reported works listed for ${m.name[0]} yet. Tell the office what your village needs.`, `${m.name[1]} మండలంలో నమోదైన పనులు ఇంకా లేవు. మీ గ్రామానికి ఏం కావాలో కార్యాలయానికి తెలియజేయండి.`)}</p>
-  <p><a class="link-light" href="praja-darbar.html?mandal=${m.id}">${t('Register a grievance', 'ఫిర్యాదు చేయండి')}</a></p>`}
-</div>`;
+<li class="cause" id="cause-${key}">
+  <div class="cause-head">
+    <h3>${t(topic.name)}</h3>
+    <p>${t(topic.line)}</p>
+  </div>
+  <ul class="cause-news">
+    ${items.map((n) => `<li><a href="${n.url}" ${ext}>${t(n.title)}</a><span><time datetime="${n.date}">${t(dateText(n.date))}</time>, ${n.source}</span></li>`).join('')}
+    ${events.map((c) => `<li><a href="campaigns.html#topic-${key}">${t(c.name)}</a><span><time datetime="${c.date}">${t(dateText(c.date))}</time></span></li>`).join('')}
+  </ul>
+  ${clip ? `<div class="cause-clip">${playButton(clip)}</div>` : ''}
+</li>`;
 };
+
+const counts = { completed: 0, ongoing: 0, proposed: 0 };
+projects.forEach((p) => { counts[p.status]++; });
 
 const body = `
 <section class="hero">
   <div class="hero-text">
-    <h1>${t('Namaste. How can the MLA’s office help you?', 'నమస్కారం. ఎమ్మెల్యే కార్యాలయం మీకు ఎలా సహాయపడగలదు?')}</h1>
-    <p class="lead">${t('Welcome to the office of Sri Alleti Maheshwar Reddy, MLA for Nirmal. People from all eight mandals can report a problem, ask for a meeting or get help with a government scheme here.', 'నిర్మల్ ఎమ్మెల్యే శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి కార్యాలయానికి స్వాగతం. ఎనిమిది మండలాల ప్రజలు ఇక్కడ సమస్యలు తెలపవచ్చు, సమావేశం కోరవచ్చు, ప్రభుత్వ పథకాలపై సహాయం పొందవచ్చు.')}</p>
+    <p class="hero-role">${t(role)}<span>${t('MLA, Nirmal', 'ఎమ్మెల్యే, నిర్మల్')}</span></p>
+    <h1>${t(hero.headline)}</h1>
+    <p class="lead">${t(hero.lead)}</p>
     <div class="actions">
-      <a class="button button-main" href="praja-darbar.html">${t('Register a grievance', 'ఫిర్యాదు నమోదు చేయండి')}</a>
-      <a class="button" href="appointments.html">${t('Book office appointment', 'అపాయింట్‌మెంట్ కోరండి')}</a>
+      <a class="button button-main" href="#watch">${icon('play')}${t('Watch his speeches', 'ప్రసంగాలు చూడండి')}</a>
+      <a class="button button-light" href="${channel.url}?sub_confirmation=1" ${ext}>${t('Subscribe on YouTube', 'యూట్యూబ్‌లో సబ్‌స్క్రైబ్ చేయండి')}</a>
     </div>
-    <dl class="hero-office">
-      <div><dt>${t('Camp office', 'క్యాంపు కార్యాలయం')}</dt><dd>${t('Gajulpet, Nirmal', 'గాజులపేట, నిర్మల్')}</dd></div>
-      <div><dt>${t('Visiting hours', 'సందర్శన వేళలు')}</dt><dd>${hoursText()}</dd></div>
-    </dl>
   </div>
   <div class="weave-v" aria-hidden="true"></div>
-  <div class="hero-photo">${picture({ name: 'hero', widths: [640, 960, 1400], jpg: 960, ratio: [1400, 1400], sizes: '(max-width: 767px) 100vw, 48vw', eager: true, alt: ['Sri Alleti Maheshwar Reddy greeting with folded hands', 'చేతులు జోడించి నమస్కరిస్తున్న శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'], phone: { name: 'hero-phone', widths: [480, 750, 1080], ratio: [1080, 844] } })}</div>
+  <div class="hero-photo">${picture({ name: 'leader', widths: [640, 960, 1400], jpg: 960, ratio: [1400, 1435], sizes: '(max-width: 767px) 100vw, 46vw', eager: true, alt: ['Sri Alleti Maheshwar Reddy wearing a saffron kanduva', 'కాషాయ కండువాతో శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'], phone: { name: 'leader-phone', widths: [480, 750, 1080], ratio: [1080, 749] } })}</div>
 </section>
 
-<section class="track-strip" aria-labelledby="track-title"><div class="wrap track-strip-in">
-  <h2 id="track-title">${t('Already have a ticket number?', 'మీ దగ్గర టికెట్ నంబర్ ఉందా?')}</h2>
-  ${trackForm()}
-</div></section>
-
-<section class="section"><div class="wrap">
-  <h2>${t('What is the problem about?', 'సమస్య దేనికి సంబంధించినది?')}</h2>
-  <p class="section-intro">${t('Choose a department to start your complaint.', 'ఫిర్యాదు ప్రారంభించడానికి శాఖను ఎంచుకోండి.')}</p>
-  <ul class="dept-list">
-    ${departments.map((d) => `<li><a href="praja-darbar.html?dept=${d.id}">${icon(d.icon)}<span><b>${t(d.name)}</b><span>${t(d.examples)}</span></span></a></li>`).join('')}
-  </ul>
-</div></section>
-
-<section class="section section-navy"><div class="wrap">
-  <h2>${t('Works in your mandal', 'మీ మండలంలో పనులు')}</h2>
-  <div class="mandals">
-    <div class="mandal-tabs" role="tablist" ${attr('aria-label', ['Mandals', 'మండలాలు'])}>
-      ${mandals.map((m, i) => `<button type="button" role="tab" id="tab-${m.id}" aria-controls="works-${m.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${t(m.name)}<span class="count">${inMandal(m.id).length}</span></button>`).join('')}
+<section class="watch" id="watch" aria-labelledby="watch-title">
+  <div class="wrap">
+    <div class="watch-head">
+      <h2 id="watch-title">${t('Watch', 'చూడండి')}</h2>
+      <p>${t('From the floor of the Assembly, the yatras and the press room.', 'అసెంబ్లీ నుంచి, యాత్రల నుంచి, ప్రెస్ మీట్ల నుంచి.')}</p>
     </div>
-    <div class="mandal-panels">
-      ${mandals.map(panel).join('')}
-      <div class="mandal-wide">
-        <h3>${t('Across the constituency', 'నియోజకవర్గం అంతటా')}</h3>
-        <ul>${wide.map(workItem).join('')}</ul>
+    <div class="feature">
+      <div class="feature-main">
+        ${playButton(featured, { big: true, eager: true })}
+        <p class="feature-kicker">${t('Latest speech in the Assembly', 'అసెంబ్లీలో తాజా ప్రసంగం')}</p>
+        <h3>${t(featured.title)}</h3>
+        <p class="vmeta"><time datetime="${featured.date}">${t(dateText(featured.date))}</time>${featured.secs ? `, ${length(featured.secs)}` : ''}</p>
       </div>
+      <ol class="up-next" ${attr('aria-label', ['More videos', 'మరిన్ని వీడియోలు'])}>
+        ${upNext.map((v) => `<li>${playButton(v)}<div><p class="vtitle">${t(v.title)}</p><p class="vmeta"><time datetime="${v.date}">${t(dateText(v.date))}</time></p></div></li>`).join('')}
+      </ol>
+    </div>
+    ${rail({ id: 'rail-shorts', title: ['Short clips', 'షార్ట్స్'], list: shown.filter((v) => v.short).slice(0, 16), more: 'videos.html#shorts', dark: true })}
+    ${rail({ id: 'rail-assembly', title: ['Speeches in the Assembly', 'అసెంబ్లీ ప్రసంగాలు'], list: landscape.filter((v) => v.cat === 'assembly').slice(0, 12), more: 'assembly.html', dark: true })}
+    ${rail({ id: 'rail-ground', title: ['Yatras and protests', 'యాత్రలు, పోరాటాలు'], list: landscape.filter((v) => v.cat === 'ground').slice(0, 12), more: 'campaigns.html', dark: true })}
+    <p class="watch-more"><a class="button button-light" href="videos.html">${t('All videos', 'అన్ని వీడియోలు')}</a> <a href="${channel.url}" ${ext}>${t(`${channel.videos} videos on his YouTube channel`, `ఆయన యూట్యూబ్ ఛానల్‌లో ${channel.videos} వీడియోలు`)}</a></p>
+  </div>
+</section>
+
+<section class="numbers" ${attr('aria-label', ['In numbers', 'అంకెల్లో'])}>
+  <div class="wrap"><ul>
+    ${numbers.map((n) => `<li><b>${n.value}</b><span>${t(n.label)}</span><small>${t(n.note)}</small></li>`).join('')}
+  </ul></div>
+</section>
+
+<section class="section" aria-labelledby="causes-title"><div class="wrap">
+  <div class="heading-row"><h2 id="causes-title">${t('Fighting for Telangana', 'తెలంగాణ కోసం పోరాటం')}</h2><a href="campaigns.html">${t('All campaigns', 'అన్ని పోరాటాలు')}</a></div>
+  <ul class="causes">${Object.entries(topics).map(topicRow).join('')}</ul>
+</div></section>
+
+<section class="section section-soft" aria-labelledby="press-title"><div class="wrap">
+  <div class="heading-row"><h2 id="press-title">${t('In the news', 'వార్తల్లో')}</h2><a href="media.html">${t('All news', 'అన్ని వార్తలు')}</a></div>
+  <ul class="press-wall">
+    ${stateNews.slice(0, 6).map((n) => `<li><a href="${n.url}" ${ext}><span class="press-src">${n.source}</span><span class="press-head">${t(n.title)}</span><time datetime="${n.date}">${t(dateText(n.date))}</time></a></li>`).join('')}
+  </ul>
+  <p class="outlets">${t('Reported by', 'ప్రచురించినవి')} <span>${[...new Set(stateNews.map((n) => n.source))].join('</span><span>')}</span></p>
+</div></section>
+
+<section class="section" aria-labelledby="journey-title"><div class="wrap">
+  <h2 id="journey-title">${t('The journey', 'ప్రయాణం')}</h2>
+  <ol class="journey">${journey.map((j) => `<li><b>${j.year}</b><p>${t(j.text)}</p></li>`).join('')}</ol>
+  <p class="journey-note">${t('Born in Nirmal. His grandfather, A. Rajeshwar Reddy, was a freedom fighter and the town’s first municipal chairman.', 'నిర్మల్‌లో జన్మించారు. తాత ఎ. రాజేశ్వర్ రెడ్డి స్వాతంత్ర్య సమరయోధులు, నిర్మల్ తొలి మున్సిపల్ చైర్మన్.')}</p>
+</div></section>
+
+<section class="home-base" aria-labelledby="base-title">
+  <div class="home-base-photo">${picture({ name: 'hero', widths: [640, 960, 1400], jpg: 960, ratio: [1400, 1400], sizes: '(max-width: 767px) 100vw, 45vw', alt: ['Sri Alleti Maheshwar Reddy greeting with folded hands', 'చేతులు జోడించి నమస్కరిస్తున్న శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'] })}</div>
+  <div class="home-base-text">
+    <h2 id="base-title">${t('Namaste, Nirmal', 'నమస్తే నిర్మల్')}</h2>
+    <p class="lead">${t('Nirmal is home. Roads, temples, schools and water works across its eight mandals, each with its news source.', 'నిర్మల్ ఆయన సొంత గడ్డ. ఎనిమిది మండలాల్లో రోడ్లు, దేవాలయాలు, పాఠశాలలు, తాగునీటి పనులు, ప్రతి దానికి వార్తా ఆధారంతో.')}</p>
+    <ul class="base-counts">
+      <li><b>${counts.completed}</b>${t('completed', 'పూర్తయినవి')}</li>
+      <li><b>${counts.ongoing}</b>${t('under way', 'కొనసాగుతున్నవి')}</li>
+      <li><b>${counts.proposed}</b>${t('sanctioned', 'మంజూరైనవి')}</li>
+    </ul>
+    <div class="actions">
+      <a class="button button-main" href="development.html">${t('See works in Nirmal', 'నిర్మల్ పనులు చూడండి')}</a>
+      <a class="button button-light" href="trust.html">${t('Maheshwara Trust', 'మహేశ్వర ట్రస్ట్')}</a>
     </div>
   </div>
-  <p><a class="link-light" href="development.html">${t('See all works and their sources', 'అన్ని పనులు, వాటి ఆధారాలు చూడండి')}</a></p>
-</div></section>
+</section>
 
-<section class="section"><div class="wrap about">
-  <div class="about-photo">${picture({ name: 'about', widths: [480, 800, 1200], jpg: 800, ratio: [1200, 1534], sizes: '(max-width: 767px) 90vw, 38vw', alt: ['Sri Alleti Maheshwar Reddy wearing an orange kanduva', 'కాషాయ కండువాతో శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'] })}</div>
-  <div>
-    <h2>${t('About the MLA', 'ఎమ్మెల్యే గురించి')}</h2>
-    <p class="lead">${t('Sri Alleti Maheshwar Reddy represents Nirmal in the Telangana Legislative Assembly and leads the BJP’s members there.', 'శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి తెలంగాణ శాసనసభలో నిర్మల్‌కు ప్రాతినిధ్యం వహిస్తున్నారు. సభలో బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తున్నారు.')}</p>
-    <p>${t('He was born in Nirmal. His grandfather, A. Rajeshwar Reddy, was a freedom fighter and the town’s first municipal chairman. He studied at St. Paul’s High School, took a BA from Osmania University and a postgraduate diploma in business management.', 'ఆయన నిర్మల్‌లో జన్మించారు. తాత ఎ. రాజేశ్వర్ రెడ్డి స్వాతంత్ర్య సమరయోధులు, నిర్మల్ తొలి మున్సిపల్ చైర్మన్. సెయింట్ పాల్స్ హైస్కూల్‌లో చదివి, ఉస్మానియా విశ్వవిద్యాలయం నుంచి బీఏ, బిజినెస్ మేనేజ్‌మెంట్‌లో పీజీ డిప్లొమా పొందారు.')}</p>
-    <ol class="years">
-      <li><b>2006</b><span>${t('Founds the Maheshwara Trust for students in the Nirmal region.', 'నిర్మల్ ప్రాంత విద్యార్థుల కోసం మహేశ్వర ట్రస్ట్ స్థాపన.')}</span></li>
-      <li><b>2009</b><span>${t('First elected as MLA for Nirmal.', 'తొలిసారి నిర్మల్ ఎమ్మెల్యేగా ఎన్నిక.')}</span></li>
-      <li><b>2023</b><span>${t('Joins the BJP and is elected from Nirmal with 1,06,400 votes, 54% of those polled.', 'బీజేపీలో చేరిక. 1,06,400 ఓట్లతో (పోలైన ఓట్లలో 54%) నిర్మల్ నుంచి ఎన్నిక.')}</span></li>
-      <li><b>2024</b><span>${t('Appointed BJP floor leader in the Telangana Legislative Assembly.', 'తెలంగాణ శాసనసభలో బీజేపీ పక్ష నేతగా నియామకం.')}</span></li>
-    </ol>
-  </div>
-</div></section>
-
-<section class="section section-soft"><div class="wrap">
-  <div class="heading-row"><h2>${t('Latest updates', 'తాజా సమాచారం')}</h2><a href="media.html">${t('All updates and photos', 'అన్ని వార్తలు, ఫొటోలు')}</a></div>
-  <ul class="news">
-    ${news.slice(0, 4).map((n) => `<li><time datetime="${n.date}">${t(dateText(n.date))}</time><a href="${n.url}" target="_blank" rel="noopener">${t(n.title)}</a><span>${n.source}</span></li>`).join('')}
+<section class="section" aria-labelledby="help-title"><div class="wrap">
+  <h2 id="help-title">${t('Need help from the office?', 'కార్యాలయం నుంచి సహాయం కావాలా?')}</h2>
+  <ul class="help-strip">
+    <li><a href="praja-darbar.html"><b>${t('Register a grievance', 'ఫిర్యాదు నమోదు')}</b><span>${t('Roads, water, power, pensions, land and more. You get a ticket number.', 'రోడ్లు, నీరు, విద్యుత్, పింఛన్లు, భూమి ఇంకా ఇతర సమస్యలు. టికెట్ నంబర్ వస్తుంది.')}</span></a></li>
+    <li><a href="appointments.html"><b>${t('Book an appointment', 'అపాయింట్‌మెంట్ కోరండి')}</b><span>${t('Meet him in Nirmal or Hyderabad.', 'నిర్మల్‌లో లేదా హైదరాబాద్‌లో కలవండి.')}</span></a></li>
+    <li><a href="schemes.html"><b>${t('Schemes and CMRF', 'పథకాలు, సీఎంఆర్‌ఎఫ్')}</b><span>${t('Who can apply, which papers to take, where to apply.', 'ఎవరు అర్హులు, ఏ పత్రాలు, ఎక్కడ దరఖాస్తు.')}</span></a></li>
+    <li><a href="tel:${office.helpline.tel}"><b>${office.helpline.display}</b><span>${t('Call or WhatsApp the helpline.', 'హెల్ప్‌లైన్‌కు ఫోన్ లేదా వాట్సాప్ చేయండి.')}</span></a></li>
   </ul>
 </div></section>
 
-<section class="section"><div class="wrap visit">
-  <div>
-    <h2>${t('Visit the camp office', 'క్యాంపు కార్యాలయానికి రండి')}</h2>
-    <address>${t(office.offices.nirmal.address)}</address>
-    <p><b>${t('Visiting hours', 'సందర్శన వేళలు')}</b><br>${hoursText()}</p>
-    <p><b>${t('Helpline', 'హెల్ప్‌లైన్')}</b><br><a href="tel:${office.helpline.tel}">${office.helpline.display}</a></p>
-    <p><a class="button" href="contact.html">${t('See the office directory', 'కార్యాలయ వివరాలు చూడండి')}</a></p>
-  </div>
-  ${mapFrame()}
+<section class="follow" aria-labelledby="follow-title"><div class="wrap">
+  <h2 id="follow-title">${t('Follow him', 'ఫాలో అవ్వండి')}</h2>
+  <ul>${office.social.map((s) => `<li><a href="${s.url}" ${ext}><b>${s.name}</b><span>${s.count ? (s.name === 'YouTube' ? t(`${s.count} subscribers`, `${s.count} సబ్‌స్క్రైబర్లు`) : t(`${s.count} followers`, `${s.count} ఫాలోవర్లు`)) : s.handle}</span></a></li>`).join('')}</ul>
 </div></section>
 `;
 
 export default {
   file: 'index.html',
-  title: ['Alleti Maheshwar Reddy | MLA Nirmal, BJLP Floor Leader', 'ఏలేటి మహేశ్వర్ రెడ్డి | నిర్మల్ ఎమ్మెల్యే, బీజేఎల్పీ నేత'],
-  description: 'Office of Sri Alleti Maheshwar Reddy, MLA for Nirmal and BJP floor leader in the Telangana Legislative Assembly. Register a grievance, book an appointment and get help with government schemes.',
+  title: ['Alleti Maheshwar Reddy | BJP Floor Leader, Telangana Legislative Assembly', 'ఏలేటి మహేశ్వర్ రెడ్డి | తెలంగాణ శాసనసభలో బీజేపీ పక్ష నేత'],
+  description: 'Sri Alleti Maheshwar Reddy, BJP floor leader in the Telangana Legislative Assembly and MLA for Nirmal. Speeches, campaigns across Telangana, news, and the office help desk.',
   body,
 };

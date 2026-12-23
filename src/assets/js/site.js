@@ -1,4 +1,4 @@
-/* Language switch, menu, ticket tracking, home mandal tabs and the Facebook feed. */
+/* Language switch, menu, ticket tracking, video player, scrolling rows, ticker and the Facebook feed. */
 (function () {
   'use strict';
   var html = document.documentElement;
@@ -7,7 +7,7 @@
 
   var storage = { getItem: function (k) { return localStorage.getItem(k); }, setItem: function (k, v) { localStorage.setItem(k, v); } };
   AMR.store = AMR.createStore(storage);
-  AMR.lang = function () { return html.lang === 'te' ? 'te' : 'en'; };
+  AMR.lang = function () { return html.lang === 'en' ? 'en' : 'te'; };
 
   /* Language: both texts are in the page; CSS shows one. Attributes and options are swapped here. */
   var ATTRS = ['alt', 'aria-label', 'title', 'placeholder'];
@@ -29,7 +29,7 @@
     });
   });
   setLanguage(AMR.lang());
-  if (new URLSearchParams(location.search).has('lang')) remember(AMR.lang()); // shared link such as ?lang=te
+  if (new URLSearchParams(location.search).has('lang')) remember(AMR.lang()); // shared link such as ?lang=en
 
   /* Menu */
   var menu = $('.menu-button'), nav = $('#nav');
@@ -57,27 +57,74 @@
     });
   });
 
-  /* Mandal tabs on the home page */
-  var tabs = $$('.mandal-tabs [role="tab"]');
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Video player: one dialog per page. The YouTube player loads only when a video is chosen. */
+  var player = $('#player');
+  if (player) {
+    var playerFrame = $('.player-frame', player);
+    var lastButton = null;
+    var closePlayer = function () { if (player.open) player.close(); };
+    player.addEventListener('close', function () {
+      playerFrame.textContent = '';
+      if (lastButton) lastButton.focus();
+    });
+    player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
+    $('[data-close-player]', player).addEventListener('click', closePlayer);
+    document.addEventListener('click', function (e) {
+      var button = e.target.closest('[data-play]');
+      if (!button) return;
+      lastButton = button;
+      var id = button.dataset.play;
+      var isShort = button.hasAttribute('data-short');
+      var title = button.getAttribute('data-' + AMR.lang() + '-title');
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      iframe.title = title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      playerFrame.textContent = '';
+      playerFrame.append(iframe);
+      player.classList.toggle('player-short', isShort);
+      $('.player-title', player).textContent = title;
+      $('.player-yt', player).href = 'https://www.youtube.com/' + (isShort ? 'shorts/' : 'watch?v=') + id;
+      player.showModal();
     });
   }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { selectTab(tab); });
-    tab.addEventListener('keydown', function (e) {
-      var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      var next = tabs[(i + step + tabs.length) % tabs.length];
-      selectTab(next);
-      next.focus();
+
+  /* Rows of videos: arrow buttons, and a slow automatic scroll that stops for good once the visitor takes over. */
+  $$('.rail').forEach(function (rail) {
+    var stopped = false, visible = false, hovered = false;
+    var step = function (dir) {
+      var card = rail.firstElementChild;
+      var width = card ? card.getBoundingClientRect().width + 16 : 300;
+      var atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+      var behavior = reduceMotion ? 'auto' : 'smooth';
+      if (dir > 0 && atEnd) rail.scrollTo({ left: 0, behavior: behavior });
+      else rail.scrollBy({ left: dir * width, behavior: behavior });
+    };
+    var prev = $('[data-rail-prev="' + rail.id + '"]'), next = $('[data-rail-next="' + rail.id + '"]');
+    if (prev) prev.addEventListener('click', function () { stopped = true; step(-1); });
+    if (next) next.addEventListener('click', function () { stopped = true; step(1); });
+
+    if (!rail.hasAttribute('data-auto') || reduceMotion || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0.6 }).observe(rail);
+    rail.addEventListener('pointerenter', function () { hovered = true; });
+    rail.addEventListener('pointerleave', function () { hovered = false; });
+    ['touchstart', 'wheel', 'focusin', 'keydown'].forEach(function (type) {
+      rail.addEventListener(type, function () { stopped = true; }, { passive: true });
     });
+    setInterval(function () {
+      if (visible && !hovered && !stopped && !document.hidden && !(player && player.open)) step(1);
+    }, 3500);
   });
+
+  /* Ticker: CSS pauses it on hover; keyboard focus pauses it too. */
+  var ticker = $('.ticker');
+  if (ticker) {
+    ticker.addEventListener('focusin', function () { ticker.classList.add('paused'); });
+    ticker.addEventListener('focusout', function () { ticker.classList.remove('paused'); });
+  }
 
   /* Facebook posts load only when asked for, to save data */
   $$('[data-feed]').forEach(function (box) {

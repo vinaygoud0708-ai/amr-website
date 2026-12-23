@@ -2,6 +2,7 @@ import projects, { statuses, types, fundings } from '../../content/projects.mjs'
 import { mandals } from '../../content/lists.mjs';
 import { t, attr, option, dateText } from '../helpers.mjs';
 import { pageHead } from '../layout.mjs';
+import { videos, rail } from '../video-ui.mjs';
 
 const order = { completed: 0, ongoing: 1, proposed: 2 };
 const sorted = [...projects].sort((a, b) => order[a.status] - order[b.status] || b.date.localeCompare(a.date));
@@ -25,7 +26,7 @@ const row = (p) => `
 const count = (s) => projects.filter((p) => p.status === s).length;
 
 const body = `
-${pageHead(['Development works', 'అభివృద్ధి పనులు'], ['Works reported in Nirmal constituency, with the date and source of each report. Filter by your mandal.', 'నిర్మల్ నియోజకవర్గంలో నివేదించిన పనులు, ప్రతి వార్త తేదీ, ఆధారంతో. మీ మండలం ప్రకారం చూడండి.'])}
+${pageHead(['Nirmal, his home constituency', 'నిర్మల్, ఆయన సొంత నియోజకవర్గం'], ['Works reported across Nirmal’s eight mandals, with the date and source of each report. Filter by your mandal.', 'నిర్మల్‌లోని ఎనిమిది మండలాల్లో నివేదించిన పనులు, ప్రతి వార్త తేదీ, ఆధారంతో. మీ మండలం ప్రకారం చూడండి.'])}
 <div class="wrap">
   <form class="filters" id="filters">
     <div class="field"><label for="f-mandal">${t('Mandal', 'మండలం')}</label>
@@ -50,12 +51,13 @@ ${pageHead(['Development works', 'అభివృద్ధి పనులు'],
   <div class="footnote">
     <p>${t('Completed means the work was inaugurated. Ongoing means the foundation stone was laid or work began. Proposed means it was sanctioned or planned. Status is as last reported and may have moved on since.', 'పూర్తయింది అంటే ప్రారంభోత్సవం జరిగింది. కొనసాగుతోంది అంటే శంకుస్థాపన జరిగింది లేదా పని మొదలైంది. ప్రతిపాదిత అంటే మంజూరైంది లేదా ప్రణాళికలో ఉంది. ఇవి చివరిసారి నివేదించిన స్థితులు, ఆ తర్వాత మారి ఉండవచ్చు.')}</p>
   </div>
+  ${rail({ id: 'rail-nirmal', title: ['Nirmal on video', 'నిర్మల్ వీడియోలు'], list: videos.filter((v) => v.cat === 'nirmal' || (v.topic === null && /nirmal|నిర్మల్/i.test(v.title.join(' ')))).filter((v) => v.short).slice(0, 12), more: 'videos.html', auto: false })}
 </div>
 `;
 
 export default {
   file: 'development.html',
-  title: ['Development works', 'అభివృద్ధి పనులు'],
+  title: ['Nirmal: development works', 'నిర్మల్: అభివృద్ధి పనులు'],
   description: 'Roads, temples, schools, water and irrigation works in Nirmal constituency by mandal and status, with published sources.',
   body,
   scripts: ['works.js'],

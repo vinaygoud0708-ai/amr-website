@@ -7,7 +7,7 @@ import { weave } from './helpers.mjs';
 
 const src = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(src, '..', 'site');
-const names = ['home', 'praja-darbar', 'appointments', 'development', 'schemes', 'trust', 'media', 'contact'];
+const names = ['home', 'assembly', 'campaigns', 'videos', 'media', 'development', 'trust', 'praja-darbar', 'appointments', 'schemes', 'contact'];
 
 const pages = await Promise.all(names.map(async (n) => (await import(`./pages/${n}.mjs`)).default));
 

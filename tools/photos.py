@@ -13,6 +13,8 @@ OUT = ROOT / "src" / "assets" / "img"
 
 # name: (file, crop box, output widths)
 CROPS = {
+    "leader":       ("DSC03508", (0.00, 0.040, 1.00, 0.860), (640, 960, 1400)),
+    "leader-phone": ("DSC03508", (0.00, 0.045, 1.00, 0.600), (480, 750, 1080)),
     "hero":         ("DSC03471", (0.00, 0.045, 1.00, 0.845), (640, 960, 1400)),
     "hero-phone":   ("DSC03471", (0.02, 0.065, 0.98, 0.665), (480, 750, 1080)),
     "about":        ("DSC03508", (0.06, 0.035, 0.94, 0.935), (480, 800, 1200)),
@@ -58,9 +60,9 @@ def main():
         print(name, [f"{(OUT / f'{name}-{w}.webp').stat().st_size // 1024} KB" for w in widths], r.size)
 
     # Sharing image for WhatsApp, Facebook and X (1200 x 630)
-    im = cache["DSC03471"]
+    im = cache["DSC03508"]
     h = im.width * 630 / 1200
-    top = im.height * 0.075
+    top = im.height * 0.055
     share = im.crop((0, round(top), im.width, round(top + h))).resize((1200, 630), Image.LANCZOS)
     share.save(OUT / "share.jpg", quality=84, optimize=True, progressive=True)
 
