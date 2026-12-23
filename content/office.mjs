@@ -5,8 +5,8 @@
 export default {
   siteUrl: 'https://vinaygoud0708-ai.github.io/amr-website', // change this if the site moves to its own domain
 
-  helpline: { display: '+91 86394 83015', tel: '+918639483015' },
-  whatsapp: '918639483015', // CONFIRM this number is on WhatsApp. Set to null if it is not.
+  helpline: { display: '+91 86869 39305', tel: '+918686939305' },
+  whatsapp: '918686939305', // CONFIRM this number is on WhatsApp. Set to null if it is not.
   landline: null, // e.g. { display: '08734 000000', tel: '+918734000000' }
   email: null,
 
