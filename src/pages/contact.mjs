@@ -1,12 +1,13 @@
 import office from '../../content/office.mjs';
 import { t, esc, icon } from '../helpers.mjs';
-import { pageHead, mapFrame, hoursText } from '../layout.mjs';
+import { helpNav, pageHead, mapFrame, hoursText } from '../layout.mjs';
 
 const anyDirect = office.desks.some((d) => d.phone);
 const n = office.offices;
 
 const body = `
 ${pageHead(['Contact and office directory', 'సంప్రదింపు, కార్యాలయ వివరాలు'], ['One helpline reaches every desk in the office.', 'ఒకే హెల్ప్‌లైన్ ద్వారా కార్యాలయంలోని ప్రతి విభాగాన్ని సంప్రదించవచ్చు.'])}
+${helpNav('contact.html')}
 <div class="wrap">
   <p class="big-phone"><a href="tel:${office.helpline.tel}">${icon('phone')}${office.helpline.display}</a></p>
   <div class="visit block">

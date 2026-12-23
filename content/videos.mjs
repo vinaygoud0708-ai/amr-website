@@ -12,7 +12,12 @@ export default [
   // In the Assembly
   v('HBJYZP-P3Fc', '2026-12-21', 117, true, 'assembly', 'youth', '“Narco-terrorism” is targeting our youth', 'మన యువతను లక్ష్యంగా చేసుకున్న ‘నార్కో టెర్రరిజం’'),
   v('aJWjnnRz7jA', '2026-12-21', 1178, false, 'assembly', 'youth', 'Nasha Mukt Bharat: his full speech on a drug-free Telangana', 'నశా ముక్త భారత్: డ్రగ్స్ రహిత తెలంగాణపై పూర్తి ప్రసంగం'),
-  v('FVrGXMzC3WM', '2026-12-22', 102, true, 'assembly', null, 'Zero Hour: Nirmal hospital’s unpaid bill and vacant vet posts', 'జీరో అవర్: నిర్మల్ ఆసుపత్రి బకాయి బిల్లు, పశువైద్య సహాయకుల ఖాళీలు'),
+  v('vDcR9AeoClM', '2026-12-23', 103, false, 'assembly', null, 'Zero Hour: equipment for Nirmal’s critical care hospital', 'జీరో అవర్: నిర్మల్ క్రిటికల్ కేర్ ఆసుపత్రికి వైద్య పరికరాలు'),
+  v('FVrGXMzC3WM', '2026-12-22', 102, true, 'assembly', null, '₹10 crore of equipment still pending for Nirmal’s critical care hospital', 'నిర్మల్ క్రిటికల్ కేర్ ఆసుపత్రికి ఇంకా రాని ₹10 కోట్ల పరికరాలు'),
+  v('c6uAAr_MyNM', '2026-12-22', 60, true, 'assembly', 'youth', 'Drug cases: 81.9% convicted nationally, 48.1% in Telangana', 'డ్రగ్స్ కేసుల్లో శిక్షలు: దేశంలో 81.9%, తెలంగాణలో 48.1%'),
+  v('7g7p9ZDw81U', '2026-12-22', 74, false, 'assembly', 'youth', 'Drugs mean darkness, destruction, devastation', 'డ్రగ్స్ అంటే చీకటి, విధ్వంసం, వినాశనం'),
+  v('L2mNouJAwGA', '2026-12-21', 117, false, 'assembly', 'youth', 'The drug menace is spreading in Telangana', 'తెలంగాణలో విజృంభిస్తున్న డ్రగ్స్ మహమ్మారి'),
+  v('h4yoSobFAUY', '2026-12-21', 91, false, 'assembly', 'youth', 'Steps towards a drug-free India', 'నశా ముక్త భారత్ వైపు అడుగులు'),
   v('fLxSqULKA4M', '2026-09-09', 68, true, 'assembly', 'house', 'Agenda released at 11 pm, saying only “other business, if any”', 'రాత్రి 11కు ఎజెండా.. అందులో “ఇతర వ్యవహారాలు, ఏవైనా ఉంటే” అని మాత్రమే'),
   v('3axvzDEn4uo', '2026-09-11', 100, true, 'assembly', 'youth', 'IIIT Basara needs ₹250 crore a year but gets ₹40 crore', 'ఏటా ₹250 కోట్లు అవసరం.. ₹40 కోట్లతో ఐఐఐటీ బాసర'),
   v('zsKxsECtvtE', '2026-03-31', 19, true, 'assembly', 'land', '“The bulldozer will come here too”', '“ఇక్కడికి కూడా బుల్డోజర్ వస్తది”'),
@@ -51,6 +56,7 @@ export default [
 
   // Press meets and statements
   v('8E2n7aSXWfk', '2026-12-18', 1020, false, 'press', 'money', 'Press meet: Global Summit, women’s reservation, 22-A and Dharani', 'ప్రెస్ మీట్: గ్లోబల్ సమ్మిట్, మహిళా రిజర్వేషన్, 22-A, ధరణి'),
+  v('6elBceQ2EP8', '2026-12-18', 107, false, 'press', 'women', 'On the parties that blocked women’s reservation', 'మహిళా రిజర్వేషన్లను అడ్డుకున్న కాంగ్రెస్‌పై'),
   v('ZeyXhIPETNc', '2026-12-18', 90, false, 'press', 'money', 'A global summit, or a summit of dance shows?', 'తెలంగాణ గ్లోబల్ సమ్మిట్‌నా? రికార్డింగ్ డ్యాన్స్‌ల సమ్మిట్‌నా?'),
   v('XHMhyO0XRY8', '2026-12-18', 102, true, 'press', 'land', '“Not Revanth Reddy. Leaks Reddy.”', '“రేవంత్ రెడ్డి కాదు.. లీకుల రెడ్డి”'),
   v('rdiVoLijP5I', '2026-10-16', 66, true, 'press', 'land', 'The Dharani forensic audit happened because the BJLP demanded it', 'బీజేఎల్పీ డిమాండ్‌తోనే ధరణిపై ఫోరెన్సిక్ ఆడిట్'),
@@ -70,6 +76,9 @@ export default [
   v('vu5cxptDIX0', '2023-11-26', 947, false, 'nirmal', null, 'PM Modi’s Vijaya Sankalpa Sabha in Nirmal', 'నిర్మల్‌లో ప్రధాని మోదీ విజయ సంకల్ప సభ'),
   v('Yd502zQA0DM', '2023-11-27', 28, true, 'nirmal', null, 'On stage with PM Modi in Nirmal', 'నిర్మల్‌లో ప్రధాని మోదీతో వేదికపై'),
 ];
+
+// The same clip uploaded a second time in another shape. Left out so nothing appears twice.
+export const duplicates = ['1yhLSNbZRvE', 'wQe_pyDLO60', 'TP1V8-py450', 'DylrAUvk5s8', '7OMUzdTH45w', 'amgncYW2fpY', 'ZJXdwrCPzSA', 'NAMuqZL8i7A'];
 
 export const channel = {
   url: 'https://www.youtube.com/@AlletiMaheshwarReddy',

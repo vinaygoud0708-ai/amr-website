@@ -11,37 +11,42 @@ export const hero = {
   ],
 };
 
-// Numbers shown on the home page. Each needs a source.
+// Numbers shown under the home page portrait. Each needs a source.
 export const numbers = [
-  { value: '1,06,400', label: ['votes in Nirmal, 2023', 'ఓట్లు, నిర్మల్ 2023'], note: ['54% of votes polled', 'పోలైన ఓట్లలో 54%'] },
-  { value: '50,703', label: ['winning margin', 'గెలుపు మెజారిటీ'], note: ['the largest in Nirmal since 2009', '2009 నుంచి నిర్మల్‌లో అత్యధికం'] },
-  { value: '1,000 km', label: ['in four days', 'నాలుగు రోజుల్లో'], note: ['Rythu Gosa yatra, May 2026', 'రైతు గోస యాత్ర, మే 2026'] },
-  { value: '93K+', label: ['follow him on Facebook', 'ఫేస్‌బుక్ ఫాలోవర్లు'], note: ['December 2026', 'డిసెంబర్ 2026'] },
+  { value: ['1,06,400', '1,06,400'], label: ['votes in Nirmal in 2023, 54% of those polled', '2023లో నిర్మల్‌లో ఓట్లు, పోలైన వాటిలో 54%'] },
+  { value: ['50,703', '50,703'], label: ['majority, the largest in Nirmal since 2009', 'మెజారిటీ, 2009 నుంచి నిర్మల్‌లో అత్యధికం'] },
+  { value: ['1.68 lakh', '1.68 లక్షలు'], label: ['followers on Facebook, Instagram and YouTube', 'ఫేస్‌బుక్, ఇన్‌స్టాగ్రామ్, యూట్యూబ్ ఫాలోవర్లు'] },
 ];
 
 // The causes he has taken up across the state. Keys are used by videos.mjs and news.mjs.
 export const topics = {
   farmers: {
+    photo: 'rythu-dharna',
     name: ['For farmers', 'రైతుల పక్షాన'],
     line: ['A full loan waiver, Rythu Bharosa on time, and every grain of paddy bought.', 'పూర్తి రుణమాఫీ, సకాలంలో రైతు భరోసా, ప్రతి గింజ ధాన్యం కొనుగోలు.'],
   },
   land: {
+    photo: 'musi',
     name: ['Land and homes', 'భూమి, ఇళ్లు'],
     line: ['A probe into Dharani, Bhu Bharati and the 22-A list, and a stand with families facing demolition.', 'ధరణి, భూభారతి, 22-A జాబితాపై విచారణ; కూల్చివేతలు ఎదుర్కొంటున్న కుటుంబాలకు అండ.'],
   },
   money: {
+    photo: 'press-meet',
     name: ['Public money', 'ప్రజాధనం'],
     line: ['Where did the loans go, where are the summit investments, who got the big contracts?', 'అప్పులు ఎక్కడికి వెళ్లాయి, సమ్మిట్ పెట్టుబడులు ఎక్కడ, భారీ కాంట్రాక్టులు ఎవరికి?'],
   },
   youth: {
+    photo: 'nirudyoga',
     name: ['Students and youth', 'విద్యార్థులు, యువత'],
     line: ['Pending fee reimbursement, jobs for the unemployed, and a drug-free Telangana.', 'పెండింగ్ ఫీజు రీయింబర్స్‌మెంట్, నిరుద్యోగులకు ఉద్యోగాలు, డ్రగ్స్ రహిత తెలంగాణ.'],
   },
   women: {
+    photo: 'namo-nari',
     name: ['Women', 'మహిళలు'],
     line: ['Taking the women’s reservation message to the people with the Namo Nari yatra.', 'నమో నారీ యాత్రతో మహిళా రిజర్వేషన్ సందేశాన్ని ప్రజల్లోకి.'],
   },
   house: {
+    photo: 'assembly',
     name: ['Rights of the House', 'సభా హక్కులు'],
     line: ['Full sessions, a clear agenda, and answers given on the floor of the House.', 'పూర్తి సమావేశాలు, స్పష్టమైన ఎజెండా, సభలోనే సమాధానాలు.'],
   },
@@ -78,8 +83,8 @@ export const campaigns = [
 // Assembly sessions, newest first.
 export const sessions = [
   { name: ['Winter session', 'శీతాకాల సమావేశాలు'], when: ['December 2026', 'డిసెంబర్ 2026'],
-    text: ['Led the short discussion on a drug-free Telangana under Nasha Mukt Bharat, and raised Nirmal’s pending hospital bill in Zero Hour.', 'నశా ముక్త భారత్‌లో భాగంగా డ్రగ్స్ రహిత తెలంగాణపై స్వల్పకాలిక చర్చలో మాట్లాడారు. జీరో అవర్‌లో నిర్మల్ ఆసుపత్రి బకాయి బిల్లును ప్రస్తావించారు.'],
-    videos: ['HBJYZP-P3Fc', 'aJWjnnRz7jA', 'FVrGXMzC3WM'], news: [] },
+    text: ['Spoke in the short discussion on a drug-free Telangana. In Zero Hour he asked for ₹10 crore of pending equipment for Nirmal’s critical care hospital, a 30-bed hospital for Laxmanchanda, and the filling of vacant veterinary posts across the state.', 'డ్రగ్స్ రహిత తెలంగాణపై స్వల్పకాలిక చర్చలో మాట్లాడారు. జీరో అవర్‌లో నిర్మల్ క్రిటికల్ కేర్ ఆసుపత్రికి ₹10 కోట్ల వైద్య పరికరాలు, లక్ష్మణచాందకు 30 పడకల ఆసుపత్రి, రాష్ట్రవ్యాప్తంగా వెటర్నరీ అసిస్టెంట్ల ఖాళీల భర్తీ కోరారు.'],
+    videos: ['aJWjnnRz7jA', 'vDcR9AeoClM', 'HBJYZP-P3Fc', 'FVrGXMzC3WM', 'c6uAAr_MyNM'], news: [] },
   { name: ['Monsoon session', 'వర్షాకాల సమావేశాలు'], when: ['September 2026', 'సెప్టెంబర్ 2026'],
     text: ['Challenged an agenda released at 11 pm, the suspension of members, power cuts in villages and the underfunding of IIIT Basara.', 'రాత్రి 11కు విడుదలైన ఎజెండా, సభ్యుల సస్పెన్షన్, గ్రామాల్లో కరెంటు కోతలు, ఐఐఐటీ బాసరకు నిధుల కొరతపై ప్రభుత్వాన్ని నిలదీశారు.'],
     videos: ['fLxSqULKA4M', '3axvzDEn4uo', 'WbgVdjG72r4'],
@@ -92,8 +97,8 @@ export const sessions = [
     text: ['Pressed for a full debate on what he called a ₹6.29 lakh crore land scam.', '₹6.29 లక్షల కోట్ల భూ కుంభకోణంగా ఆయన పేర్కొన్న అంశంపై పూర్తి చర్చకు పట్టుబట్టారు.'],
     videos: ['KWBdS2sPmoo', '-Mi1GzDe2Rk', 'dy7Mr84AHBA'],
     news: ['https://www.deccanchronicle.com/southern-states/telangana/bjp-accuses-telangana-of-rs-629-l-cr-land-scam-1921224'] },
-  { name: ['Special session', 'ప్రత్యేక సమావేశం'], when: ['August 2025', 'ఆగస్టు 2025'],
-    text: ['One of his most-watched speeches in the House.', 'సభలో ఆయన ఎక్కువ మంది చూసిన ప్రసంగాల్లో ఒకటి.'],
+  { name: ['Monsoon session', 'వర్షాకాల సమావేశాలు'], when: ['August 2025', 'ఆగస్టు 2025'],
+    text: ['A 35-minute speech on 31 August, the day the House took up the Ghose Commission report on Kaleshwaram.', 'కాళేశ్వరంపై ఘోష్ కమిషన్ నివేదిక సభ ముందుకు వచ్చిన ఆగస్టు 31న 35 నిమిషాల ప్రసంగం.'],
     videos: ['tc7IxR1zQ4o', 'tU2eDmdwUrM'], news: [] },
   { name: ['Budget session', 'బడ్జెట్ సమావేశాలు'], when: ['March 2025', 'మార్చి 2025'],
     text: ['Held the government to its Six Guarantees and raised the ethanol factory issue.', 'ఆరు గ్యారంటీల అమలుపై ప్రభుత్వాన్ని నిలదీశారు. ఇథనాల్ ఫ్యాక్టరీ సమస్యను లేవనెత్తారు.'],

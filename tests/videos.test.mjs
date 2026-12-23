@@ -72,6 +72,7 @@ test('tidies titles: drops hashtags and channel-name segments', () => {
   assert.equal(cleanTitle('ఇది పేదల నడ్డివిరిస్తున్న ప్రభుత్వం #bjp #TelanganaAssembly #alletimaheshwarreddy'), 'ఇది పేదల నడ్డివిరిస్తున్న ప్రభుత్వం');
   assert.equal(cleanTitle('Rythu Gosa BJP Bharosa | Alleti Maheshwar Reddy | Telangana'), 'Rythu Gosa BJP Bharosa: Telangana');
   assert.equal(cleanTitle('Alleti Maheshwar Reddy'), 'Alleti Maheshwar Reddy');
+  assert.equal(cleanTitle('A statement...! @bjp @BJP4Telangana'), 'A statement...!');
 });
 
 test('merging keeps hand-written titles, adds new uploads, newest first', () => {

@@ -3,6 +3,8 @@ import { t, attr } from '../helpers.mjs';
 import { pageHead } from '../layout.mjs';
 import { videos, CATS, card } from '../video-ui.mjs';
 
+// Newest first, with uncategorised statements after everything else.
+const ordered = [...videos.filter((v) => v.cat !== 'other'), ...videos.filter((v) => v.cat === 'other')];
 const used = Object.keys(CATS).filter((c) => videos.some((v) => v.cat === c));
 const ext = 'target="_blank" rel="noopener"';
 
@@ -16,11 +18,11 @@ ${pageHead(['Videos', 'వీడియోలు'], ['Speeches, press meets and y
   <p class="result-count" role="status"><b id="video-count">${videos.length}</b> ${t('videos', 'వీడియోలు')}</p>
   <section id="shorts" aria-labelledby="shorts-title">
     <h2 id="shorts-title" class="block-title">${t('Short clips', 'షార్ట్స్')}</h2>
-    <ul class="vgrid vgrid-short" data-videos>${videos.filter((v) => v.short).map((v) => card(v).replace('<li class', `<li data-cat="${v.cat}" class`)).join('')}</ul>
+    <ul class="vgrid vgrid-short" data-videos>${ordered.filter((v) => v.short).map((v) => card(v).replace('<li class', `<li data-cat="${v.cat}" class`)).join('')}</ul>
   </section>
   <section aria-labelledby="full-title">
     <h2 id="full-title" class="block-title">${t('Speeches and events', 'ప్రసంగాలు, కార్యక్రమాలు')}</h2>
-    <ul class="vgrid" data-videos>${videos.filter((v) => !v.short).map((v) => card(v).replace('<li class', `<li data-cat="${v.cat}" class`)).join('')}</ul>
+    <ul class="vgrid" data-videos>${ordered.filter((v) => !v.short).map((v) => card(v).replace('<li class', `<li data-cat="${v.cat}" class`)).join('')}</ul>
   </section>
   <p class="watch-more"><a class="button button-main" href="${channel.url}?sub_confirmation=1" ${ext}>${t(`Subscribe: ${channel.subscribers} subscribers`, `సబ్‌స్క్రైబ్ చేయండి: ${channel.subscribers} సబ్‌స్క్రైబర్లు`)}</a> <a href="${channel.url}/videos" ${ext}>${t(`All ${channel.videos} videos on YouTube`, `యూట్యూబ్‌లో మొత్తం ${channel.videos} వీడియోలు`)}</a></p>
 </div>

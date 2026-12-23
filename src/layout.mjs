@@ -1,6 +1,5 @@
 import office from '../content/office.mjs';
 import { news } from '../content/news.mjs';
-import { role } from '../content/leader.mjs';
 import { t, attr, esc, icon, dateText } from './helpers.mjs';
 import { playerDialog } from './video-ui.mjs';
 
@@ -10,60 +9,58 @@ export const nav = [
   { file: 'assembly.html', name: ['Assembly', 'అసెంబ్లీ'] },
   { file: 'campaigns.html', name: ['Across Telangana', 'రాష్ట్రవ్యాప్తంగా'] },
   { file: 'videos.html', name: ['Videos', 'వీడియోలు'] },
+  { file: 'photos.html', name: ['Photos', 'ఫొటోలు'] },
   { file: 'media.html', name: ['News', 'వార్తలు'] },
   { file: 'development.html', name: ['Nirmal', 'నిర్మల్'] },
-  { file: 'praja-darbar.html', name: ['Help desk', 'సహాయ కేంద్రం'], also: ['appointments.html', 'schemes.html'] },
-  { file: 'contact.html', name: ['Contact', 'సంప్రదించండి'] },
+  { file: 'praja-darbar.html', name: ['Help desk', 'సహాయ కేంద్రం'], also: ['appointments.html', 'schemes.html', 'contact.html'] },
 ];
 
 const HELP = [
   { file: 'praja-darbar.html', name: ['Register a grievance', 'ఫిర్యాదు నమోదు'] },
   { file: 'appointments.html', name: ['Book an appointment', 'అపాయింట్‌మెంట్'] },
   { file: 'schemes.html', name: ['Schemes and CMRF', 'పథకాలు, సీఎంఆర్‌ఎఫ్'] },
+  { file: 'contact.html', name: ['Contact and offices', 'కార్యాలయాలు, ఫోన్'] },
 ];
 const FORM_PAGES = ['praja-darbar.html', 'appointments.html'];
 
 const ext = 'target="_blank" rel="noopener"';
 const isCurrent = (n, file) => n.file === file || (n.also || []).includes(file);
 
-/** Latest statements, scrolling under the header. The copy is for the seamless loop and is hidden from screen readers. */
-const ticker = () => {
+/** Thin strip at the very top: latest statements scrolling, and the helpline. The second list is the seamless loop's copy. */
+const strip = () => {
   const items = news.filter((n) => n.topic !== 'nirmal').slice(0, 8);
   const list = (hidden) => `<ul${hidden ? ' aria-hidden="true"' : ''}>${items.map((n) => `<li><a href="${n.url}" ${ext}${hidden ? ' tabindex="-1"' : ''}>${t(n.title)}<span class="ticker-src">${esc(n.source)}</span></a></li>`).join('')}</ul>`;
   return `
-<div class="ticker" role="region" ${attr('aria-label', ['Latest statements', 'తాజా ప్రకటనలు'])}>
-  <p class="ticker-label">${t('Latest', 'తాజా')}</p>
-  <div class="ticker-window"><div class="ticker-track">${list(false)}${list(true)}</div></div>
+<div class="strip">
+  <div class="ticker" role="region" ${attr('aria-label', ['Latest statements', 'తాజా ప్రకటనలు'])}>
+    <p class="ticker-label">${t('Latest', 'తాజా')}</p>
+    <div class="ticker-window"><div class="ticker-track">${list(false)}${list(true)}</div></div>
+  </div>
+  <a class="strip-phone" href="tel:${office.helpline.tel}" ${attr('aria-label', [`Helpline ${office.helpline.display}`, `హెల్ప్‌లైన్ ${office.helpline.display}`])}>${icon('phone')}${office.helpline.display}</a>
 </div>`;
 };
 
 const header = (current) => `
 <a class="skip" href="#main">${t('Skip to main content', 'ప్రధాన విషయానికి వెళ్లండి')}</a>
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <p class="topbar-title">${t(`Sri ${NAME[0]} | ${role[0]} | MLA, Nirmal`, `శ్రీ ${NAME[1]} | ${role[1]} | ఎమ్మెల్యే, నిర్మల్`)}</p>
-    <a class="topbar-phone" href="tel:${office.helpline.tel}">${icon('phone')}<span class="topbar-phone-label">${t('Helpline', 'హెల్ప్‌లైన్')}</span> ${office.helpline.display}</a>
-    <div class="lang" role="group" ${attr('aria-label', ['Language', 'భాష'])}>
-      <button type="button" data-lang="te" lang="te" aria-pressed="true">తెలుగు</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
-    </div>
-  </div>
-</div>
+${strip()}
 <header class="header">
   <div class="wrap header-in">
     <a class="brand" href="index.html"${current === 'index.html' ? ' aria-current="page"' : ''}>
       <span class="brand-mark" aria-hidden="true"></span>
       <span><span class="brand-name">${t(NAME)}</span><span class="brand-role">${t('BJP Floor Leader, Telangana', 'బీజేపీ శాసనసభాపక్ష నేత')}</span></span>
     </a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">
-      <span class="when-closed">${icon('menu')}${t('Menu', 'మెనూ')}</span><span class="when-open">${icon('close')}${t('Close', 'మూసివేయి')}</span>
-    </button>
     <nav class="nav" id="nav" ${attr('aria-label', ['Main', 'ప్రధాన'])}>
       <ul>${nav.map((n) => `<li><a href="${n.file}"${isCurrent(n, current) ? ' aria-current="page"' : ''}>${t(n.name)}</a></li>`).join('')}</ul>
     </nav>
+    <div class="lang" role="group" ${attr('aria-label', ['Language', 'భాష'])}>
+      <button type="button" data-lang="te" lang="te" aria-pressed="true">తెలుగు</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+    </div>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav" ${attr('aria-label', ['Menu', 'మెనూ'])}>
+      <span class="when-closed">${icon('menu')}</span><span class="when-open">${icon('close')}</span>
+    </button>
   </div>
-</header>
-${FORM_PAGES.includes(current) ? '' : ticker()}`;
+</header>`;
 
 const followLinks = () => office.social.map((s) => `<li><a href="${s.url}" ${ext}><b>${s.name}</b>${s.count ? ` <span>${esc(s.count)}</span>` : ''}</a></li>`).join('');
 

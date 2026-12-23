@@ -12,6 +12,7 @@ YouTube uploads from his channel.
 |---|---|
 | Hero text, headline numbers, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
 | Hand-picked videos and their titles | `content/videos.mjs` |
+| Event photos and captions | `content/photos.mjs`, then `python tools/photos.py` |
 | News reports (the ticker shows the newest) | `content/news.mjs` |
 | Office hours, phone numbers, address, social accounts and follower counts | `content/office.mjs` |
 | Nirmal works | `content/projects.mjs` |
@@ -22,7 +23,7 @@ Text is written as `['English', 'Telugu']`. The build stops if the Telugu is mis
 
 Every news item and claim should link to a published source. New YouTube uploads appear on the Videos
 page automatically with their YouTube title; to show one on the home page with a proper title in both
-languages, add it to `content/videos.mjs`.
+languages, add it to `content/videos.mjs`, then run `python tools/thumbs.py` for a sharp thumbnail.
 
 ## How complaints reach the office
 

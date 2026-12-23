@@ -26,6 +26,8 @@
     b.addEventListener('click', function () {
       setLanguage(b.dataset.lang);
       remember(b.dataset.lang);
+      var other = $('.lang [aria-pressed="false"]');
+      if (!b.getClientRects().length) other.focus(); // on phones the pressed button hides; keep focus on the switch
     });
   });
   setLanguage(AMR.lang());
@@ -91,6 +93,72 @@
       player.showModal();
     });
   }
+
+  /* TV: a playlist item, or the screen itself, plays on the big screen. */
+  $$('.tv').forEach(function (tv) {
+    var screen = $('.tv-screen', tv), title = $('[data-tv-title]', tv), date = $('[data-tv-date]', tv);
+    var items = $$('[data-tv]', tv), tvTabs = $$('[role="tab"]', tv);
+    function play(id, label) {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      iframe.title = label;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      screen.replaceChildren(iframe);
+    }
+    $('[data-tv-first]', tv).addEventListener('click', function (e) {
+      play(e.currentTarget.dataset.tvFirst, e.currentTarget.getAttribute('data-' + AMR.lang() + '-title'));
+    });
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        items.forEach(function (i) { i.removeAttribute('aria-current'); });
+        item.setAttribute('aria-current', 'true');
+        title.replaceChildren.apply(title, $$('b > span', item).map(function (n) { return n.cloneNode(true); }));
+        date.replaceChildren($('time', item).cloneNode(true));
+        play(item.dataset.tv, item.getAttribute('data-' + AMR.lang() + '-title'));
+        if (screen.getBoundingClientRect().top < 60) screen.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    function selectTab(tab, focus) {
+      tvTabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tvTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { selectTab(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) selectTab(tvTabs[(i + step + tvTabs.length) % tvTabs.length], true);
+      });
+    });
+  });
+
+  /* Latest posts: Instagram loads by itself on larger screens, unless the visitor is saving data. */
+  $$('[data-live]').forEach(function (box) {
+    var buttons = $$('[data-src]', box), holder = $('.live-frame', box);
+    function load(b) {
+      var frame = document.createElement('iframe');
+      frame.src = b.dataset.src;
+      frame.title = b.textContent;
+      frame.style.height = b.dataset.h + 'px';
+      frame.allow = 'encrypted-media';
+      holder.replaceChildren(frame);
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { load(b); }); });
+    var saving = navigator.connection && navigator.connection.saveData;
+    if (saving || window.innerWidth < 1024 || !('IntersectionObserver' in window)) return;
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      if (!$('iframe', holder)) load(buttons[0]);
+    }, { rootMargin: '300px' });
+    seen.observe(box);
+  });
 
   /* Rows of videos: arrow buttons, and a slow automatic scroll that stops for good once the visitor takes over. */
   $$('.rail').forEach(function (rail) {

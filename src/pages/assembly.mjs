@@ -1,6 +1,7 @@
 import { news } from '../../content/news.mjs';
 import { role, sessions } from '../../content/leader.mjs';
-import { t, picture } from '../helpers.mjs';
+import { t, dateText } from '../helpers.mjs';
+import { eventImg, photo } from '../photo-ui.mjs';
 import { pageHead, newsItem } from '../layout.mjs';
 import { pick, card } from '../video-ui.mjs';
 
@@ -32,7 +33,7 @@ const body = `
 ${pageHead(['In the Assembly', 'అసెంబ్లీలో'], ['As the BJP’s floor leader he speaks for the party in the Telangana Legislative Assembly. His speeches and the issues he raised, session by session.', 'బీజేపీ పక్ష నేతగా తెలంగాణ శాసనసభలో పార్టీ తరఫున మాట్లాడుతున్నారు. ప్రతి సమావేశంలో ఆయన ప్రసంగాలు, లేవనెత్తిన అంశాలు.'], { dark: true })}
 <div class="wrap">
   <div class="role-card">
-    ${picture({ name: 'office', widths: [640, 1000, 1500], jpg: 1000, ratio: [1500, 1008], sizes: '(max-width: 767px) 92vw, 40vw', alt: ['Sri Alleti Maheshwar Reddy, BJP floor leader', 'బీజేపీ పక్ష నేత శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'] })}
+    <figure>${eventImg('bjlp', '(max-width: 767px) 92vw, 45vw')}<figcaption>${t(photo('bjlp').caption)}, ${t(dateText(photo('bjlp').date))}</figcaption></figure>
     <div>
       <h2>${t(role)}</h2>
       <p>${t('Named leader of the BJP Legislature Party on 14 February 2024, after the party won eight seats in the 2023 election.', '2023 ఎన్నికల్లో బీజేపీ ఎనిమిది స్థానాలు గెలిచిన తర్వాత, 14 ఫిబ్రవరి 2024న బీజేపీ శాసనసభాపక్ష నేతగా నియమితులయ్యారు.')}</p>

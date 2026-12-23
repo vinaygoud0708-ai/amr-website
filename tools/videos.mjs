@@ -82,7 +82,7 @@ export const classify = (title) => (RULES.find(([, re]) => re.test(title)) || ['
 
 const CHANNEL_NAME = /alleti|aleti|maheshwar|maheswar|bjp party|official|^\s*bjlp leader|^#?amr$/i;
 export function cleanTitle(raw) {
-  const parts = raw.replace(/#\S+/g, '').split('|').map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const parts = raw.replace(/[#@]\S+/g, '').split('|').map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
   const kept = parts.filter((p) => !CHANNEL_NAME.test(p));
   return (kept.length ? kept : parts).slice(0, 2).join(': ').replace(/[\s:|]+$/, '');
 }

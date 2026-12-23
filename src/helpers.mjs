@@ -22,6 +22,7 @@ const TE_MONTHS = ['జనవరి', 'ఫిబ్రవరి', 'మార్�
 /** '2026-12-04' -> ['4 December 2026', '4 డిసెంబర్ 2026']; '2026-12' -> ['December 2026', 'డిసెంబర్ 2026'] */
 export const dateText = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
+  if (!m) return [String(y), String(y)];
   const day = d ? `${d} ` : '';
   return [`${day}${EN_MONTHS[m - 1]} ${y}`, `${day}${TE_MONTHS[m - 1]} ${y}`];
 };
@@ -59,7 +60,7 @@ export const icon = (name) => {
  * The kanduva weave: plain diamonds left between stepped gold threads, with a
  * column of four-petal dots on each side. One tile is 64 across and 48 along.
  */
-export const weave = (horizontal) => {
+export const weave = (horizontal, [ground, thread] = ['#FF6B00', '#FFC23A']) => {
   const r = (x, y, w, h) => (horizontal ? `<rect x="${y}" y="${x}" width="${h}" height="${w}"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`);
   let out = '';
   for (let i = 0; i < 8; i++) {
@@ -71,5 +72,5 @@ export const weave = (horizontal) => {
     out += r(cx - 2, cy - 7, 4, 4) + r(cx - 2, cy + 3, 4, 4) + r(cx - 7, cy - 2, 4, 4) + r(cx + 3, cy - 2, 4, 4);
   }
   const [w, h] = horizontal ? [48, 64] : [64, 48];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#FF6B00"/><g fill="#FFC23A">${out}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${ground}"/><g fill="${thread}">${out}</g></svg>`;
 };

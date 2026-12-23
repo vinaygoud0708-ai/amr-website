@@ -22,6 +22,27 @@ CROPS = {
     "office":       ("DSC03848", (0.00, 0.105, 1.00, 0.585), (640, 1000, 1500)),
     "trust":        ("DSC03456", (0.05, 0.065, 0.95, 0.790), (480, 800, 1200)),
 }
+# Event photos from his official YouTube posts and videos (AMR Photos/social/).
+# Crops remove the corner logos and empty wall. name: (file, crop box)
+EVENTS = {
+    "podium":       ("5-2", (0.00, 0.00, 1.00, 1.00)),
+    "executive":    ("5-1", (0.00, 0.08, 1.00, 1.00)),
+    "market-yard":  ("8-1", (0.00, 0.17, 1.00, 0.95)),
+    "farmers":      ("8-2", (0.00, 0.17, 1.00, 1.00)),
+    "bjlp":         ("0-1", (0.00, 0.26, 1.00, 1.00)),
+    "nadda":        ("1-0", (0.00, 0.30, 1.00, 0.86)),
+    "kgbv":         ("2-2", (0.00, 0.145, 0.93, 1.00)),
+    "disha":        ("3-2", (0.00, 0.12, 1.00, 1.00)),
+    "musi":         ("Wnci0sk_y0c_1", (0.00, 0.00, 1.00, 1.00)),
+    "padayatra":    ("cZLMrpXiyGc_3", (0.00, 0.00, 1.00, 1.00)),
+    "namo-nari":    ("t4Xofl7lC6U_3", (0.00, 0.00, 1.00, 0.90)),
+    "rythu-gosa":   ("ngudS4FJQpM_1", (0.00, 0.00, 1.00, 1.00)),
+    "rythu-dharna": ("iVBdAclQMkQ_2", (0.00, 0.00, 1.00, 1.00)),
+    "nirudyoga":    ("vdSxfE0Ases_2", (0.00, 0.00, 1.00, 1.00)),
+    "press-meet":   ("8E2n7aSXWfk_0", (0.00, 0.00, 1.00, 1.00)),
+    "jawaharnagar": ("hOOfwFpDHLg_1", (0.00, 0.00, 1.00, 1.00)),
+    "assembly":     ("KWBdS2sPmoo_1", (0.00, 0.00, 1.00, 1.00)),
+}
 PRESS = {
     "portrait-namaste": "DSC03471",
     "portrait-kanduva": "DSC03508",
@@ -58,6 +79,18 @@ def main():
             if w == widths[1]:
                 r.save(OUT / f"{name}-{w}.jpg", quality=82, optimize=True, progressive=True)
         print(name, [f"{(OUT / f'{name}-{w}.webp').stat().st_size // 1024} KB" for w in widths], r.size)
+
+    # Portrait cut out of its studio backdrop, for the home page hero
+    cut = Image.open(ROOT / "AMR Photos" / "cutout-kanduva.png")
+    for w in (560, 920):
+        resize(cut, w).save(OUT / f"cutout-{w}.webp", quality=84, method=6)
+
+    (OUT / "events").mkdir(exist_ok=True)
+    for name, (file, box) in EVENTS.items():
+        c = crop(Image.open(SRC / "social" / f"{file}.jpg").convert("RGB"), box)
+        for w in (640, 1280):
+            resize(c, min(w, c.width)).save(OUT / "events" / f"{name}-{w}.webp", quality=78, method=6)
+        print(f'"{name}": [{c.width}, {c.height}],')
 
     # Sharing image for WhatsApp, Facebook and X (1200 x 630)
     im = cache["DSC03508"]

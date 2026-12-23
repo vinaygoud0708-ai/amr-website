@@ -36,7 +36,7 @@ ${pageHead(['In the news', 'వార్తల్లో'], ['What newspapers, TV
   </div>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>${t('Photographs for press use', 'పత్రికల కోసం ఫొటోలు')}</h2>
+  <h2 id="press-photos">${t('Photographs for press use', 'పత్రికల కోసం ఫొటోలు')}</h2>
   <p class="section-intro">${t('High-resolution portraits, October 2026.', 'అధిక నాణ్యత ఫొటోలు, అక్టోబర్ 2026.')}</p>
   <ul class="photos">${portraits.map((p) => `<li>
     <a href="img/press/${p.file}.jpg" download><img src="img/press/${p.file}-small.webp" ${attr('alt', p.caption)} width="560" height="700" loading="lazy">
