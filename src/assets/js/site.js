@@ -66,6 +66,9 @@
   if (player) {
     var playerFrame = $('.player-frame', player);
     var lastButton = null;
+    var setLink = function (link, site) {
+      $$('[data-site]', link).forEach(function (s) { s.hidden = s.dataset.site !== site; });
+    };
     var closePlayer = function () { if (player.open) player.close(); };
     player.addEventListener('close', function () {
       playerFrame.textContent = '';
@@ -89,10 +92,50 @@
       playerFrame.append(iframe);
       player.classList.toggle('player-short', isShort);
       $('.player-title', player).textContent = title;
-      $('.player-yt', player).href = 'https://www.youtube.com/' + (isShort ? 'shorts/' : 'watch?v=') + id;
+      var link = $('.player-yt', player);
+      link.href = 'https://www.youtube.com/' + (isShort ? 'shorts/' : 'watch?v=') + id;
+      setLink(link, 'youtube');
       player.showModal();
     });
   }
+
+  /* Padayatra reels: silent local copies in the same player, with a link to the original for sound. */
+  $$('[data-reel]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var video = document.createElement('video');
+      video.src = button.dataset.reel;
+      video.controls = video.autoplay = video.muted = video.loop = video.playsInline = true;
+      var title = button.getAttribute('data-' + AMR.lang() + '-title');
+      video.setAttribute('aria-label', title);
+      lastButton = button;
+      playerFrame.replaceChildren(video);
+      player.classList.add('player-short');
+      $('.player-title', player).textContent = title;
+      var link = $('.player-yt', player);
+      link.href = button.dataset.reelSource;
+      setLink(link, 'instagram');
+      player.showModal();
+    });
+  });
+
+  /* Padayatra banner: the silent loop plays only while on screen, and never when the visitor saves data or avoids motion. */
+  $$('.march-screen').forEach(function (screen) {
+    var video = $('video', screen), pause = $('.march-pause', screen);
+    var saving = navigator.connection && navigator.connection.saveData;
+    if (reduceMotion || saving || !('IntersectionObserver' in window)) return;
+    var stopped = false;
+    video.addEventListener('playing', function () { screen.classList.add('playing'); pause.hidden = false; });
+    pause.addEventListener('click', function () {
+      stopped = !stopped;
+      pause.setAttribute('aria-pressed', String(stopped));
+      if (stopped) video.pause(); else video.play();
+    });
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) { video.pause(); return; }
+      if (!video.src) video.src = window.innerWidth < 768 ? video.dataset.loopPhone : video.dataset.loopWide;
+      if (!stopped) video.play().catch(function () { /* autoplay refused: the photo stays */ });
+    }, { threshold: 0.2 }).observe(screen);
+  });
 
   /* TV: a playlist item, or the screen itself, plays on the big screen. */
   $$('.tv').forEach(function (tv) {

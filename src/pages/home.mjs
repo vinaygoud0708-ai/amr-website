@@ -1,9 +1,10 @@
 import office from '../../content/office.mjs';
 import projects from '../../content/projects.mjs';
 import { news } from '../../content/news.mjs';
-import { role, hero, numbers, topics, journey } from '../../content/leader.mjs';
+import { hero, topics, journey } from '../../content/leader.mjs';
+import { padayatra } from '../../content/padayatra.mjs';
 import { t, attr, icon, picture, dateText } from '../helpers.mjs';
-import { homeVideos, rail, tv } from '../video-ui.mjs';
+import { byId, homeVideos, rail, tv } from '../video-ui.mjs';
 import { eventImg, photoButton, viewer } from '../photo-ui.mjs';
 
 const ext = 'target="_blank" rel="noopener"';
@@ -17,17 +18,26 @@ const plural = (s) => (s.name === 'YouTube' ? ['subscribers', 'సబ్‌స�
 const CAUSES = ['farmers', 'land', 'money', 'youth', 'women', 'house'];
 const isWide = (i) => i === 0 || i === CAUSES.length - 1;
 
+const march = byId.get(padayatra.full);
+const reelCard = (r) => `
+<li class="vcard vcard-short">
+  <button type="button" class="vthumb vthumb-short" data-reel="video/${r.id}.mp4" data-reel-source="${r.url}" data-en-title="${r.title[0]}" data-te-title="${r.title[1]}" ${attr('aria-label', [`Play: ${r.title[0]}`, `ప్లే చేయండి: ${r.title[1]}`])}>
+    <img src="img/reels/${r.id}.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="vplay" aria-hidden="true"></span>
+  </button>
+  <p class="vtitle">${t(r.title)}</p>
+</li>`;
+
 const body = `
 <section class="poster" aria-labelledby="poster-name">
   <div class="poster-weave" aria-hidden="true"></div>
   <div class="wrap poster-in">
     <div class="poster-top">
-      <p class="poster-role">${t(role)}</p>
       <h1 id="poster-name">${t('Alleti', 'ఏలేటి')} <br>${t('Maheshwar Reddy', 'మహేశ్వర్ రెడ్డి')}</h1>
     </div>
     <img class="poster-figure" src="img/cutout-920.webp" srcset="img/cutout-560.webp 560w, img/cutout-920.webp 920w" sizes="(max-width: 767px) 84vw, 33rem" width="920" height="1590" fetchpriority="high" ${attr('alt', ['Sri Alleti Maheshwar Reddy, arms folded, wearing a saffron kanduva', 'కాషాయ కండువాతో చేతులు కట్టుకుని నిలబడిన శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'])}>
     <div class="poster-foot">
-      <p class="poster-line">${t(hero.headline)}</p>
+      <p class="poster-line">${t(hero.lead)}</p>
+      <p class="poster-text">${t(hero.text)}</p>
       <div class="actions">
         <a class="button button-dark" href="#watch">${icon('play')}${t('Watch his speeches', 'ప్రసంగాలు చూడండి')}</a>
         <a class="button button-line" href="campaigns.html">${t('His work across Telangana', 'రాష్ట్రవ్యాప్త పోరాటాలు')}</a>
@@ -35,9 +45,33 @@ const body = `
     </div>
   </div>
 </section>
-<section class="facts" ${attr('aria-label', ['In numbers', 'అంకెల్లో'])}><div class="wrap"><ul>
-  ${numbers.map((n) => `<li><b>${t(n.value)}</b><span>${t(n.label)}</span></li>`).join('')}
-</ul></div></section>
+
+<section class="march" aria-labelledby="march-title">
+  <div class="march-screen">
+    <img src="img/events/pad-march-1280.webp" srcset="img/events/pad-march-640.webp 640w, img/events/pad-march-1280.webp 1280w, img/events/pad-march-1920.webp 1905w" sizes="(max-width: 767px) 180vw, 100vw" width="1905" height="1069" loading="lazy" decoding="async" ${attr('alt', ['He walks at the front of the padayatra holding a flag, with the crowd filling the street behind', 'జెండా చేతబట్టి పాదయాత్ర ముందు వరుసలో నడుస్తున్న ఆయన, వెనుక వీధి నిండా జనం'])}>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop-wide="${padayatra.loop.wide}" data-loop-phone="${padayatra.loop.phone}"></video>
+    <button type="button" class="march-pause" hidden aria-pressed="false" ${attr('aria-label', ['Pause the moving background', 'కదిలే నేపథ్యాన్ని ఆపండి'])}><span aria-hidden="true"></span></button>
+    <div class="wrap march-text">
+      <p class="march-when">${t(padayatra.when)}</p>
+      <h2 id="march-title">${t(padayatra.title)}</h2>
+      <p>${t(padayatra.text)}</p>
+      <div class="actions">
+        <button type="button" class="button button-main" data-play="${march.id}" data-en-title="${march.title[0]}" data-te-title="${march.title[1]}">${icon('play')}${t('Watch the full march', 'పూర్తి పాదయాత్ర చూడండి')}</button>
+        <a class="button button-light" href="${padayatra.report}" ${ext}>${t('Read the report', 'వార్త చదవండి')}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="march-photos">
+      <li class="march-big">${photoButton('pad-wave', '(max-width: 767px) 94vw, 620px')}</li>
+      <li class="march-wide">${photoButton('pad-stage', '(max-width: 767px) 94vw, 620px')}</li>
+      <li>${photoButton('pad-petals', '(max-width: 767px) 60vw, 400px')}</li>
+      <li>${photoButton('pad-flag', '(max-width: 767px) 47vw, 400px')}</li>
+    </ul>
+    <div class="heading-row march-reels-head"><h3>${t('Reels from the march', 'పాదయాత్ర రీల్స్')}</h3><a href="${account('Instagram').url}" ${ext}>${t('More on Instagram', 'ఇన్‌స్టాగ్రామ్‌లో మరిన్ని')}</a></div>
+    <ul class="march-reels">${padayatra.reels.map(reelCard).join('')}</ul>
+  </div>
+</section>
 
 <section class="watch" id="watch" aria-labelledby="watch-title"><div class="wrap">
   <div class="heading-row"><h2 id="watch-title">${t('Watch', 'చూడండి')}</h2><a href="videos.html">${t('All videos', 'అన్ని వీడియోలు')}</a></div>

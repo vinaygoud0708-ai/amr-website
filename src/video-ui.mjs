@@ -80,7 +80,7 @@ export const playerDialog = () => `
   <div class="player-frame"></div>
   <div class="player-bar">
     <p class="player-title"></p>
-    <a class="player-yt" target="_blank" rel="noopener">${t('Watch on YouTube', 'యూట్యూబ్‌లో చూడండి')}</a>
+    <a class="player-yt" target="_blank" rel="noopener"><span data-site="youtube">${t('Watch on YouTube', 'యూట్యూబ్‌లో చూడండి')}</span><span data-site="instagram" hidden>${t('Watch with sound on Instagram', 'ఇన్‌స్టాగ్రామ్‌లో శబ్దంతో చూడండి')}</span></a>
     <button type="button" class="player-close" data-close-player>${t('Close', 'మూసివేయి')}</button>
   </div>
 </dialog>`;

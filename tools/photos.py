@@ -25,6 +25,13 @@ CROPS = {
 # Event photos from his official YouTube posts and videos (AMR Photos/social/).
 # Crops remove the corner logos and empty wall. name: (file, crop box)
 EVENTS = {
+    "pad-march":    ("pad-march", (0.004, 0.00, 0.996, 0.99)),
+    "pad-wave":     ("pad-wave", (0.00, 0.20, 1.00, 0.84)),
+    "pad-petals":   ("pad-petals", (0.00, 0.10, 1.00, 0.65)),
+    "pad-stage":    ("pad-stage", (0.00, 0.00, 1.00, 1.00)),
+    "pad-women":    ("pad-women", (0.00, 0.09, 1.00, 0.64)),
+    "pad-aerial":   ("pad-aerial", (0.00, 0.05, 1.00, 0.80)),
+    "pad-flag":     ("pad-flag", (0.00, 0.28, 1.00, 1.00)),
     "podium":       ("5-2", (0.00, 0.00, 1.00, 1.00)),
     "executive":    ("5-1", (0.00, 0.08, 1.00, 1.00)),
     "market-yard":  ("8-1", (0.00, 0.17, 1.00, 0.95)),
@@ -88,9 +95,15 @@ def main():
     (OUT / "events").mkdir(exist_ok=True)
     for name, (file, box) in EVENTS.items():
         c = crop(Image.open(SRC / "social" / f"{file}.jpg").convert("RGB"), box)
-        for w in (640, 1280):
+        for w in ((640, 1280, 1920) if name == "pad-march" else (640, 1280)):
             resize(c, min(w, c.width)).save(OUT / "events" / f"{name}-{w}.webp", quality=78, method=6)
         print(f'"{name}": [{c.width}, {c.height}],')
+
+    # Covers for the padayatra reels (content/padayatra.mjs), 4:5
+    (OUT / "reels").mkdir(exist_ok=True)
+    for f in (SRC / "social").glob("reel-*.jpg"):
+        c = crop(Image.open(f).convert("RGB"), (0, 0.12, 1, 0.823))
+        resize(c, 480).save(OUT / "reels" / f"{f.stem[5:]}.webp", quality=78, method=6)
 
     # Sharing image for WhatsApp, Facebook and X (1200 x 630)
     im = cache["DSC03508"]

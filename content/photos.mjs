@@ -1,4 +1,4 @@
-// Event photos from his official YouTube posts and videos. Text is [English, Telugu].
+// Event photos from his official Instagram reels, YouTube posts and videos. Text is [English, Telugu].
 // Files are made by tools/photos.py (EVENTS) into src/assets/img/events/. size: pixel width and height of the crop.
 // focus: the part of the picture to keep when it is cropped, as CSS object-position.
 // date: '2026-06-30', or '2026-07' when only the month is known, or '2026'.
@@ -6,7 +6,23 @@
 const post = (id) => `https://www.youtube.com/post/${id}`;
 const video = (id) => `https://www.youtube.com/watch?v=${id}`;
 
+const reel = (id) => `https://www.instagram.com/reel/${id}/`;
+
 export const photos = [
+  { file: 'pad-march', size: [1905, 1069], focus: '52% 40%', date: '2026-11-03', source: reel('DfUdGECPFw0'),
+    caption: ['Leading the Maha Padayatra through Nirmal', 'నిర్మల్‌లో మహా పాదయాత్రకు ముందు నడుస్తూ'] },
+  { file: 'pad-wave', size: [1080, 1229], focus: '50% 40%', date: '2026-11-03', source: reel('Dfb1E7wP4nv'),
+    caption: ['Among the crowd at the Maha Padayatra, under a shower of petals', 'మహా పాదయాత్రలో పూల వర్షం మధ్య ప్రజలతో'] },
+  { file: 'pad-stage', size: [1920, 1080], focus: '55% 45%', date: '2026-11-03', source: reel('DfUdGECPFw0'),
+    caption: ['The crowd at the public meeting after the march, Nirmal', 'పాదయాత్ర తర్వాత నిర్మల్ బహిరంగ సభలో జనసంద్రం'] },
+  { file: 'pad-petals', size: [1080, 1056], focus: '50% 45%', date: '2026-11-03', source: reel('DfgXnl2SVip'),
+    caption: ['Women shower petals on the march', 'పాదయాత్రపై పూలు చల్లుతున్న మహిళలు'] },
+  { file: 'pad-women', size: [1080, 1056], focus: '45% 60%', date: '2026-11-03', source: reel('Dfb1E7wP4nv'),
+    caption: ['Women at the Maha Padayatra', 'మహా పాదయాత్రలో మహిళలు'] },
+  { file: 'pad-aerial', size: [1080, 1440], focus: '50% 40%', date: '2026-11-03', source: reel('DfgXnl2SVip'),
+    caption: ['The march from above, with the tricolour', 'త్రివర్ణ పతాకంతో సాగుతున్న పాదయాత్ర'] },
+  { file: 'pad-flag', size: [1080, 1382], focus: '50% 60%', date: '2026-11-03', source: reel('DfXQZULvYuz'),
+    caption: ['Raising the flag at the head of the march', 'పాదయాత్ర ముందు వరుసలో జెండాతో'] },
   { file: 'podium', size: [1280, 854], focus: '50% 40%', date: '2026-06-30', source: post('Ugkx38K7vVff8oIRPRLjmDlp1jd7owmtRN5l'),
     caption: ['Speaking at the BJP state executive meeting, Ghatkesar', 'ఘట్‌కేసర్‌లో బీజేపీ రాష్ట్ర కార్యవర్గ సమావేశంలో ప్రసంగం'] },
   { file: 'executive', size: [1280, 786], focus: '80% 50%', date: '2026-06-30', source: post('Ugkx38K7vVff8oIRPRLjmDlp1jd7owmtRN5l'),

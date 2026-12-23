@@ -3,20 +3,17 @@
 
 export const role = ['BJP Floor Leader, Telangana Legislative Assembly', 'తెలంగాణ శాసనసభలో బీజేపీ పక్ష నేత'];
 
+// Shown beside his portrait: the first part is set large, the second as body text.
 export const hero = {
-  headline: ['The BJP’s voice in the Telangana Assembly', 'తెలంగాణ అసెంబ్లీలో బీజేపీ గళం'],
   lead: [
-    'Sri Alleti Maheshwar Reddy leads the BJP Legislature Party and represents Nirmal. From the floor of the House to paddy centres across the state, he takes people’s questions to the government.',
-    'శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తూ, నిర్మల్‌కు ప్రాతినిధ్యం వహిస్తున్నారు. సభ నుంచి రాష్ట్రవ్యాప్తంగా ధాన్యం కొనుగోలు కేంద్రాల వరకు ప్రజల ప్రశ్నలను ప్రభుత్వం ముందుంచుతున్నారు.',
+    'Alleti Maheshwar Reddy leads the BJP Legislature Party in the Telangana Assembly and represents the people of Nirmal.',
+    'ఏలేటి మహేశ్వర్ రెడ్డి తెలంగాణ శాసనసభలో బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తూ, నిర్మల్ ప్రజలకు ప్రాతినిధ్యం వహిస్తున్నారు.',
+  ],
+  text: [
+    'For him, the Assembly floor belongs to the public. He takes up the concerns of farmers, youth, women and working families, and presses the government for answers.',
+    'ఆయన దృష్టిలో శాసనసభ వేదిక ప్రజలదే. రైతులు, యువత, మహిళలు, శ్రామిక కుటుంబాల సమస్యలను లేవనెత్తి, సమాధానాల కోసం ప్రభుత్వాన్ని నిలదీస్తున్నారు.',
   ],
 };
-
-// Numbers shown under the home page portrait. Each needs a source.
-export const numbers = [
-  { value: ['1,06,400', '1,06,400'], label: ['votes in Nirmal in 2023, 54% of those polled', '2023లో నిర్మల్‌లో ఓట్లు, పోలైన వాటిలో 54%'] },
-  { value: ['50,703', '50,703'], label: ['majority, the largest in Nirmal since 2009', 'మెజారిటీ, 2009 నుంచి నిర్మల్‌లో అత్యధికం'] },
-  { value: ['1.68 lakh', '1.68 లక్షలు'], label: ['followers on Facebook, Instagram and YouTube', 'ఫేస్‌బుక్, ఇన్‌స్టాగ్రామ్, యూట్యూబ్ ఫాలోవర్లు'] },
-];
 
 // The causes he has taken up across the state. Keys are used by videos.mjs and news.mjs.
 export const topics = {
