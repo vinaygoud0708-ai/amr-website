@@ -46,7 +46,7 @@ ${strip()}
 <header class="header">
   <div class="wrap header-in">
     <a class="brand" href="index.html"${current === 'index.html' ? ' aria-current="page"' : ''}>
-      <span class="brand-mark" aria-hidden="true"></span>
+      <img class="brand-mark" src="img/bjp-logo.svg" width="141" height="151" alt="">
       <span><span class="brand-name">${t(NAME)}</span><span class="brand-role">${t('BJP Floor Leader, Telangana', 'బీజేపీ శాసనసభాపక్ష నేత')}</span></span>
     </a>
     <nav class="nav" id="nav" ${attr('aria-label', ['Main', 'ప్రధాన'])}>
@@ -94,7 +94,7 @@ const footer = (current) => `
   </div>
   <div class="wrap footer-end">
     <p>${t('In an emergency call 112. For an ambulance call 108.', 'అత్యవసర పరిస్థితిలో 112కు, అంబులెన్స్ కోసం 108కు ఫోన్ చేయండి.')}</p>
-    <p>${t('© 2026 Office of Sri Alleti Maheshwar Reddy', '© 2026 శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి కార్యాలయం')}</p>
+    <p class="footer-office"><img src="img/bjp-badge.svg" width="200" height="200" loading="lazy" ${attr('alt', ['BJP lotus logo', 'బీజేపీ కమలం గుర్తు'])}>${t('© 2026 Office of Sri Alleti Maheshwar Reddy', '© 2026 శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి కార్యాలయం')}</p>
   </div>
 </footer>
 ${FORM_PAGES.includes(current) ? '' : `

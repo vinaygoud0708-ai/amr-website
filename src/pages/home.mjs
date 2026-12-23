@@ -63,6 +63,7 @@ const body = `
     <picture aria-hidden="true"><source media="(max-width: 767px)" srcset="img/hero-bg-phone-750.webp 750w, img/hero-bg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-crowd" src="img/hero-bg-wide-1400.webp" srcset="img/hero-bg-wide-1400.webp 1400w, img/hero-bg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" alt="" fetchpriority="high"></picture>
     <picture><source media="(max-width: 767px)" srcset="img/hero-fg-phone-750.webp 750w, img/hero-fg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-him" src="img/hero-fg-wide-1400.webp" srcset="img/hero-fg-wide-1400.webp 1400w, img/hero-fg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy raising a flag in his fist at the head of the padayatra, the crowd behind him', 'పాదయాత్ర ముందు వరుసలో పిడికిలి బిగించి జెండా ఎత్తిన ఏలేటి మహేశ్వర్ రెడ్డి, వెనుక జనసంద్రం'])}></picture>
   </div>
+  <img class="rise-logo" src="img/bjp-badge.svg" width="200" height="200" ${attr('alt', ['BJP lotus logo', 'బీజేపీ కమలం గుర్తు'])}>
   <div class="rise-words">
     <h1 id="rise-name">${t('Alleti', 'ఏలేటి')} <br>${t('Maheshwar Reddy', 'మహేశ్వర్ రెడ్డి')}</h1>
     <p class="rise-caption"><span>${t(hero.caption)}</span></p>

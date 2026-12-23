@@ -127,7 +127,7 @@ html[lang="te"] .vtitle { line-height: 1.55; }
 .header { position: sticky; top: 0; z-index: 15; background: var(--white); box-shadow: 0 1px 0 var(--line); }
 .header-in { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); min-height: 4.5rem; }
 .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; text-decoration: none; }
-.brand-mark { flex: none; width: 2.5rem; height: 2.5rem; background: url(../img/mark.svg) center / contain no-repeat; }
+.brand-mark { flex: none; width: auto; height: 3.25rem; }
 .brand-name { display: block; color: var(--navy); font-size: 1.375rem; font-weight: 800; font-stretch: 85%; line-height: 1.15; white-space: nowrap; }
 .brand-role { display: block; color: #B84A00; font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
 .nav ul { display: flex; gap: clamp(0.875rem, 1.6vw, 1.625rem); }
@@ -160,6 +160,7 @@ html[lang="te"] .rise-caption > span { padding-block: 0.4em 0.08em; line-height:
 /* Depth: the caption band passes behind his arm */
 .rise-art picture:first-child img { z-index: 0; }
 .rise-him { z-index: 2; }
+.rise-logo { position: absolute; z-index: 3; top: clamp(1.25rem, 2.2vw, 2.25rem); right: var(--gutter); width: clamp(5rem, 8.75vw, 9rem); height: auto; }
 .rise h1, .rise-caption { z-index: 1; }
 .rise-text, .rise .actions { position: relative; z-index: 3; }
 .rise-text { margin-top: clamp(0.875rem, 1.5vw, 1.375rem); max-width: 41rem; padding-right: var(--gutter); font-size: clamp(1.0625rem, 0.9rem + 0.45vw, 1.3125rem); font-weight: 500; line-height: 1.5; }
@@ -176,6 +177,7 @@ html[lang="te"] .rise-text { line-height: 1.65; }
 /* Short laptop screens: keep the buttons in view */
 @media (min-width: 1024px) and (max-height: 760px) {
   .rise { min-height: 33.5rem; }
+  .rise-logo { top: 1rem; width: 6rem; }
   .rise-words { padding-block: 0.75rem; }
   .rise h1, html[lang="te"] .rise h1 { font-size: min(9.4vw, 15.5svh); }
   .rise-text { margin-top: 0.625rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.45; }
@@ -638,7 +640,9 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
 .footer-follow span { margin-left: 0.5rem; color: var(--gold); font-weight: 600; }
 .footer address + p, .footer-phone { margin-top: 0.75rem; }
 .footer-phone a { font-size: 1.375rem; font-weight: 700; text-decoration: none; }
-.footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem 1.75rem; font-size: 0.9375rem; }
+.footer-office { display: flex; align-items: center; gap: 0.75rem; }
+.footer-office img { width: 3.5rem; height: 3.5rem; }
+.footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem 1.75rem; font-size: 0.9375rem; }
 .phonebar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -691,7 +695,7 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
   .strip-phone { display: none; }
   .header-in { min-height: 4rem; column-gap: 0.5rem; padding-inline: 0.875rem; }
   .brand { gap: 0.5rem; }
-  .brand-mark { width: 2rem; height: 2rem; }
+  .brand-mark { height: 2.625rem; }
   .brand-name { font-size: min(1.125rem, 4.1vw); }
   .brand-role { font-size: min(0.8125rem, 3.3vw); white-space: nowrap; }
   .lang button { min-width: 2.75rem; padding-inline: 0.5rem; }
@@ -720,6 +724,7 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
   .home-base-photo { min-height: 0; aspect-ratio: 5 / 4; }
   .gallery { columns: 1; }
   .rise { display: block; min-height: 0; }
+  .rise-logo { top: 1rem; width: max(4.5rem, 19vw); }
   .rise-art { position: relative; aspect-ratio: 1080 / 1320; overflow: hidden; }
   .rise-art img { object-position: 50% 0; }
   .rise-art::after { content: ""; position: absolute; inset: auto 0 -1px; height: 42%; background: linear-gradient(to top, #061022 6%, rgb(6 16 34 / 0.72) 45%, transparent); }
