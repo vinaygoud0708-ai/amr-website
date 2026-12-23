@@ -140,33 +140,83 @@ html[lang="te"] .vtitle { line-height: 1.55; }
 .lang button:focus-visible { outline-offset: -4px; }
 .menu-button { display: none; }
 
-/* Home: poster. His cut-out portrait stands in front of his name. */
-.poster { position: relative; overflow: hidden; background: #F26400; color: var(--navy-deep); }
-.poster-weave { position: absolute; inset: 0 0 0 50%; background: url(../img/weave-tone.svg) 0 0 / 11rem auto; }
-.poster-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); grid-template-rows: 1fr auto; min-height: min(44rem, calc(100svh - 7.25rem)); }
-.poster-top { grid-area: 1 / 1 / 2 / 3; align-self: end; padding-top: 2.25rem; }
-.poster h1 { color: var(--white); font-size: clamp(3.5rem, min(1rem + 8.6vw, 17svh), 9rem); font-weight: 800; font-stretch: 75%; line-height: 0.9; letter-spacing: -0.02em; white-space: nowrap; }
-html[lang="te"] .poster h1 { padding-top: 0.2em; font-size: clamp(3.25rem, min(0.5rem + 9.2vw, 17svh), 9rem); line-height: 1; letter-spacing: -0.02em; }
-.poster-figure { grid-area: 1 / 2 / 3 / 3; position: absolute; right: 0; bottom: 0; width: min(100%, 33rem); height: calc(100% - 1.5rem); object-fit: cover; object-position: 50% 0; }
-.poster-foot { grid-area: 2 / 1 / 3 / 2; padding: 1.5rem 0 3rem; }
-.poster-line { max-width: 40rem; font-size: clamp(1.375rem, 1.05rem + 1.1vw, 1.9375rem); font-weight: 750; font-stretch: 90%; line-height: 1.25; text-wrap: balance; }
-html[lang="te"] .poster-line { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6875rem); line-height: 1.5; }
 .button-dark { background: var(--navy-deep); border-color: var(--navy-deep); color: var(--white); }
 .button-dark:hover { background: var(--night); }
 .button-line { border-color: var(--navy-deep); color: var(--navy-deep); }
 .button-line:hover { background: rgb(10 28 53 / 0.1); }
-.poster .button { min-height: 3.5rem; padding-inline: 1.5rem; font-size: 1.125rem; }
-.poster-text { margin-top: 0.875rem; max-width: 35rem; font-size: 1.1875rem; font-weight: 500; line-height: 1.55; }
-html[lang="te"] .poster-text { line-height: 1.7; }
+.button-white { background: var(--white); border-color: var(--white); color: var(--navy-deep); }
+.button-white:hover { background: #FFE7D1; border-color: #FFE7D1; }
+
+/* Home: the poster. One photo from the padayatra: the crowd printed in ink, him in full colour, both layers on the same canvas. */
+.rise { position: relative; display: grid; align-items: center; min-height: clamp(38rem, min(100svh - 7.25rem, 60vw), 60rem); overflow: hidden; background: #061022; color: var(--white); }
+.rise-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0 35%; }
+.rise-words { position: relative; min-width: 0; margin-left: 36vw; padding-block: 1.5rem; }
+.rise h1 { position: relative; color: var(--white); font-size: min(10vw, 19svh, 13rem); font-weight: 800; font-stretch: 75%; line-height: 0.88; letter-spacing: -0.02em; white-space: nowrap; }
+html[lang="te"] .rise h1 { padding-top: 0.16em; font-size: min(11.6vw, 17svh, 14rem); line-height: 0.98; letter-spacing: -0.02em; }
+.rise-caption { position: relative; max-width: none; margin: clamp(0.625rem, 1.4vw, 1.25rem) 0 0 -1.15em; font-size: min(3.55vw, 6.4svh, 3.5rem); padding-bottom: 14px; background: url(../img/weave-h.svg) left bottom / auto 28px repeat-x; clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%); }
+.rise-caption > span { display: block; padding: 0.32em var(--gutter) 0.28em 1.15em; background: var(--saffron); color: var(--navy-deep); font-weight: 800; font-stretch: 78%; line-height: 1.12; }
+html[lang="te"] .rise-caption { font-size: min(3.9vw, 6.4svh, 3.75rem); }
+html[lang="te"] .rise-caption > span { padding-block: 0.4em 0.08em; line-height: 1.3; }
+/* Depth: the caption band passes behind his arm */
+.rise-art picture:first-child img { z-index: 0; }
+.rise-him { z-index: 2; }
+.rise h1, .rise-caption { z-index: 1; }
+.rise-text, .rise .actions { position: relative; z-index: 3; }
+.rise-text { margin-top: clamp(0.875rem, 1.5vw, 1.375rem); max-width: 41rem; padding-right: var(--gutter); font-size: clamp(1.0625rem, 0.9rem + 0.45vw, 1.3125rem); font-weight: 500; line-height: 1.5; }
+html[lang="te"] .rise-text { line-height: 1.65; }
+.rise .actions { margin-top: clamp(1rem, 1.6vw, 1.625rem); padding-right: var(--gutter); }
+.rise .button { min-height: 3.5rem; padding-inline: 1.625rem; font-size: 1.125rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .rise-him { animation: rise-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise-caption { animation: unfurl 0.7s 0.35s cubic-bezier(0.3, 0.8, 0.2, 1) both; }
+  @keyframes rise-up { from { transform: translateY(5%); opacity: 0; } }
+  @keyframes unfurl { from { clip-path: polygon(1.5rem 0, 1.5rem 0, 0 100%, 0 100%); } }
+}
 
 /* Short laptop screens: keep the buttons in view */
-@media (min-width: 1024px) and (max-height: 800px) {
-  .poster-top { padding-top: 1rem; }
-  .poster-foot { padding: 1rem 0 1.75rem; }
-  .poster-line, html[lang="te"] .poster-line { font-size: 1.375rem; }
-  .poster-text { margin-top: 0.5rem; font-size: 1.0625rem; }
-  .poster .actions { margin-top: 1rem; }
+@media (min-width: 1024px) and (max-height: 760px) {
+  .rise { min-height: 33.5rem; }
+  .rise-words { padding-block: 0.75rem; }
+  .rise h1, html[lang="te"] .rise h1 { font-size: min(9.4vw, 15.5svh); }
+  .rise-text { margin-top: 0.625rem; max-width: 46rem; font-size: 1.0625rem; line-height: 1.45; }
+  html[lang="te"] .rise-text { line-height: 1.55; }
+  .rise .actions { margin-top: 0.75rem; }
+  .rise .button { min-height: 3rem; }
 }
+
+/* Home: the fight */
+.fight { padding-block: clamp(3rem, 6vw, 5.5rem); background: #061022; color: var(--white); }
+.fight h2 { color: var(--white); font-size: clamp(2.625rem, 1.25rem + 5.2vw, 6rem); font-weight: 800; font-stretch: 75%; line-height: 0.98; letter-spacing: -0.015em; }
+html[lang="te"] .fight h2 { line-height: 1.25; }
+.fight-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(0.75rem, 1.5vw, 1.25rem); margin-top: clamp(1.5rem, 3vw, 2.75rem); }
+.fight-shot { position: relative; display: block; width: 100%; height: clamp(24rem, 41vw, 36rem); padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: #000; cursor: pointer; }
+.fight-shot img { width: 100%; height: 100%; object-fit: cover; }
+.fight-shot .vplay { width: 3.25rem; height: 3.25rem; }
+.fight-shot .vplay::after { left: 1.25rem; top: 1rem; border-width: 0.625rem 0 0.625rem 1.0625rem; }
+.fight-shot:hover .vplay, .fight-shot:focus-visible .vplay { background: var(--gold); }
+.fight-when { margin-top: 1rem; color: var(--gold); font-weight: 700; }
+.fight h3 { margin-top: 0.125rem; color: var(--white); font-size: clamp(1.625rem, 1.2rem + 1.3vw, 2.5rem); font-weight: 800; font-stretch: 78%; }
+.fight h3 + p { margin-top: 0.5rem; color: #DCE4F0; }
+.fight-src { margin-top: 0.5rem; }
+.fight-src a { color: var(--white); font-weight: 600; }
+
+/* Home: public service */
+.serve { padding-block: var(--section); }
+.serve-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0.75rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.serve h2 { font-size: clamp(2.625rem, 1.5rem + 4.4vw, 5.25rem); font-weight: 800; font-stretch: 75%; line-height: 0.98; }
+html[lang="te"] .serve h2 { line-height: 1.25; }
+.serve-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.serve img { width: 100%; object-fit: cover; border-radius: 4px; }
+.serve-main img { height: clamp(18rem, 36vw, 32rem); }
+.serve-main h3 { margin-top: 1rem; font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem); font-weight: 800; font-stretch: 82%; }
+.serve-main p { margin-top: 0.375rem; font-size: 1.125rem; }
+.serve-grid li { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr); gap: 1.125rem; align-items: center; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.serve-grid li:first-child { padding-top: 0; border-top: 0; }
+.serve-grid li img { aspect-ratio: 4 / 3; height: auto; }
+.serve-grid li h3 { font-size: 1.3125rem; font-weight: 750; font-stretch: 88%; line-height: 1.25; }
+html[lang="te"] .serve-grid li h3 { line-height: 1.4; }
+.serve-grid li p { margin-top: 0.25rem; color: var(--muted); line-height: 1.5; }
+.serve-more { display: flex; gap: 1.5rem; margin-top: 1.5rem; font-weight: 600; }
 
 /* Home: the padayatra */
 .march { padding-bottom: clamp(3rem, 6vw, 5rem); }
@@ -192,7 +242,6 @@ html[lang="te"] .march-text > p:not(.march-when) { line-height: 1.7; }
 .march-reels-head h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); font-weight: 800; font-stretch: 82%; }
 .march-reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .poster-figure { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   @keyframes rise { from { transform: translateY(6%); opacity: 0; } }
 }
 
@@ -591,14 +640,14 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
   .field-status { grid-column: 1 / -1; }
   .footer-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .aside picture img { max-width: 30rem; width: 100%; }
-  .poster-in { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); }
-  .poster-figure { width: 23rem; }
-  .poster h1 { font-size: 8.4vw; }
-  html[lang="te"] .poster h1 { font-size: 10.2vw; }
   .tv-side { margin-top: 1.5rem; }
   .tv-list { flex: none; min-height: 0; max-height: 23rem; }
   .issues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery { columns: 2; }
+  .serve-grid, .serve-head { grid-template-columns: minmax(0, 1fr); }
+  .rise-words { margin-left: 42vw; }
+  .rise h1 { font-size: 9vw; }
+  html[lang="te"] .rise h1 { font-size: 11vw; }
   .home-base { grid-template-columns: minmax(0, 36vw) minmax(0, 1fr); }
 }
 
@@ -612,17 +661,6 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
   .lang button { min-width: 2.75rem; padding-inline: 0.5rem; }
   .lang button[aria-pressed="true"] { display: none; } /* phones show one button: the other language */
   .menu-button { width: 2.75rem; height: 2.75rem; }
-  .poster-weave { inset: 0; }
-  .poster-in { display: flex; flex-direction: column; min-height: 0; padding-inline: 0; }
-  .poster-top { align-self: stretch; padding: 1.5rem var(--gutter) 0; }
-  .poster h1, html[lang="te"] .poster h1 { font-size: min(17.2vw, 6rem); }
-  html[lang="en"] .poster h1 { font-size: min(14.8vw, 6rem); }
-  .poster-figure { position: relative; align-self: center; width: 84vw; height: 98vw; margin-top: -5.5vw; }
-  .poster-foot { position: relative; padding: 1.25rem var(--gutter) 1.5rem; background: var(--navy-deep); color: var(--white); }
-  .poster .button-dark { background: var(--saffron); border-color: var(--saffron); color: var(--navy-deep); }
-  .poster .button-line { border-color: rgb(255 255 255 / 0.7); color: var(--white); }
-  .poster .actions { margin-top: 1rem; }
-  .poster .actions .button, .ticket-actions .button { flex: 1 1 100%; }
   .watch .wrap { overflow: hidden; }
   .tv-screen { margin-inline: calc(var(--gutter) * -1); border-radius: 0; }
   .tv-screen .vplay { left: 1rem; bottom: 1rem; width: 4rem; height: 4rem; }
@@ -645,6 +683,25 @@ input[type="file"]::file-selector-button { min-height: 2.25rem; margin-right: 0.
   .home-base { grid-template-columns: minmax(0, 1fr); }
   .home-base-photo { min-height: 0; aspect-ratio: 5 / 4; }
   .gallery { columns: 1; }
+  .rise { display: block; min-height: 0; }
+  .rise-art { position: relative; aspect-ratio: 1080 / 1320; overflow: hidden; }
+  .rise-art img { object-position: 50% 0; }
+  .rise-art::after { content: ""; position: absolute; inset: auto 0 -1px; height: 42%; background: linear-gradient(to top, #061022 6%, rgb(6 16 34 / 0.72) 45%, transparent); }
+  .rise-words { margin: -5.25rem 0 0; padding: 0 0 2rem var(--gutter); }
+  .rise h1 { font-size: min(14.6vw, 7rem); }
+  html[lang="te"] .rise h1 { font-size: min(19vw, 8.5rem); }
+  .rise-caption, html[lang="te"] .rise-caption { margin-left: calc(var(--gutter) * -1); clip-path: none; animation: none; font-size: min(6.9vw, 3.25rem); }
+  html[lang="te"] .rise-caption { font-size: min(8vw, 3.5rem); }
+  .rise-caption > span { padding: 0.5em var(--gutter) 0.45em; }
+  html[lang="te"] .rise-caption > span { padding-block: 0.5em 0.2em; }
+  .rise-art::after { z-index: 2; }
+  .rise h1, .rise-caption { z-index: 3; }
+  .rise .button { flex: 1 1 100%; }
+  .fight-row { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .fight-shot { height: 118vw; }
+  .fight-row > li:first-child .fight-shot { height: 66vw; }
+  .serve-main img { height: 78vw; }
+  .serve-grid li { grid-template-columns: minmax(0, 8.25rem) minmax(0, 1fr); align-items: start; }
   .march-screen { min-height: 86svh; }
   .march-text { padding-block: 10rem 1.75rem; }
   .march-when { font-size: 1.0625rem; }

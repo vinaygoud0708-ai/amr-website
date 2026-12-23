@@ -9,6 +9,14 @@ const video = (id) => `https://www.youtube.com/watch?v=${id}`;
 const reel = (id) => `https://www.instagram.com/reel/${id}/`;
 
 export const photos = [
+  { file: 'zero-hour', size: [1280, 576], focus: '55% 40%', date: '2026-12-23', source: video('vDcR9AeoClM'),
+    caption: ['Speaking in Zero Hour, Telangana Assembly', 'తెలంగాణ శాసనసభ జీరో అవర్‌లో ప్రసంగం'] },
+  { file: 'custody', size: [1080, 1392], focus: '45% 40%', date: '2026-09-03', source: reel('Dc0yVqFP5on'),
+    caption: ['Held by police at the Secretariat gates, Hyderabad', 'హైదరాబాద్ సచివాలయం గేటు వద్ద పోలీసుల అదుపులో'] },
+  { file: 'deeksha', size: [1080, 1392], focus: '55% 35%', date: '2026-09-05', source: reel('Dc6MRypSGOJ'),
+    caption: ['Speaking at the BJP Maha Deeksha, Indira Park', 'ఇందిరా పార్క్ బీజేపీ మహా దీక్షలో ప్రసంగం'] },
+  { file: 'house-arrest', size: [1280, 720], focus: '32% 40%', date: '2025-04-01', source: video('3jK-FyMoyeo'),
+    caption: ['Stopped by police outside his home, Hyderabad', 'హైదరాబాద్‌లో ఇంటి వద్ద అడ్డుకున్న పోలీసులు'] },
   { file: 'pad-march', size: [1905, 1069], focus: '52% 40%', date: '2026-11-03', source: reel('DfUdGECPFw0'),
     caption: ['Leading the Maha Padayatra through Nirmal', 'నిర్మల్‌లో మహా పాదయాత్రకు ముందు నడుస్తూ'] },
   { file: 'pad-wave', size: [1080, 1229], focus: '50% 40%', date: '2026-11-03', source: reel('Dfb1E7wP4nv'),

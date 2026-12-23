@@ -1,11 +1,11 @@
 import office from '../../content/office.mjs';
 import projects from '../../content/projects.mjs';
 import { news } from '../../content/news.mjs';
-import { hero, topics, journey } from '../../content/leader.mjs';
+import { hero, fight, service, topics, journey } from '../../content/leader.mjs';
 import { padayatra } from '../../content/padayatra.mjs';
 import { t, attr, icon, picture, dateText } from '../helpers.mjs';
 import { byId, homeVideos, rail, tv } from '../video-ui.mjs';
-import { eventImg, photoButton, viewer } from '../photo-ui.mjs';
+import { eventImg, photo, photoButton, viewer } from '../photo-ui.mjs';
 
 const ext = 'target="_blank" rel="noopener"';
 const wide = homeVideos.filter((v) => !v.short);
@@ -27,24 +27,46 @@ const reelCard = (r) => `
   <p class="vtitle">${t(r.title)}</p>
 </li>`;
 
+const fightItem = (f) => {
+  const p = photo(f.photo);
+  const v = f.play && byId.get(f.play);
+  const label = v ? v.title : f.name;
+  const play = f.play
+    ? `data-play="${f.play}"`
+    : `data-reel="video/${f.reel}.mp4" data-reel-source="https://www.instagram.com/reel/${f.reel}/"`;
+  return `
+<li>
+  <button type="button" class="fight-shot" ${play} data-en-title="${label[0]}" data-te-title="${label[1]}" ${attr('aria-label', [`Play the video: ${f.name[0]}`, `వీడియో చూడండి: ${f.name[1]}`])}>
+    <img src="img/events/${p.file}-1280.webp" srcset="img/events/${p.file}-640.webp 640w, img/events/${p.file}-1280.webp ${Math.min(1280, p.size[0])}w" sizes="(max-width: 767px) 94vw, 44vw" alt="" width="${p.size[0]}" height="${p.size[1]}" style="object-position:${p.focus}" loading="lazy" decoding="async"><span class="vplay" aria-hidden="true"></span>
+  </button>
+  <p class="fight-when">${t(f.when)}</p>
+  <h3>${t(f.name)}</h3>
+  <p>${t(f.text)}</p>
+  ${f.source ? `<p class="fight-src"><a href="${f.source.url}" ${ext}>${t(`Reported by ${f.source.name}`, `${f.source.name} వార్త`)}</a></p>` : ''}
+</li>`;
+};
+
 const body = `
-<section class="poster" aria-labelledby="poster-name">
-  <div class="poster-weave" aria-hidden="true"></div>
-  <div class="wrap poster-in">
-    <div class="poster-top">
-      <h1 id="poster-name">${t('Alleti', 'ఏలేటి')} <br>${t('Maheshwar Reddy', 'మహేశ్వర్ రెడ్డి')}</h1>
-    </div>
-    <img class="poster-figure" src="img/cutout-920.webp" srcset="img/cutout-560.webp 560w, img/cutout-920.webp 920w" sizes="(max-width: 767px) 84vw, 33rem" width="920" height="1590" fetchpriority="high" ${attr('alt', ['Sri Alleti Maheshwar Reddy, arms folded, wearing a saffron kanduva', 'కాషాయ కండువాతో చేతులు కట్టుకుని నిలబడిన శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'])}>
-    <div class="poster-foot">
-      <p class="poster-line">${t(hero.lead)}</p>
-      <p class="poster-text">${t(hero.text)}</p>
-      <div class="actions">
-        <a class="button button-dark" href="#watch">${icon('play')}${t('Watch his speeches', 'ప్రసంగాలు చూడండి')}</a>
-        <a class="button button-line" href="campaigns.html">${t('His work across Telangana', 'రాష్ట్రవ్యాప్త పోరాటాలు')}</a>
-      </div>
+<section class="rise" aria-labelledby="rise-name">
+  <div class="rise-art">
+    <picture aria-hidden="true"><source media="(max-width: 767px)" srcset="img/hero-bg-phone-750.webp 750w, img/hero-bg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-crowd" src="img/hero-bg-wide-1400.webp" srcset="img/hero-bg-wide-1400.webp 1400w, img/hero-bg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" alt="" fetchpriority="high"></picture>
+    <picture><source media="(max-width: 767px)" srcset="img/hero-fg-phone-750.webp 750w, img/hero-fg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-him" src="img/hero-fg-wide-1400.webp" srcset="img/hero-fg-wide-1400.webp 1400w, img/hero-fg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy raising a flag in his fist at the head of the padayatra, the crowd behind him', 'పాదయాత్ర ముందు వరుసలో పిడికిలి బిగించి జెండా ఎత్తిన ఏలేటి మహేశ్వర్ రెడ్డి, వెనుక జనసంద్రం'])}></picture>
+  </div>
+  <div class="rise-words">
+    <h1 id="rise-name">${t('Alleti', 'ఏలేటి')} <br>${t('Maheshwar Reddy', 'మహేశ్వర్ రెడ్డి')}</h1>
+    <p class="rise-caption"><span>${t(hero.caption)}</span></p>
+    <p class="rise-text">${t(hero.text)}</p>
+    <div class="actions">
+      <a class="button button-white" href="#fight">${t('See his fight', 'ఆయన పోరాటం చూడండి')}</a>
+      <a class="button button-light" href="praja-darbar.html">${t('Tell him your problem', 'మీ సమస్య చెప్పండి')}</a>
     </div>
   </div>
 </section>
+
+<section class="fight" id="fight" aria-labelledby="fight-title"><div class="wrap">
+  <h2 id="fight-title">${t(fight.title)}</h2>
+  <ol class="fight-row">${fight.items.map(fightItem).join('')}</ol>
+</div></section>
 
 <section class="march" aria-labelledby="march-title">
   <div class="march-screen">
@@ -73,6 +95,30 @@ const body = `
   </div>
 </section>
 
+<section class="serve" aria-labelledby="serve-title"><div class="wrap">
+  <div class="serve-head"><h2 id="serve-title">${t(service.title)}</h2><p class="lead">${t(service.lead)}</p></div>
+  <div class="serve-grid">
+    <article class="serve-main">${eventImg(service.main.photo, '(max-width: 1023px) 94vw, 56vw')}
+      <div><h3>${t(service.main.name)}</h3><p>${t(service.main.text)}</p></div></article>
+    <ul>${service.items.map((s) => `<li>${eventImg(s.photo, '(max-width: 767px) 38vw, 220px')}<div><h3>${t(s.name)}</h3><p>${t(s.text)}</p></div></li>`).join('')}</ul>
+  </div>
+  <p class="serve-more"><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a><a href="development.html">${t('Works in Nirmal', 'నిర్మల్ పనులు')}</a></p>
+</div></section>
+
+<section class="home-base" aria-labelledby="base-title">
+  <div class="home-base-photo">${picture({ name: 'hero', widths: [640, 960, 1400], jpg: 960, ratio: [1400, 1400], sizes: '(max-width: 767px) 100vw, 42vw', alt: ['Sri Alleti Maheshwar Reddy greeting with folded hands', 'చేతులు జోడించి నమస్కరిస్తున్న శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'] })}</div>
+  <div class="home-base-text">
+    <h2 id="base-title">${t('Namaste, Nirmal', 'నమస్తే నిర్మల్')}</h2>
+    <p class="lead">${t(`His home town and his constituency: ${projects.length} reported works, eight mandals, and an office to take your call.`, `ఆయన సొంత ఊరు, నియోజకవర్గం. ఎనిమిది మండలాల్లో ${projects.length} పనులు, మీ సమస్య వినే కార్యాలయం.`)}</p>
+    <ul class="services">
+      <li><a href="praja-darbar.html"><b>${t('Register a grievance', 'ఫిర్యాదు నమోదు')}</b><span>${t('Roads, water, power, pensions, land', 'రోడ్లు, నీరు, విద్యుత్, పింఛన్లు, భూమి')}</span></a></li>
+      <li><a href="appointments.html"><b>${t('Book an appointment', 'అపాయింట్‌మెంట్ కోరండి')}</b><span>${t('In Nirmal or Hyderabad', 'నిర్మల్‌లో లేదా హైదరాబాద్‌లో')}</span></a></li>
+      <li><a href="schemes.html"><b>${t('Schemes and CMRF', 'పథకాలు, సీఎంఆర్‌ఎఫ్')}</b><span>${t('Who can apply and what to take', 'ఎవరు అర్హులు, ఏ పత్రాలు కావాలి')}</span></a></li>
+      <li><a href="development.html"><b>${t('Works in Nirmal', 'నిర్మల్ పనులు')}</b><span>${t('By mandal, with sources', 'మండలాల వారీగా, ఆధారాలతో')}</span></a></li>
+    </ul>
+    <p class="services-call"><a class="button button-main" href="tel:${office.helpline.tel}">${icon('phone')}${office.helpline.display}</a> <span>${t('Call or WhatsApp', 'ఫోన్ లేదా వాట్సాప్')}</span></p>
+  </div>
+</section>
 <section class="watch" id="watch" aria-labelledby="watch-title"><div class="wrap">
   <div class="heading-row"><h2 id="watch-title">${t('Watch', 'చూడండి')}</h2><a href="videos.html">${t('All videos', 'అన్ని వీడియోలు')}</a></div>
   ${tv({ id: 'tv', channels: [
@@ -87,16 +133,6 @@ const body = `
   <div class="heading-row"><h2 id="causes-title">${t('What he fights for', 'ఆయన పోరాటం దేని కోసం')}</h2><a href="campaigns.html">${t('All campaigns', 'అన్ని పోరాటాలు')}</a></div>
   <ul class="issues">
     ${CAUSES.map((key, i) => `<li${isWide(i) ? ' class="issue-wide"' : ''}><a href="campaigns.html#topic-${key}">${eventImg(topics[key].photo, isWide(i) ? '(max-width: 767px) 94vw, 720px' : '(max-width: 767px) 80vw, 720px', { decorative: true })}<span class="issue-text"><b>${t(topics[key].name)}</b><span>${t(topics[key].line)}</span></span></a></li>`).join('')}
-  </ul>
-</div></section>
-
-<section class="section section-soft" aria-labelledby="people-title"><div class="wrap">
-  <div class="heading-row"><h2 id="people-title">${t('Among the people', 'ప్రజల మధ్య')}</h2><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a></div>
-  <ul class="mosaic">
-    <li class="mosaic-big">${photoButton('podium', '(max-width: 767px) 94vw, 800px')}</li>
-    <li class="mosaic-wide">${photoButton('executive', '(max-width: 767px) 94vw, 620px')}</li>
-    <li>${photoButton('market-yard', '(max-width: 767px) 60vw, 380px')}</li>
-    <li>${photoButton('nadda', '(max-width: 767px) 60vw, 380px')}</li>
   </ul>
 </div></section>
 
@@ -136,20 +172,6 @@ const body = `
   </div>
 </div></section>
 
-<section class="home-base" aria-labelledby="base-title">
-  <div class="home-base-photo">${picture({ name: 'hero', widths: [640, 960, 1400], jpg: 960, ratio: [1400, 1400], sizes: '(max-width: 767px) 100vw, 42vw', alt: ['Sri Alleti Maheshwar Reddy greeting with folded hands', 'చేతులు జోడించి నమస్కరిస్తున్న శ్రీ ఏలేటి మహేశ్వర్ రెడ్డి'] })}</div>
-  <div class="home-base-text">
-    <h2 id="base-title">${t('Namaste, Nirmal', 'నమస్తే నిర్మల్')}</h2>
-    <p class="lead">${t(`His home town and his constituency: ${projects.length} reported works, eight mandals, and an office to take your call.`, `ఆయన సొంత ఊరు, నియోజకవర్గం. ఎనిమిది మండలాల్లో ${projects.length} పనులు, మీ సమస్య వినే కార్యాలయం.`)}</p>
-    <ul class="services">
-      <li><a href="praja-darbar.html"><b>${t('Register a grievance', 'ఫిర్యాదు నమోదు')}</b><span>${t('Roads, water, power, pensions, land', 'రోడ్లు, నీరు, విద్యుత్, పింఛన్లు, భూమి')}</span></a></li>
-      <li><a href="appointments.html"><b>${t('Book an appointment', 'అపాయింట్‌మెంట్ కోరండి')}</b><span>${t('In Nirmal or Hyderabad', 'నిర్మల్‌లో లేదా హైదరాబాద్‌లో')}</span></a></li>
-      <li><a href="schemes.html"><b>${t('Schemes and CMRF', 'పథకాలు, సీఎంఆర్‌ఎఫ్')}</b><span>${t('Who can apply and what to take', 'ఎవరు అర్హులు, ఏ పత్రాలు కావాలి')}</span></a></li>
-      <li><a href="development.html"><b>${t('Works in Nirmal', 'నిర్మల్ పనులు')}</b><span>${t('By mandal, with sources', 'మండలాల వారీగా, ఆధారాలతో')}</span></a></li>
-    </ul>
-    <p class="services-call"><a class="button button-main" href="tel:${office.helpline.tel}">${icon('phone')}${office.helpline.display}</a> <span>${t('Call or WhatsApp', 'ఫోన్ లేదా వాట్సాప్')}</span></p>
-  </div>
-</section>
 ${viewer()}
 `;
 

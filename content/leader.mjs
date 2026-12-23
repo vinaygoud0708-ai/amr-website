@@ -3,15 +3,45 @@
 
 export const role = ['BJP Floor Leader, Telangana Legislative Assembly', 'తెలంగాణ శాసనసభలో బీజేపీ పక్ష నేత'];
 
-// Shown beside his portrait: the first part is set large, the second as body text.
+// The poster at the top of the home page: his name, this caption, then the text.
 export const hero = {
-  lead: [
-    'Alleti Maheshwar Reddy leads the BJP Legislature Party in the Telangana Assembly and represents the people of Nirmal.',
-    'ఏలేటి మహేశ్వర్ రెడ్డి తెలంగాణ శాసనసభలో బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తూ, నిర్మల్ ప్రజలకు ప్రాతినిధ్యం వహిస్తున్నారు.',
-  ],
+  caption: ['The Assembly floor belongs to the public', 'శాసనసభ వేదిక ప్రజలదే'],
   text: [
-    'For him, the Assembly floor belongs to the public. He takes up the concerns of farmers, youth, women and working families, and presses the government for answers.',
-    'ఆయన దృష్టిలో శాసనసభ వేదిక ప్రజలదే. రైతులు, యువత, మహిళలు, శ్రామిక కుటుంబాల సమస్యలను లేవనెత్తి, సమాధానాల కోసం ప్రభుత్వాన్ని నిలదీస్తున్నారు.',
+    'He leads the BJP Legislature Party in the Telangana Assembly and represents the people of Nirmal. He takes up the concerns of farmers, youth, women and working families, and presses the government for answers.',
+    'తెలంగాణ శాసనసభలో బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తూ, నిర్మల్ ప్రజలకు ప్రాతినిధ్యం వహిస్తున్నారు. రైతులు, యువత, మహిళలు, శ్రామిక కుటుంబాల సమస్యలను లేవనెత్తి, సమాధానాల కోసం ప్రభుత్వాన్ని నిలదీస్తున్నారు.',
+  ],
+};
+
+// "They stopped him": three confrontations, oldest first. The Maha Padayatra section follows on from the last one.
+// photo: a file from photos.mjs. play: a YouTube id, or reel: a file in src/assets/video/ with its Instagram address.
+export const fight = {
+  title: ['They stopped him. He did not stop.', 'ఆపారు.. ఆయన ఆగలేదు'],
+  items: [
+    { photo: 'house-arrest', when: ['1 April 2025', '1 ఏప్రిల్ 2025'], name: ['House arrest', 'గృహ నిర్బంధం'],
+      text: ['Police kept him at home as BJP legislators set out for the Gachibowli land. Two weeks earlier he had been arrested at the Assembly over the same auction.', 'గచ్చిబౌలి భూముల వద్దకు బయలుదేరిన బీజేపీ ప్రజాప్రతినిధులను అడ్డుకుని, ఆయనను ఇంట్లోనే నిర్బంధించారు. రెండు వారాల ముందు అదే వేలంపై అసెంబ్లీ వద్ద అరెస్ట్ అయ్యారు.'],
+      play: '3jK-FyMoyeo', source: { name: 'AP7AM', url: 'https://www.ap7am.com/en/97947/bjp-legislators-on-way-to-hyderabad-varsity-detained' } },
+    { photo: 'custody', when: ['3 September 2026', '3 సెప్టెంబర్ 2026'], name: ['Taken into custody', 'పోలీసుల అదుపులోకి'],
+      text: ['He stood with students at the Secretariat over unpaid fee reimbursement. Police took him away.', 'పెండింగ్ ఫీజు రీయింబర్స్‌మెంట్ కోసం విద్యార్థుల పక్షాన సచివాలయం వద్ద నిలబడ్డారు. పోలీసులు అదుపులోకి తీసుకున్నారు.'],
+      reel: 'Dc0yVqFP5on', source: { name: 'Telangana Today', url: 'https://telanganatoday.com/fee-reimbursement-protests-rock-hyderabad-bjp-leaders-detained' } },
+    { photo: 'deeksha', when: ['5 September 2026', '5 సెప్టెంబర్ 2026'], name: ['Back in two days', 'రెండు రోజుల్లోనే మళ్లీ'],
+      text: ['At Indira Park for the Maha Deeksha, with families whose land was put on the 22-A list.', '22-A జాబితాలో భూములు చేర్చిన కుటుంబాల కోసం ఇందిరా పార్క్ మహా దీక్షలో.'],
+      reel: 'Dc6MRypSGOJ', source: null },
+  ],
+};
+
+// Public service: what he did for people, newest first.
+export const service = {
+  title: ['Public service', 'ప్రజాసేవ'],
+  lead: ['The other half of the fight: a hospital that needs its machines, a harvest that needs sacks, a school that needs rooms.', 'పోరాటంలో మరో సగం: పరికరాలు రావాల్సిన ఆసుపత్రి, గోనె సంచులు కావాల్సిన పంట, గదులు కావాల్సిన పాఠశాల.'],
+  main: { photo: 'farmers', name: ['With maize farmers at the Sarangapur market yard', 'సారంగాపూర్ మార్కెట్ యార్డ్‌లో మొక్కజొన్న రైతులతో'],
+    text: ['Maize lay in heaps, unsold. He walked the yard, heard the farmers out and told officials to arrange sacks and transport.', 'అమ్ముడుపోక కుప్పలుగా పడి ఉన్న మొక్కజొన్న. యార్డ్ అంతా తిరిగి రైతుల మాట విని, గోనె సంచులు, రవాణా ఏర్పాటు చేయాలని అధికారులను ఆదేశించారు.'] },
+  items: [
+    { photo: 'zero-hour', name: ['₹10 crore of equipment for Nirmal’s critical care hospital', 'నిర్మల్ క్రిటికల్ కేర్ ఆసుపత్రికి ₹10 కోట్ల పరికరాలు'],
+      text: ['Raised in Zero Hour, with a 30-bed hospital for Laxmanchanda.', 'లక్ష్మణచాందకు 30 పడకల ఆసుపత్రితో పాటు జీరో అవర్‌లో కోరారు.'] },
+    { photo: 'kgbv', name: ['More rooms for the girls’ school in Jam', 'జాం బాలికల విద్యాలయానికి అదనపు గదులు'],
+      text: ['Laid the foundation stone at the KGBV residential school.', 'కేజీబీవీలో అదనపు గదులకు శంకుస్థాపన చేశారు.'] },
+    { photo: 'disha', name: ['Central schemes, checked line by line', 'కేంద్ర పథకాల అమలుపై సమీక్ష'],
+      text: ['At the DISHA district review with MP Godam Nagesh.', 'ఎంపీ గోడం నగేష్‌తో కలిసి దిశా సమావేశంలో.'] },
   ],
 };
 

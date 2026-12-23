@@ -16,6 +16,5 @@ await mkdir(out, { recursive: true });
 await cp(path.join(src, 'assets'), out, { recursive: true });
 await writeFile(path.join(out, 'img', 'weave-v.svg'), weave(false));
 await writeFile(path.join(out, 'img', 'weave-h.svg'), weave(true));
-await writeFile(path.join(out, 'img', 'weave-tone.svg'), weave(false, ['#F26400', '#F8740F']));
 await Promise.all(pages.map((p) => writeFile(path.join(out, p.file), page(p).replace(/^\s*\n/gm, ''))));
 console.log(`Built ${pages.length} pages into ${out}`);

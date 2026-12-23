@@ -25,6 +25,10 @@ CROPS = {
 # Event photos from his official YouTube posts and videos (AMR Photos/social/).
 # Crops remove the corner logos and empty wall. name: (file, crop box)
 EVENTS = {
+    "zero-hour":    ("zero-hour", (0.00, 0.00, 1.00, 0.80)),
+    "custody":      ("custody", (0.00, 0.155, 1.00, 0.88)),
+    "deeksha":      ("deeksha", (0.00, 0.115, 1.00, 0.84)),
+    "house-arrest": ("3jK-FyMoyeo_2", (0.00, 0.00, 1.00, 1.00)),
     "pad-march":    ("pad-march", (0.004, 0.00, 0.996, 0.99)),
     "pad-wave":     ("pad-wave", (0.00, 0.20, 1.00, 0.84)),
     "pad-petals":   ("pad-petals", (0.00, 0.10, 1.00, 0.65)),
@@ -94,10 +98,18 @@ def main():
 
     (OUT / "events").mkdir(exist_ok=True)
     for name, (file, box) in EVENTS.items():
-        c = crop(Image.open(SRC / "social" / f"{file}.jpg").convert("RGB"), box)
+        src = next((SRC / "social").glob(f"{file}.*"))
+        c = crop(Image.open(src).convert("RGB"), box)
         for w in ((640, 1280, 1920) if name == "pad-march" else (640, 1280)):
             resize(c, min(w, c.width)).save(OUT / "events" / f"{name}-{w}.webp", quality=78, method=6)
         print(f'"{name}": [{c.width}, {c.height}],')
+
+    # Home page poster: background (crowd in ink) and foreground (him in colour) on the same canvas
+    for name, widths in (("wide", (1400, 2800)), ("phone", (750, 1080))):
+        for layer in ("bg", "fg"):
+            im = Image.open(SRC / "hero" / f"{layer}-{name}.png")
+            for w in widths:
+                resize(im, w).save(OUT / f"hero-{layer}-{name}-{w}.webp", quality=80 if layer == "bg" else 86, method=6)
 
     # Covers for the padayatra reels (content/padayatra.mjs), 4:5
     (OUT / "reels").mkdir(exist_ok=True)
@@ -105,12 +117,7 @@ def main():
         c = crop(Image.open(f).convert("RGB"), (0, 0.12, 1, 0.823))
         resize(c, 480).save(OUT / "reels" / f"{f.stem[5:]}.webp", quality=78, method=6)
 
-    # Sharing image for WhatsApp, Facebook and X (1200 x 630)
-    im = cache["DSC03508"]
-    h = im.width * 630 / 1200
-    top = im.height * 0.055
-    share = im.crop((0, round(top), im.width, round(top + h))).resize((1200, 630), Image.LANCZOS)
-    share.save(OUT / "share.jpg", quality=84, optimize=True, progressive=True)
+    # share.jpg (the picture shown on WhatsApp, Facebook and X) is a screenshot of the home page poster, made by hand.
 
     for name, file in PRESS.items():
         im = cache.setdefault(file, load(file)).copy()

@@ -10,7 +10,7 @@ YouTube uploads from his channel.
 
 | To change | Edit |
 |---|---|
-| Hero text, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
+| Poster caption and text, the fight, public service, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
 | Maha Padayatra section: text, reels, background loop | `content/padayatra.mjs` (video files in `src/assets/video/`) |
 | Hand-picked videos and their titles | `content/videos.mjs` |
 | Event photos and captions | `content/photos.mjs`, then `python tools/photos.py` |
