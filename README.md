@@ -12,6 +12,7 @@ YouTube uploads from his channel.
 |---|---|
 | Poster caption and text, the fight, public service, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
 | Maha Padayatra section: text, reels, background loop | `content/padayatra.mjs` (video files in `src/assets/video/`) |
+| “Among the people” wall and mosaic, “With national leaders” photos | `content/people.mjs` (photos come from `content/photos.mjs`, loops from `src/assets/video/`) |
 | Hand-picked videos and their titles | `content/videos.mjs` |
 | Event photos and captions | `content/photos.mjs`, then `python tools/photos.py` |
 | News reports (the ticker shows the newest) | `content/news.mjs` |

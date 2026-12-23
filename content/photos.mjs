@@ -1,7 +1,7 @@
 // Event photos from his official Instagram reels, YouTube posts and videos. Text is [English, Telugu].
 // Files are made by tools/photos.py (EVENTS) into src/assets/img/events/. size: pixel width and height of the crop.
 // focus: the part of the picture to keep when it is cropped, as CSS object-position.
-// date: '2026-06-30', or '2026-07' when only the month is known, or '2026'.
+// date: '2026-06-30', or '2026-07' when only the month is known, '2026', or null when it is not known.
 
 const post = (id) => `https://www.youtube.com/post/${id}`;
 const video = (id) => `https://www.youtube.com/watch?v=${id}`;
@@ -9,6 +9,40 @@ const video = (id) => `https://www.youtube.com/watch?v=${id}`;
 const reel = (id) => `https://www.instagram.com/reel/${id}/`;
 
 export const photos = [
+  { file: 'modi', size: [1031, 1018], focus: '55% 20%', date: null, source: reel('DWLqohfEaR_'),
+    caption: ['With Prime Minister Narendra Modi', 'ప్రధానమంత్రి నరేంద్ర మోదీతో'] },
+  { file: 'amit-shah', size: [720, 1024], focus: '55% 20%', date: null, source: reel('DfNSz6JvMG1'),
+    caption: ['With Union Home Minister Amit Shah', 'కేంద్ర హోంమంత్రి అమిత్ షాతో'] },
+  { file: 'modi-nirmal', size: [1080, 971], focus: '48% 40%', date: '2023-11-26', source: video('Yd502zQA0DM'),
+    caption: ['On stage with Prime Minister Modi in Nirmal', 'నిర్మల్ సభా వేదికపై ప్రధాని మోదీతో'] },
+  { file: 'nitin-nabin', size: [720, 396], focus: '50% 40%', date: '2026-06-28', source: reel('DaIaNxPPWg5'),
+    caption: ['Welcoming BJP National President Nitin Nabin to Hyderabad', 'హైదరాబాద్‌లో బీజేపీ జాతీయ అధ్యక్షులు నితిన్ నబిన్‌కు స్వాగతం'] },
+  { file: 'gadkari', size: [1016, 730], focus: '52% 40%', date: '2026-11', source: reel('Df9JDoYPRIV'),
+    caption: ['Honouring Union Minister Nitin Gadkari, Hyderabad', 'హైదరాబాద్‌లో కేంద్ర మంత్రి నితిన్ గడ్కరీకి సన్మానం'] },
+  { file: 'vaishnaw', size: [576, 594], focus: '60% 25%', date: '2026-07-30', source: reel('DbdXB58Pq7d'),
+    caption: ['Asking Railway Minister Ashwini Vaishnaw for the Adilabad–Nirmal–Armoor line', 'ఆదిలాబాద్–నిర్మల్–ఆర్మూర్ రైల్వే లైన్ కోసం రైల్వే మంత్రి అశ్వినీ వైష్ణవ్‌కు వినతి'] },
+  { file: 'p-farmers', size: [1080, 1670], focus: '50% 45%', date: '2026-05-26', source: reel('DYy11EWPqM6'),
+    caption: ['A farmer’s embrace on the Rythu Gosa yatra', 'రైతు గోస యాత్రలో రైతు ఆలింగనం'] },
+  { file: 'farmers-grain', size: [1080, 1440], focus: '35% 25%', date: '2026-06', source: reel('DZo8tIHPEv9'),
+    caption: ['With farmers beside their heaps of grain', 'ధాన్యం కుప్పల వద్ద రైతులతో'] },
+  { file: 'women-shg', size: [1080, 1114], focus: '60% 20%', date: '2026-08-04', source: reel('Dbn1uT-PQro'),
+    caption: ['With women’s group members in Peechara, Laxmanchanda', 'లక్ష్మణచాంద మండలం పీచరలో మహిళా సంఘాల సభ్యులతో'] },
+  { file: 'p-women', size: [1080, 1267], focus: '50% 60%', date: '2026-10-18', source: reel('DeoNnzMPkHU'),
+    caption: ['Greeting women at the Bathukamma celebrations, Nirmal', 'నిర్మల్ బతుకమ్మ సంబరాల్లో మహిళలతో'] },
+  { file: 'bathukamma', size: [1080, 1075], focus: '50% 20%', date: '2026-10-18', source: reel('DeoNnzMPkHU'),
+    caption: ['Bathukamma dance, Nirmal', 'నిర్మల్‌లో బతుకమ్మ ఆట'] },
+  { file: 'children', size: [1080, 1574], focus: '50% 25%', date: '2026-11-15', source: reel('DfwhGLCytkM'),
+    caption: ['With children at the new anganwadi, Koritikal', 'కోరిటికల్ కొత్త అంగన్‌వాడీలో చిన్నారులతో'] },
+  { file: 'schoolgirls', size: [1080, 1133], focus: '40% 30%', date: '2026-07-05', source: reel('DaZbT4HPjC-'),
+    caption: ['Meeting students of the KGBV school, Jam', 'జాం కేజీబీవీ విద్యార్థినులతో'] },
+  { file: 'tiranga', size: [1080, 1728], focus: '50% 60%', date: '2026-08-13', source: reel('Db-3QpHPg66'),
+    caption: ['Schoolchildren at the Har Ghar Tiranga rally, Nirmal', 'నిర్మల్ హర్ ఘర్ తిరంగా ర్యాలీలో విద్యార్థులు'] },
+  { file: 'students', size: [1080, 1574], focus: '50% 40%', date: '2026-11', source: reel('DgQUkqVvIr3'),
+    caption: ['With students at the Nasha Mukt Bharat walk', 'నశా ముక్త భారత్ నడకలో విద్యార్థులతో'] },
+  { file: 'torch', size: [1080, 1862], focus: '55% 55%', date: '2026-12-04', source: reel('DghmmtuPey-'),
+    caption: ['Carrying the Khelo India torch, Nirmal', 'నిర్మల్‌లో ఖేలో ఇండియా జ్యోతితో'] },
+  { file: 'pension', size: [1080, 1459], focus: '45% 35%', date: '2026-11-19', source: reel('Df6y8haPbxJ'),
+    caption: ['Handing over new pension orders, Mamada', 'మామడలో కొత్త పింఛన్ మంజూరు పత్రాల పంపిణీ'] },
   { file: 'zero-hour', size: [1280, 576], focus: '55% 40%', date: '2026-12-23', source: video('vDcR9AeoClM'),
     caption: ['Speaking in Zero Hour, Telangana Assembly', 'తెలంగాణ శాసనసభ జీరో అవర్‌లో ప్రసంగం'] },
   { file: 'custody', size: [1080, 1392], focus: '45% 40%', date: '2026-09-03', source: reel('Dc0yVqFP5on'),

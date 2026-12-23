@@ -5,7 +5,7 @@ import { pageHead } from '../layout.mjs';
 import { photoButton, viewer } from '../photo-ui.mjs';
 
 const ig = office.social.find((s) => s.name === 'Instagram');
-const order = [...photos].sort((a, b) => b.date.localeCompare(a.date));
+const order = [...photos].sort((a, b) => (b.date || '9999').localeCompare(a.date || '9999'));
 
 const body = `
 ${pageHead(['Photos', 'ఫొటోలు'], ['In the House, on the road and among the people. Each photo links to his original post.', 'సభలో, యాత్రల్లో, ప్రజల మధ్య. ప్రతి ఫొటో ఆయన అసలు పోస్టుకు లింక్ అవుతుంది.'], { dark: true })}

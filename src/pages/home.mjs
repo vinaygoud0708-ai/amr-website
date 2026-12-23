@@ -3,6 +3,7 @@ import projects from '../../content/projects.mjs';
 import { news } from '../../content/news.mjs';
 import { hero, fight, service, topics, journey } from '../../content/leader.mjs';
 import { padayatra } from '../../content/padayatra.mjs';
+import { people, leaders } from '../../content/people.mjs';
 import { t, attr, icon, picture, dateText } from '../helpers.mjs';
 import { byId, homeVideos, rail, tv } from '../video-ui.mjs';
 import { eventImg, photo, photoButton, viewer } from '../photo-ui.mjs';
@@ -26,6 +27,16 @@ const reelCard = (r) => `
   </button>
   <p class="vtitle">${t(r.title)}</p>
 </li>`;
+
+const wallPanel = (w) => {
+  const p = photo(w.photo);
+  return `
+<li><a href="${w.url}" ${ext}>
+  <img src="img/events/${p.file}-1280.webp" srcset="img/events/${p.file}-640.webp 640w, img/events/${p.file}-1280.webp ${Math.min(1280, p.size[0])}w" sizes="(max-width: 767px) 50vw, 25vw" width="${p.size[0]}" height="${p.size[1]}" alt="" style="object-position:${p.focus}" loading="lazy" decoding="async">
+  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="${w.loop}" data-loop-phone="${w.loop.replace('.mp4', '-phone.mp4')}" style="object-position:${p.focus}"></video>
+  <span class="wall-text"><b>${t(w.name)}</b><span>${t(w.text)}</span></span>
+</a></li>`;
+};
 
 const fightItem = (f) => {
   const p = photo(f.photo);
@@ -71,7 +82,7 @@ const body = `
 <section class="march" aria-labelledby="march-title">
   <div class="march-screen">
     <img src="img/events/pad-march-1280.webp" srcset="img/events/pad-march-640.webp 640w, img/events/pad-march-1280.webp 1280w, img/events/pad-march-1920.webp 1905w" sizes="(max-width: 767px) 180vw, 100vw" width="1905" height="1069" loading="lazy" decoding="async" ${attr('alt', ['He walks at the front of the padayatra holding a flag, with the crowd filling the street behind', 'జెండా చేతబట్టి పాదయాత్ర ముందు వరుసలో నడుస్తున్న ఆయన, వెనుక వీధి నిండా జనం'])}>
-    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop-wide="${padayatra.loop.wide}" data-loop-phone="${padayatra.loop.phone}"></video>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="${padayatra.loop.wide}" data-loop-phone="${padayatra.loop.phone}"></video>
     <button type="button" class="march-pause" hidden aria-pressed="false" ${attr('aria-label', ['Pause the moving background', 'కదిలే నేపథ్యాన్ని ఆపండి'])}><span aria-hidden="true"></span></button>
     <div class="wrap march-text">
       <p class="march-when">${t(padayatra.when)}</p>
@@ -95,6 +106,34 @@ const body = `
   </div>
 </section>
 
+<section class="people" aria-labelledby="people-title">
+  <div class="wrap"><h2 id="people-title">${t(people.title)}</h2></div>
+  <div class="wall">
+    <ul>${people.wall.map(wallPanel).join('')}</ul>
+    <button type="button" class="march-pause" hidden aria-pressed="false" ${attr('aria-label', ['Pause the moving pictures', 'కదిలే చిత్రాలను ఆపండి'])}><span aria-hidden="true"></span></button>
+  </div>
+  <div class="wrap">
+    <ul class="crowd">
+      <li class="crowd-tall">${photoButton(people.photos.tallLeft, '(max-width: 767px) 94vw, 360px')}</li>
+      <li class="crowd-wide">${photoButton(people.photos.wide, '(max-width: 767px) 94vw, 640px')}</li>
+      <li class="crowd-tall crowd-end">${photoButton(people.photos.tallRight, '(max-width: 767px) 94vw, 360px')}</li>
+      ${people.photos.small.map((f) => `<li>${photoButton(f, '(max-width: 767px) 47vw, 360px')}</li>`).join('')}
+    </ul>
+    <p class="serve-more"><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a><a href="${account('Instagram').url}" ${ext}>${t('More on Instagram', 'ఇన్‌స్టాగ్రామ్‌లో మరిన్ని')}</a></p>
+  </div>
+</section>
+
+<section class="leaders" aria-labelledby="leaders-title"><div class="wrap">
+  <h2 id="leaders-title">${t(leaders.title)}</h2>
+  <ul>
+    <li class="leaders-big">${photoButton(leaders.photos.big, '(max-width: 767px) 94vw, 640px')}</li>
+    <li class="leaders-tall">${photoButton(leaders.photos.tall, '(max-width: 767px) 94vw, 360px')}</li>
+    ${leaders.photos.small.map((f) => `<li>${photoButton(f, '(max-width: 767px) 47vw, 360px')}</li>`).join('')}
+    <li class="leaders-wide">${photoButton(leaders.photos.wide, '(max-width: 767px) 94vw, 640px')}</li>
+    ${leaders.photos.last.map((f) => `<li class="leaders-last">${photoButton(f, '(max-width: 767px) 94vw, 360px')}</li>`).join('')}
+  </ul>
+</div></section>
+
 <section class="serve" aria-labelledby="serve-title"><div class="wrap">
   <div class="serve-head"><h2 id="serve-title">${t(service.title)}</h2><p class="lead">${t(service.lead)}</p></div>
   <div class="serve-grid">
@@ -102,7 +141,7 @@ const body = `
       <div><h3>${t(service.main.name)}</h3><p>${t(service.main.text)}</p></div></article>
     <ul>${service.items.map((s) => `<li>${eventImg(s.photo, '(max-width: 767px) 38vw, 220px')}<div><h3>${t(s.name)}</h3><p>${t(s.text)}</p></div></li>`).join('')}</ul>
   </div>
-  <p class="serve-more"><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a><a href="development.html">${t('Works in Nirmal', 'నిర్మల్ పనులు')}</a></p>
+  <p class="serve-more"><a href="development.html">${t('Works in Nirmal', 'నిర్మల్ పనులు')}</a></p>
 </div></section>
 
 <section class="home-base" aria-labelledby="base-title">

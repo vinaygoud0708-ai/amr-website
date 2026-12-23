@@ -118,23 +118,32 @@
     });
   });
 
-  /* Padayatra banner: the silent loop plays only while on screen, and never when the visitor saves data or avoids motion. */
-  $$('.march-screen').forEach(function (screen) {
-    var video = $('video', screen), pause = $('.march-pause', screen);
+  /* Silent loops (padayatra banner, people wall): they load and play only while on screen, one pause button per group,
+     and never when the visitor saves data or avoids motion; then the photo underneath stays. */
+  $$('.march-screen, .wall').forEach(function (group) {
+    var videos = $$('video[data-loop]', group), pause = $('.march-pause', group);
     var saving = navigator.connection && navigator.connection.saveData;
     if (reduceMotion || saving || !('IntersectionObserver' in window)) return;
     var stopped = false;
-    video.addEventListener('playing', function () { screen.classList.add('playing'); pause.hidden = false; });
+    var start = function (v) {
+      if (!v.src) v.src = (window.innerWidth < 768 && v.dataset.loopPhone) || v.dataset.loop;
+      if (!stopped) v.play().catch(function () { /* autoplay refused: the photo stays */ });
+    };
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.onScreen = e.isIntersecting;
+        if (e.isIntersecting) start(e.target); else e.target.pause();
+      });
+    }, { threshold: 0.2 });
+    videos.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.add('on'); pause.hidden = false; });
+      seen.observe(v);
+    });
     pause.addEventListener('click', function () {
       stopped = !stopped;
       pause.setAttribute('aria-pressed', String(stopped));
-      if (stopped) video.pause(); else video.play();
+      videos.forEach(function (v) { if (stopped) v.pause(); else if (v.onScreen) start(v); });
     });
-    new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) { video.pause(); return; }
-      if (!video.src) video.src = window.innerWidth < 768 ? video.dataset.loopPhone : video.dataset.loopWide;
-      if (!stopped) video.play().catch(function () { /* autoplay refused: the photo stays */ });
-    }, { threshold: 0.2 }).observe(screen);
   });
 
   /* TV: a playlist item, or the screen itself, plays on the big screen. */

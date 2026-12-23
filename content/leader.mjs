@@ -5,7 +5,7 @@ export const role = ['BJP Floor Leader, Telangana Legislative Assembly', 'తె
 
 // The poster at the top of the home page: his name, this caption, then the text.
 export const hero = {
-  caption: ['The Assembly floor belongs to the public', 'శాసనసభ వేదిక ప్రజలదే'],
+  caption: ['The People’s Floor Leader', 'ప్రజల పక్ష నేత'],
   text: [
     'He leads the BJP Legislature Party in the Telangana Assembly and represents the people of Nirmal. He takes up the concerns of farmers, youth, women and working families, and presses the government for answers.',
     'తెలంగాణ శాసనసభలో బీజేపీ శాసనసభాపక్షానికి నాయకత్వం వహిస్తూ, నిర్మల్ ప్రజలకు ప్రాతినిధ్యం వహిస్తున్నారు. రైతులు, యువత, మహిళలు, శ్రామిక కుటుంబాల సమస్యలను లేవనెత్తి, సమాధానాల కోసం ప్రభుత్వాన్ని నిలదీస్తున్నారు.',
@@ -32,9 +32,9 @@ export const fight = {
 // Public service: what he did for people, newest first.
 export const service = {
   title: ['Public service', 'ప్రజాసేవ'],
-  lead: ['The other half of the fight: a hospital that needs its machines, a harvest that needs sacks, a school that needs rooms.', 'పోరాటంలో మరో సగం: పరికరాలు రావాల్సిన ఆసుపత్రి, గోనె సంచులు కావాల్సిన పంట, గదులు కావాల్సిన పాఠశాల.'],
-  main: { photo: 'farmers', name: ['With maize farmers at the Sarangapur market yard', 'సారంగాపూర్ మార్కెట్ యార్డ్‌లో మొక్కజొన్న రైతులతో'],
-    text: ['Maize lay in heaps, unsold. He walked the yard, heard the farmers out and told officials to arrange sacks and transport.', 'అమ్ముడుపోక కుప్పలుగా పడి ఉన్న మొక్కజొన్న. యార్డ్ అంతా తిరిగి రైతుల మాట విని, గోనె సంచులు, రవాణా ఏర్పాటు చేయాలని అధికారులను ఆదేశించారు.'] },
+  lead: ['The other half of the fight: a hospital that needs its machines, a school that needs rooms, an elder waiting for a pension.', 'పోరాటంలో మరో సగం: పరికరాలు రావాల్సిన ఆసుపత్రి, గదులు కావాల్సిన పాఠశాల, పింఛన్ కోసం ఎదురుచూసే పెద్దలు.'],
+  main: { photo: 'pension', name: ['New pensions, handed over in person', 'స్వయంగా అందించిన కొత్త పింఛన్లు'],
+    text: ['Gave sanction orders to new Cheyutha pensioners of Mamada mandal, and keeps pressing for every eligible elder still waiting.', 'మామడ మండలంలో కొత్త చేయూత పింఛన్ లబ్ధిదారులకు మంజూరు ఉత్తర్వులు అందించారు. ఇంకా ఎదురుచూస్తున్న ప్రతి అర్హుడికీ పింఛన్ ఇవ్వాలని డిమాండ్ చేస్తున్నారు.'] },
   items: [
     { photo: 'zero-hour', name: ['₹10 crore of equipment for Nirmal’s critical care hospital', 'నిర్మల్ క్రిటికల్ కేర్ ఆసుపత్రికి ₹10 కోట్ల పరికరాలు'],
       text: ['Raised in Zero Hour, with a 30-bed hospital for Laxmanchanda.', 'లక్ష్మణచాందకు 30 పడకల ఆసుపత్రితో పాటు జీరో అవర్‌లో కోరారు.'] },

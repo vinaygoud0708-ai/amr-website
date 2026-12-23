@@ -25,6 +25,25 @@ CROPS = {
 # Event photos from his official YouTube posts and videos (AMR Photos/social/).
 # Crops remove the corner logos and empty wall. name: (file, crop box)
 EVENTS = {
+    # with national leaders
+    "modi":         ("modi", (0.02, 0.47, 0.975, 1.00)),
+    "modi-nirmal":  ("modi-nirmal", (0.00, 0.25, 1.00, 0.97)),
+    "amit-shah":    ("amit-shah", (0.00, 0.00, 1.00, 0.80)),
+    "nitin-nabin":  ("nitin-nabin", (0.00, 0.345, 1.00, 0.655)),
+    "gadkari":      ("gadkari", (0.03, 0.36, 0.97, 0.74)),
+    "vaishnaw":     ("vaishnaw", (0.00, 0.20, 1.00, 0.78)),
+    # with the people
+    "p-farmers":    ("p-farmers", (0.00, 0.13, 1.00, 1.00)),
+    "p-women":      ("p-women", (0.00, 0.34, 1.00, 1.00)),
+    "tiranga":      ("tiranga", (0.00, 0.10, 1.00, 1.00)),
+    "torch":        ("torch", (0.00, 0.00, 1.00, 0.97)),
+    "women-shg":    ("women-shg", (0.00, 0.42, 1.00, 1.00)),
+    "bathukamma":   ("bathukamma", (0.00, 0.44, 1.00, 1.00)),
+    "children":     ("children", (0.00, 0.14, 1.00, 0.96)),
+    "schoolgirls":  ("schoolgirls", (0.00, 0.27, 1.00, 0.86)),
+    "students":     ("students", (0.00, 0.18, 1.00, 1.00)),
+    "farmers-grain": ("farmers-grain", (0.00, 0.18, 1.00, 0.93)),
+    "pension":      ("pension", (0.00, 0.18, 1.00, 0.94)),
     "zero-hour":    ("zero-hour", (0.00, 0.00, 1.00, 0.80)),
     "custody":      ("custody", (0.00, 0.155, 1.00, 0.88)),
     "deeksha":      ("deeksha", (0.00, 0.115, 1.00, 0.84)),
