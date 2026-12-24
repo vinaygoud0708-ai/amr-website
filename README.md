@@ -10,9 +10,12 @@ YouTube uploads from his channel.
 
 | To change | Edit |
 |---|---|
+| Opening scene: the flag, his cut-out, the crowd, the entrance | `src/pages/home.mjs`, `src/assets/js/stage.js`, `src/assets/js/flag.js`, `src/assets/css/cinema.css`, `src/assets/img/bjp-flag.svg`, `him.webp`, `crowd-*.webp` |
+| Opening music | replace `src/assets/audio/theme.m4a`, or edit and run `python tools/theme.py path/to/ffmpeg`. Drum hits at 1.4, 2.2, 3.0 and 3.9 seconds match the name and caption |
+| Sound button, music level, videos that play under the mouse | `src/assets/js/sound.js` |
 | Poster caption and text, the fight, public service, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
 | Maha Padayatra section: text, reels, background loop | `content/padayatra.mjs` (video files in `src/assets/video/`) |
-| “Among the people” wall and mosaic, “With national leaders” photos | `content/people.mjs` (photos come from `content/photos.mjs`, loops from `src/assets/video/`) |
+| “Among the people” wall and mosaic, “With national leaders” 3D gallery | `content/people.mjs` (photos come from `content/photos.mjs`; loops and full reels with sound from `src/assets/video/`) |
 | Hand-picked videos and their titles | `content/videos.mjs` |
 | Event photos and captions | `content/photos.mjs`, then `python tools/photos.py` |
 | News reports (the ticker shows the newest) | `content/news.mjs` |

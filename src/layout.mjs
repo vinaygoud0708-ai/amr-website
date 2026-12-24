@@ -106,7 +106,7 @@ ${FORM_PAGES.includes(current) ? '' : `
 
 /** Title block used by every page except home. */
 export const pageHead = (title, intro, { dark = false } = {}) => `
-<div class="pagehead${dark ? ' pagehead-dark' : ''}"><div class="wrap">
+<div class="pagehead${dark ? ' pagehead-dark' : ''}"><div class="pagehead-flag" aria-hidden="true"><i></i><canvas data-flag="head"></canvas></div><div class="wrap">
   <h1>${t(title)}</h1>
   <p class="lead">${t(intro)}</p>
 </div></div>`;
@@ -131,7 +131,14 @@ export const hoursText = () =>
 /** A dated link to a news report. */
 export const newsItem = (n) => `<li><time datetime="${n.date}">${t(dateText(n.date))}</time><a href="${n.url}" ${ext}>${t(n.title)}</a><span>${esc(n.source)}</span></li>`;
 
-export const page = ({ file, title, description, body, scripts = [] }) => {
+/** The sound button in the corner of every page (sound.js). */
+const dock = () => `
+<div class="dock" data-dock data-state="ask" hidden>
+  <button type="button" class="dock-button" aria-pressed="false" ${attr('aria-label', ['Sound', 'శబ్దం'])}><span class="dock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="dock-text"><span data-when="ask">${t('Turn sound on', 'శబ్దం ఆన్ చేయండి')}</span><span data-when="on">${t('Sound on', 'శబ్దం ఆన్')}</span><span data-when="off">${t('Sound off', 'శబ్దం ఆఫ్')}</span></span></button>
+  <input type="range" min="0" max="100" step="5" value="80" ${attr('aria-label', ['Volume', 'శబ్ద స్థాయి'])}>
+</div>`;
+
+export const page = ({ file, title, description, body, music, styles = [], scripts = [] }) => {
   const fullTitle = file === 'index.html' ? title : [`${title[0]} | ${NAME[0]}, BJP Floor Leader`, `${title[1]} | ${NAME[1]}, బీజేపీ పక్ష నేత`];
   const base = office.siteUrl ? office.siteUrl.replace(/\/$/, '') + '/' : '';
   return `<!DOCTYPE html>
@@ -153,17 +160,20 @@ ${base ? `<link rel="canonical" href="${base}${file === 'index.html' ? '' : file
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&amp;display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css">${styles.map((s) => `\n<link rel="stylesheet" href="css/${s}">`).join('')}
 </head>
-<body>
+<body${file === 'index.html' ? ' class="home"' : ''}${music ? ` data-music="${music}"` : ''}>
 ${header(file)}
 <main id="main">
 ${body}
 </main>
 ${footer(file)}
 ${playerDialog()}
+${dock()}
 <script src="js/core.js"></script>
+<script src="js/flag.js"></script>
 <script src="js/site.js"></script>
+<script src="js/sound.js"></script>
 ${scripts.map((s) => `<script src="js/${s}"></script>`).join('\n')}
 </body>
 </html>

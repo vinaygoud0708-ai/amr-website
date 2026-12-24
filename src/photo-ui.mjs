@@ -18,7 +18,7 @@ export const eventImg = (file, sizes, { decorative = false } = {}) => {
 /** A photo that opens the viewer. */
 export const photoButton = (file, sizes, { caption = true } = {}) => {
   const p = photo(file);
-  const date = p.date ? dateText(p.date) : null;
+  const date = p.date && !p.hideDate ? dateText(p.date) : null;
   const label = (i) => p.caption[i] + (date ? `, ${date[i]}` : '');
   return `<button type="button" class="shot" data-photo="img/events/${file}-1280.webp" data-w="${p.size[0]}" data-h="${p.size[1]}" data-source="${esc(p.source)}"
   data-en-title="${esc(label(0))}" data-te-title="${esc(label(1))}">

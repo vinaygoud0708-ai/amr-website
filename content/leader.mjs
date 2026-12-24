@@ -13,17 +13,17 @@ export const hero = {
 };
 
 // "They stopped him": three confrontations, oldest first. The Maha Padayatra section follows on from the last one.
-// photo: a file from photos.mjs. play: a YouTube id, or reel: a file in src/assets/video/ with its Instagram address.
+// photo: a file from photos.mjs. play: a YouTube id, or reel: a file in src/assets/video/ (with its own sound).
 export const fight = {
   title: ['They stopped him. He did not stop.', 'ఆపారు.. ఆయన ఆగలేదు'],
   items: [
-    { photo: 'house-arrest', when: ['1 April 2025', '1 ఏప్రిల్ 2025'], name: ['House arrest', 'గృహ నిర్బంధం'],
+    { photo: 'house-arrest', name: ['House arrest', 'గృహ నిర్బంధం'],
       text: ['Police kept him at home as BJP legislators set out for the Gachibowli land. Two weeks earlier he had been arrested at the Assembly over the same auction.', 'గచ్చిబౌలి భూముల వద్దకు బయలుదేరిన బీజేపీ ప్రజాప్రతినిధులను అడ్డుకుని, ఆయనను ఇంట్లోనే నిర్బంధించారు. రెండు వారాల ముందు అదే వేలంపై అసెంబ్లీ వద్ద అరెస్ట్ అయ్యారు.'],
       play: '3jK-FyMoyeo', source: { name: 'AP7AM', url: 'https://www.ap7am.com/en/97947/bjp-legislators-on-way-to-hyderabad-varsity-detained' } },
-    { photo: 'custody', when: ['3 September 2026', '3 సెప్టెంబర్ 2026'], name: ['Taken into custody', 'పోలీసుల అదుపులోకి'],
+    { photo: 'custody', name: ['Taken into custody', 'పోలీసుల అదుపులోకి'],
       text: ['He stood with students at the Secretariat over unpaid fee reimbursement. Police took him away.', 'పెండింగ్ ఫీజు రీయింబర్స్‌మెంట్ కోసం విద్యార్థుల పక్షాన సచివాలయం వద్ద నిలబడ్డారు. పోలీసులు అదుపులోకి తీసుకున్నారు.'],
-      reel: 'Dc0yVqFP5on', source: { name: 'Telangana Today', url: 'https://telanganatoday.com/fee-reimbursement-protests-rock-hyderabad-bjp-leaders-detained' } },
-    { photo: 'deeksha', when: ['5 September 2026', '5 సెప్టెంబర్ 2026'], name: ['Back in two days', 'రెండు రోజుల్లోనే మళ్లీ'],
+      reel: 'Dc0VeuvPoyO', source: { name: 'Telangana Today', url: 'https://telanganatoday.com/fee-reimbursement-protests-rock-hyderabad-bjp-leaders-detained' } },
+    { photo: 'deeksha', name: ['Back in two days', 'రెండు రోజుల్లోనే మళ్లీ'],
       text: ['At Indira Park for the Maha Deeksha, with families whose land was put on the 22-A list.', '22-A జాబితాలో భూములు చేర్చిన కుటుంబాల కోసం ఇందిరా పార్క్ మహా దీక్షలో.'],
       reel: 'Dc6MRypSGOJ', source: null },
   ],

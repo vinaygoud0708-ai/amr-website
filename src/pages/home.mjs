@@ -4,7 +4,7 @@ import { news } from '../../content/news.mjs';
 import { hero, fight, service, topics, journey } from '../../content/leader.mjs';
 import { padayatra } from '../../content/padayatra.mjs';
 import { people, leaders } from '../../content/people.mjs';
-import { t, attr, icon, picture, dateText } from '../helpers.mjs';
+import { t, attr, esc, icon, picture, dateText } from '../helpers.mjs';
 import { byId, homeVideos, rail, tv } from '../video-ui.mjs';
 import { eventImg, photo, photoButton, viewer } from '../photo-ui.mjs';
 
@@ -22,7 +22,7 @@ const isWide = (i) => i === 0 || i === CAUSES.length - 1;
 const march = byId.get(padayatra.full);
 const reelCard = (r) => `
 <li class="vcard vcard-short">
-  <button type="button" class="vthumb vthumb-short" data-reel="video/${r.id}.mp4" data-reel-source="${r.url}" data-en-title="${r.title[0]}" data-te-title="${r.title[1]}" ${attr('aria-label', [`Play: ${r.title[0]}`, `ప్లే చేయండి: ${r.title[1]}`])}>
+  <button type="button" class="vthumb vthumb-short" data-reel="video/${r.id}.mp4" data-en-title="${r.title[0]}" data-te-title="${r.title[1]}" ${attr('aria-label', [`Play: ${r.title[0]}`, `ప్లే చేయండి: ${r.title[1]}`])}>
     <img src="img/reels/${r.id}.webp" alt="" width="480" height="600" loading="lazy" decoding="async"><span class="vplay" aria-hidden="true"></span>
   </button>
   <p class="vtitle">${t(r.title)}</p>
@@ -31,12 +31,15 @@ const reelCard = (r) => `
 const wallPanel = (w) => {
   const p = photo(w.photo);
   return `
-<li><a href="${w.url}" ${ext}>
+<li><button type="button" class="wall-panel" data-reel="video/${w.reel}.mp4" data-focus="${p.focus}" data-en-title="${esc(w.text[0])}" data-te-title="${esc(w.text[1])}" ${attr('aria-label', [`Play with sound: ${w.name[0]}. ${w.text[0]}`, `శబ్దంతో చూడండి: ${w.name[1]}. ${w.text[1]}`])}>
   <img src="img/events/${p.file}-1280.webp" srcset="img/events/${p.file}-640.webp 640w, img/events/${p.file}-1280.webp ${Math.min(1280, p.size[0])}w" sizes="(max-width: 767px) 50vw, 25vw" width="${p.size[0]}" height="${p.size[1]}" alt="" style="object-position:${p.focus}" loading="lazy" decoding="async">
   <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="${w.loop}" data-loop-phone="${w.loop.replace('.mp4', '-phone.mp4')}" style="object-position:${p.focus}"></video>
-  <span class="wall-text"><b>${t(w.name)}</b><span>${t(w.text)}</span></span>
-</a></li>`;
+  <span class="wall-text"><b>${t(w.name)}</b><span>${t(w.text)}</span></span><span class="vplay" aria-hidden="true"></span>
+</button></li>`;
 };
+
+/** One word of his name: a solid side for depth and a lit face on top. */
+const nameWord = (w) => `<span class="stage-word"><span class="word-side">${t(w)}</span><span class="word-face" aria-hidden="true">${t(w)}</span></span>`;
 
 const fightItem = (f) => {
   const p = photo(f.photo);
@@ -44,13 +47,12 @@ const fightItem = (f) => {
   const label = v ? v.title : f.name;
   const play = f.play
     ? `data-play="${f.play}"`
-    : `data-reel="video/${f.reel}.mp4" data-reel-source="https://www.instagram.com/reel/${f.reel}/"`;
+    : `data-reel="video/${f.reel}.mp4"`;
   return `
 <li>
   <button type="button" class="fight-shot" ${play} data-en-title="${label[0]}" data-te-title="${label[1]}" ${attr('aria-label', [`Play the video: ${f.name[0]}`, `వీడియో చూడండి: ${f.name[1]}`])}>
     <img src="img/events/${p.file}-1280.webp" srcset="img/events/${p.file}-640.webp 640w, img/events/${p.file}-1280.webp ${Math.min(1280, p.size[0])}w" sizes="(max-width: 767px) 94vw, 44vw" alt="" width="${p.size[0]}" height="${p.size[1]}" style="object-position:${p.focus}" loading="lazy" decoding="async"><span class="vplay" aria-hidden="true"></span>
   </button>
-  <p class="fight-when">${t(f.when)}</p>
   <h3>${t(f.name)}</h3>
   <p>${t(f.text)}</p>
   ${f.source ? `<p class="fight-src"><a href="${f.source.url}" ${ext}>${t(`Reported by ${f.source.name}`, `${f.source.name} వార్త`)}</a></p>` : ''}
@@ -58,36 +60,48 @@ const fightItem = (f) => {
 };
 
 const body = `
-<section class="rise" aria-labelledby="rise-name">
-  <div class="rise-art">
-    <picture aria-hidden="true"><source media="(max-width: 767px)" srcset="img/hero-bg-phone-750.webp 750w, img/hero-bg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-crowd" src="img/hero-bg-wide-1400.webp" srcset="img/hero-bg-wide-1400.webp 1400w, img/hero-bg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" alt="" fetchpriority="high"></picture>
-    <picture><source media="(max-width: 767px)" srcset="img/hero-fg-phone-750.webp 750w, img/hero-fg-phone-1080.webp 1080w" sizes="100vw"><img class="rise-him" src="img/hero-fg-wide-1400.webp" srcset="img/hero-fg-wide-1400.webp 1400w, img/hero-fg-wide-2800.webp 2800w" sizes="(min-aspect-ratio: 2/1) 100vw, 160vh" width="2800" height="1400" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy raising a flag in his fist at the head of the padayatra, the crowd behind him', 'పాదయాత్ర ముందు వరుసలో పిడికిలి బిగించి జెండా ఎత్తిన ఏలేటి మహేశ్వర్ రెడ్డి, వెనుక జనసంద్రం'])}></picture>
-  </div>
-  <img class="rise-logo" src="img/bjp-badge.svg" width="200" height="200" ${attr('alt', ['BJP lotus logo', 'బీజేపీ కమలం గుర్తు'])}>
-  <div class="rise-words">
-    <h1 id="rise-name">${t('Alleti', 'ఏలేటి')} <br>${t('Maheshwar Reddy', 'మహేశ్వర్ రెడ్డి')}</h1>
-    <p class="rise-caption"><span>${t(hero.caption)}</span></p>
-    <p class="rise-text">${t(hero.text)}</p>
-    <div class="actions">
-      <a class="button button-white" href="#fight">${t('See his fight', 'ఆయన పోరాటం చూడండి')}</a>
-      <a class="button button-light" href="praja-darbar.html">${t('Tell him your problem', 'మీ సమస్య చెప్పండి')}</a>
+<section class="stage" data-stage data-music-level="1" aria-labelledby="rise-name">
+  <script>(function(s){try{if(!location.hash&&!sessionStorage.getItem('amr-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('pre')}catch(e){}})(document.currentScript.parentNode)</script>
+  <div class="stage-in">
+    <picture><source media="(max-width: 767px)" srcset="img/flag-still-phone.webp"><img class="stage-still" src="img/flag-still.webp" width="1600" height="900" alt=""></picture>
+    <canvas class="stage-flag" aria-hidden="true"></canvas>
+    <div class="stage-glow" aria-hidden="true"></div>
+    <picture><source media="(max-width: 767px)" srcset="img/crowd-phone.webp" width="900" height="814"><img class="stage-crowd" src="img/crowd-wide.webp" width="1920" height="1209" alt=""></picture>
+    <div class="stage-him"><span class="stage-pole" aria-hidden="true"></span><img src="img/him.webp" width="470" height="941" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy with his fist raised, waving the BJP flag before the padayatra crowd', 'పాదయాత్ర జనసంద్రం ముందు పిడికిలి బిగించి బీజేపీ జెండా ఎగురవేస్తున్న ఏలేటి మహేశ్వర్ రెడ్డి'])}></div>
+    <div class="stage-foot" aria-hidden="true"></div>
+    <canvas class="stage-air" aria-hidden="true"></canvas>
+    <div class="stage-words">
+      <h1 class="stage-name" id="rise-name">${[['Alleti', 'ఏలేటి'], ['Maheshwar', 'మహేశ్వర్'], ['Reddy', 'రెడ్డి']].map(nameWord).join(' ')}</h1>
+      <p class="stage-caption"><span>${t(hero.caption)}</span></p>
     </div>
   </div>
+  <img class="stage-logo" src="img/bjp-badge.svg" width="200" height="200" ${attr('alt', ['BJP lotus logo', 'బీజేపీ కమలం గుర్తు'])}>
+  <div class="stage-enter">
+    <button type="button" class="button button-main" data-enter="sound">${icon('play')}${t('Play with sound', 'శబ్దంతో చూడండి')}</button>
+    <button type="button" class="stage-silent" data-enter="silent">${t('Without sound', 'శబ్దం లేకుండా')}</button>
+  </div>
 </section>
+<div class="stage-after"><div class="wrap">
+  <p>${t(hero.text)}</p>
+  <div class="actions">
+    <a class="button button-white" href="#fight">${t('See his fight', 'ఆయన పోరాటం చూడండి')}</a>
+    <a class="button button-light" href="praja-darbar.html">${t('Tell him your problem', 'మీ సమస్య చెప్పండి')}</a>
+  </div>
+</div></div>
 
-<section class="fight" id="fight" aria-labelledby="fight-title"><div class="wrap">
-  <h2 id="fight-title">${t(fight.title)}</h2>
+<section class="fight" id="fight" data-music-level="0.6" aria-labelledby="fight-title"><div class="wrap">
+  <h2 class="epic" id="fight-title">${t(fight.title)}</h2>
   <ol class="fight-row">${fight.items.map(fightItem).join('')}</ol>
 </div></section>
 
-<section class="march" aria-labelledby="march-title">
-  <div class="march-screen">
+<section class="march" data-music-level="0.35" aria-labelledby="march-title">
+  <div class="march-screen" data-full="${padayatra.sound}" data-focus="52% 35%">
     <img src="img/events/pad-march-1280.webp" srcset="img/events/pad-march-640.webp 640w, img/events/pad-march-1280.webp 1280w, img/events/pad-march-1920.webp 1905w" sizes="(max-width: 767px) 180vw, 100vw" width="1905" height="1069" loading="lazy" decoding="async" ${attr('alt', ['He walks at the front of the padayatra holding a flag, with the crowd filling the street behind', 'జెండా చేతబట్టి పాదయాత్ర ముందు వరుసలో నడుస్తున్న ఆయన, వెనుక వీధి నిండా జనం'])}>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="${padayatra.loop.wide}" data-loop-phone="${padayatra.loop.phone}"></video>
     <button type="button" class="march-pause" hidden aria-pressed="false" ${attr('aria-label', ['Pause the moving background', 'కదిలే నేపథ్యాన్ని ఆపండి'])}><span aria-hidden="true"></span></button>
     <div class="wrap march-text">
       <p class="march-when">${t(padayatra.when)}</p>
-      <h2 id="march-title">${t(padayatra.title)}</h2>
+      <h2 class="epic" id="march-title">${t(padayatra.title)}</h2>
       <p>${t(padayatra.text)}</p>
       <div class="actions">
         <button type="button" class="button button-main" data-play="${march.id}" data-en-title="${march.title[0]}" data-te-title="${march.title[1]}">${icon('play')}${t('Watch the full march', 'పూర్తి పాదయాత్ర చూడండి')}</button>
@@ -102,13 +116,24 @@ const body = `
       <li>${photoButton('pad-petals', '(max-width: 767px) 60vw, 400px')}</li>
       <li>${photoButton('pad-flag', '(max-width: 767px) 47vw, 400px')}</li>
     </ul>
-    <div class="heading-row march-reels-head"><h3>${t('Reels from the march', 'పాదయాత్ర రీల్స్')}</h3><a href="${account('Instagram').url}" ${ext}>${t('More on Instagram', 'ఇన్‌స్టాగ్రామ్‌లో మరిన్ని')}</a></div>
+    <div class="march-reels-head"><h3>${t('Reels from the march', 'పాదయాత్ర రీల్స్')}</h3></div>
     <ul class="march-reels">${padayatra.reels.map(reelCard).join('')}</ul>
   </div>
 </section>
 
-<section class="people" aria-labelledby="people-title">
-  <div class="wrap"><h2 id="people-title">${t(people.title)}</h2></div>
+<section class="leaders" data-music-level="0.35" aria-labelledby="leaders-title">
+  <div class="wrap"><h2 class="epic" id="leaders-title">${t(leaders.title)}</h2></div>
+  <div class="ring" data-ring role="group" ${attr('aria-label', ['Photos with national leaders', 'జాతీయ నాయకులతో ఫొటోలు'])}>
+    <ul>${leaders.photos.map((f) => `<li style="--ar:${(photo(f).size[0] / photo(f).size[1]).toFixed(3)}">${photoButton(f, '(max-width: 767px) 80vw, 720px')}</li>`).join('')}</ul>
+    <div class="ring-nav" hidden>
+      <button type="button" data-ring-step="-1" ${attr('aria-label', ['Previous photo', 'వెనుకటి ఫొటో'])}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" data-ring-step="1" ${attr('aria-label', ['Next photo', 'తర్వాతి ఫొటో'])}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="people" data-music-level="0.35" aria-labelledby="people-title">
+  <div class="wrap"><h2 class="epic" id="people-title">${t(people.title)}</h2></div>
   <div class="wall">
     <ul>${people.wall.map(wallPanel).join('')}</ul>
     <button type="button" class="march-pause" hidden aria-pressed="false" ${attr('aria-label', ['Pause the moving pictures', 'కదిలే చిత్రాలను ఆపండి'])}><span aria-hidden="true"></span></button>
@@ -120,22 +145,11 @@ const body = `
       <li class="crowd-tall crowd-end">${photoButton(people.photos.tallRight, '(max-width: 767px) 94vw, 360px')}</li>
       ${people.photos.small.map((f) => `<li>${photoButton(f, '(max-width: 767px) 47vw, 360px')}</li>`).join('')}
     </ul>
-    <p class="serve-more"><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a><a href="${account('Instagram').url}" ${ext}>${t('More on Instagram', 'ఇన్‌స్టాగ్రామ్‌లో మరిన్ని')}</a></p>
+    <p class="serve-more"><a href="photos.html">${t('All photos', 'అన్ని ఫొటోలు')}</a></p>
   </div>
 </section>
 
-<section class="leaders" aria-labelledby="leaders-title"><div class="wrap">
-  <h2 id="leaders-title">${t(leaders.title)}</h2>
-  <ul>
-    <li class="leaders-big">${photoButton(leaders.photos.big, '(max-width: 767px) 94vw, 640px')}</li>
-    <li class="leaders-tall">${photoButton(leaders.photos.tall, '(max-width: 767px) 94vw, 360px')}</li>
-    ${leaders.photos.small.map((f) => `<li>${photoButton(f, '(max-width: 767px) 47vw, 360px')}</li>`).join('')}
-    <li class="leaders-wide">${photoButton(leaders.photos.wide, '(max-width: 767px) 94vw, 640px')}</li>
-    ${leaders.photos.last.map((f) => `<li class="leaders-last">${photoButton(f, '(max-width: 767px) 94vw, 360px')}</li>`).join('')}
-  </ul>
-</div></section>
-
-<section class="serve" aria-labelledby="serve-title"><div class="wrap">
+<section class="serve" data-music-level="0" aria-labelledby="serve-title"><div class="wrap">
   <div class="serve-head"><h2 id="serve-title">${t(service.title)}</h2><p class="lead">${t(service.lead)}</p></div>
   <div class="serve-grid">
     <article class="serve-main">${eventImg(service.main.photo, '(max-width: 1023px) 94vw, 56vw')}
@@ -220,5 +234,7 @@ export default {
   title: ['Alleti Maheshwar Reddy | BJP Floor Leader, Telangana Legislative Assembly', 'ఏలేటి మహేశ్వర్ రెడ్డి | తెలంగాణ శాసనసభలో బీజేపీ పక్ష నేత'],
   description: 'Sri Alleti Maheshwar Reddy, BJP floor leader in the Telangana Legislative Assembly and MLA for Nirmal. Speeches, campaigns across Telangana, photos, news, and the office help desk.',
   body,
-  scripts: ['photos.js'],
+  music: 'audio/theme.m4a',
+  styles: ['cinema.css'],
+  scripts: ['stage.js', 'depth.js', 'photos.js'],
 };

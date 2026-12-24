@@ -2,8 +2,6 @@
 // Route, distance and rain: The Hans India, 4 November 2026. Date: E6 TV, 3 November 2026.
 // Photos and reels: his official Instagram, @alletimaheshwarreddy.
 
-const reel = (id) => `https://www.instagram.com/reel/${id}/`;
-
 export const padayatra = {
   title: ['Maha Padayatra', 'మహా పాదయాత్ర'],
   when: ['Nirmal, 3 November 2026', 'నిర్మల్, 3 నవంబర్ 2026'],
@@ -13,14 +11,16 @@ export const padayatra = {
   ],
   // Silent background loop, made from the reel DfUdGECPFw0
   loop: { wide: 'video/padayatra.mp4', phone: 'video/padayatra-phone.mp4' },
+  // The same reel in full, with its sound: plays while the mouse is on the banner
+  sound: 'video/DfUdGECPFw0.mp4',
   full: 'cZLMrpXiyGc', // the full live video on YouTube
   report: 'https://www.thehansindia.com/telangana/people-of-italian-origin-are-dreaming-of-becoming-pm-bandi-1139136',
 
-  // Files are silent copies in src/assets/video/; the sound is on Instagram.
+  // Files are in src/assets/video/, with their own sound.
   reels: [
-    { id: 'DfXQZULvYuz', url: reel('DfXQZULvYuz'), title: ['Nirmal turns saffron', 'నిర్మల్ గడ్డ కాషాయమయం'] },
-    { id: 'DfgXnl2SVip', url: reel('DfgXnl2SVip'), title: ['Walking with the crowd', 'జనంతో కలిసి అడుగులు'] },
-    { id: 'Dfb1E7wP4nv', url: reel('Dfb1E7wP4nv'), title: ['Faces of the march', 'పాదయాత్రలో ప్రజలు'] },
-    { id: 'DfSGHlbvKEJ', url: reel('DfSGHlbvKEJ'), title: ['The road fills up', 'జనసంద్రమైన రోడ్లు'] },
+    { id: 'DfXQZULvYuz', title: ['Nirmal turns saffron', 'నిర్మల్ గడ్డ కాషాయమయం'] },
+    { id: 'DfgXnl2SVip', title: ['Walking with the crowd', 'జనంతో కలిసి అడుగులు'] },
+    { id: 'Dfb1E7wP4nv', title: ['Faces of the march', 'పాదయాత్రలో ప్రజలు'] },
+    { id: 'DfSGHlbvKEJ', title: ['The road fills up', 'జనసంద్రమైన రోడ్లు'] },
   ],
 };

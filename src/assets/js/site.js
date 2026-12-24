@@ -66,12 +66,15 @@
   if (player) {
     var playerFrame = $('.player-frame', player);
     var lastButton = null;
-    var setLink = function (link, site) {
-      $$('[data-site]', link).forEach(function (s) { s.hidden = s.dataset.site !== site; });
+    var openPlayer = function () { // previews under the mouse stop, and the music steps back
+      if (AMR.preview) AMR.preview.stop();
+      if (!player.open && AMR.sound) AMR.sound.claim(true);
+      if (!player.open) player.showModal();
     };
     var closePlayer = function () { if (player.open) player.close(); };
     player.addEventListener('close', function () {
       playerFrame.textContent = '';
+      if (AMR.sound) AMR.sound.claim(false);
       if (lastButton) lastButton.focus();
     });
     player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
@@ -94,27 +97,26 @@
       $('.player-title', player).textContent = title;
       var link = $('.player-yt', player);
       link.href = 'https://www.youtube.com/' + (isShort ? 'shorts/' : 'watch?v=') + id;
-      setLink(link, 'youtube');
-      player.showModal();
+      link.hidden = false;
+      openPlayer();
     });
   }
 
-  /* Padayatra reels: silent local copies in the same player, with a link to the original for sound. */
+  /* His reels: local copies with their own sound, in the same player. */
   $$('[data-reel]').forEach(function (button) {
     button.addEventListener('click', function () {
       var video = document.createElement('video');
       video.src = button.dataset.reel;
-      video.controls = video.autoplay = video.muted = video.loop = video.playsInline = true;
+      video.controls = video.autoplay = video.playsInline = true;
+      if (AMR.sound) video.volume = AMR.sound.volume() || 0.8;
       var title = button.getAttribute('data-' + AMR.lang() + '-title');
       video.setAttribute('aria-label', title);
       lastButton = button;
       playerFrame.replaceChildren(video);
       player.classList.add('player-short');
       $('.player-title', player).textContent = title;
-      var link = $('.player-yt', player);
-      link.href = button.dataset.reelSource;
-      setLink(link, 'instagram');
-      player.showModal();
+      $('.player-yt', player).hidden = true;
+      openPlayer();
     });
   });
 
@@ -149,10 +151,12 @@
   /* TV: a playlist item, or the screen itself, plays on the big screen. */
   $$('.tv').forEach(function (tv) {
     var screen = $('.tv-screen', tv), title = $('[data-tv-title]', tv), date = $('[data-tv-date]', tv);
-    var items = $$('[data-tv]', tv), tvTabs = $$('[role="tab"]', tv);
+    var items = $$('[data-tv]', tv), tvTabs = $$('[role="tab"]', tv), claimed = false;
     function play(id, label) {
+      if (AMR.preview) AMR.preview.stop();
+      if (AMR.sound && !claimed) { claimed = true; AMR.sound.claim(true); }
       var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
       iframe.title = label;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
