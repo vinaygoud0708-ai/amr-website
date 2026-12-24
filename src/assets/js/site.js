@@ -126,6 +126,7 @@
     var videos = $$('video[data-loop]', group), pause = $('.march-pause', group);
     var saving = navigator.connection && navigator.connection.saveData;
     if (reduceMotion || saving || !('IntersectionObserver' in window)) return;
+    if (videos.length > 1 && window.innerWidth < 768) return; // four videos at once make a phone stutter: the photos stay, a tap plays the reel
     var stopped = false;
     var start = function (v) {
       if (!v.src) v.src = (window.innerWidth < 768 && v.dataset.loopPhone) || v.dataset.loop;

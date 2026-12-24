@@ -6,7 +6,7 @@
   if (!stage) return;
   var $ = function (s) { return stage.querySelector(s); };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var him = $('.stage-him'), crowd = $('.stage-crowd'), words = $('.stage-words'), name = $('.stage-name'), glow = $('.stage-glow');
+  var him = $('.stage-him'), photo = $('.stage-photo'), words = $('.stage-words'), name = $('.stage-name');
   var enter = $('.stage-enter'), inner = $('.stage-in');
   var HITS = [1.4, 2.2, 3.0], CAPTION = 3.9; // seconds: the drum hits in audio/theme.m4a. cinema.css uses the same times.
 
@@ -22,15 +22,15 @@
   }
 
   /* ---------- flags ---------- */
-  var cloth = AMR.cloth && AMR.cloth($('.stage-flag')), scale = 1, slow = 0;
+  var cloth = AMR.cloth && AMR.cloth($('.stage-flag')), scale = 1, slow = 0, posed = '', touched = 0;
   function flags(shift) {
     var bigW = small ? W * 1.9 : Math.max(W * 1.16, H * 1.75), bigH = small ? H * 0.86 : bigW * 0.62;
     var lotus = small ? 0.62 : 0.715; // where the lotus sits across the screen
     var hoist = phoneHim.h * 0.2, reach = phoneHim.h * 0.235;
     var fist = { x: phoneHim.x + phoneHim.w * 0.05 + shift.x, y: phoneHim.y + phoneHim.h * 0.005 + shift.y };
     return [
-      { x: W * lotus - bigW * 0.63 - mouse.x * 8, y: small ? -H * 0.16 : H * 0.36 - bigH * 0.54, w: bigW, h: bigH, amp: small ? 40 : W * 0.046, folds: small ? 8 : 13, speed: 0.55, sag: 0.05, light: light * 0.86, fade: 0.8, soft: 0.6 },
-      { x: fist.x - reach * Math.sin(LEAN), y: fist.y - reach * Math.cos(LEAN), w: hoist * 1.55, h: hoist, lean: LEAN, amp: hoist * 0.2, folds: 7.5, speed: 1.15, sag: 0.1, light: 0.25 + light * 0.85 },
+      { x: W * lotus - bigW * 0.63 - mouse.x * 8, y: small ? -H * 0.16 : H * 0.36 - bigH * 0.54, w: bigW, h: bigH, amp: small ? 40 : W * 0.046, folds: small ? 8 : 13, speed: 0.55, sag: 0.05, light: light, fade: 0.8, soft: 0.6, alpha: small ? 0.32 : 0.28 }, // faint: the public shows through
+      { x: fist.x - reach * Math.sin(LEAN), y: fist.y - reach * Math.cos(LEAN), w: hoist * 1.55, h: hoist, lean: LEAN, amp: hoist * 0.2, folds: 7.5, speed: 1.15, sag: 0.1, light: light * 1.05 },
     ];
   }
 
@@ -49,7 +49,7 @@
   }
   function burst(x, y, sparks, petals) {
     if (calm) return;
-    var k = small ? 0.45 : 1;
+    var k = small ? 0.3 : 1;
     for (var i = 0; i < sparks * k; i++) bits.push(spark({ x: x, y: y }));
     for (i = 0; i < petals * k; i++) bits.push(petal({ x: x, y: y }));
   }
@@ -83,6 +83,7 @@
       return b.y > -30;
     });
     pen.globalAlpha = 1;
+    if (small) return; // phones: only the bursts of the entrance
     var showPetals = !stage.classList.contains('pre');
     if (showPetals && calmPetals < (small ? 9 : 24) && Math.random() < 0.2) { var p = petal(); p.y = -30; bits.push(p); }
     if (calmSparks < (small ? 10 : 34) && Math.random() < 0.3) bits.push(spark());
@@ -90,37 +91,48 @@
 
   /* ---------- one frame ---------- */
   function render(ms) {
-    var dt = Math.min(0.05, (ms - last) / 1000 || 0.016);
-    if (last && ms - last > 26) slow++; else if (slow) slow -= 0.5;
+    var gap = small ? 60 : 26, dt = Math.min(0.05, (ms - last) / 1000 || 0.016);
+    if (last && ms - last > gap) slow++; else if (slow) slow -= 0.5;
     last = ms; clock += dt;
-    if (slow > 45 && scale > 0.6) { scale = Math.max(0.6, scale * 0.75); slow = 0; if (cloth) cloth.resize(scale); } // weaker device: fewer pixels
+    if (slow > 45 && scale > 0.5) { scale = Math.max(0.5, scale * 0.75); slow = 0; if (cloth) cloth.resize(scale); } // weaker device: fewer pixels
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 4); mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 4);
-    var target = stage.classList.contains('pre') ? 0.13 : 1;
-    if (began !== null) {
-      var s = (ms - began) / 1000, flash = 0;
-      [0].concat(HITS, CAPTION).forEach(function (h) { if (s >= h) flash = Math.max(flash, Math.exp(-(s - h) * 3.6)); });
-      target = 1 + flash * 1.1;
-      light += (target - light) * Math.min(1, dt * 14);
-      glow.style.opacity = 0.5 + flash * 0.5;
-      if (s > 9) { began = null; glow.style.opacity = ''; }
-    } else light += (target - light) * Math.min(1, dt * 3);
-    var shift = { x: -mouse.x * (small ? 0 : 20), y: scrolled * 0.1 - mouse.y * (small ? 0 : 6) };
+    var target = 1;
+    if (began !== null) { // the flag flares with each drum hit
+      var s = (ms - began) / 1000;
+      [0].concat(HITS, CAPTION).forEach(function (h) { if (s >= h) target = Math.max(target, 1 + 0.5 * Math.exp(-(s - h) * 3.6)); });
+      if (s > 9) began = null;
+    }
+    light += (target - light) * Math.min(1, dt * 12);
+    var shift = small ? { x: 0, y: 0 } : { x: -mouse.x * 20, y: scrolled * 0.1 - mouse.y * 6 };
+    if (!small) pose(shift);
+    if (cloth) cloth.draw(clock + 3, flags(shift), [W / 2 + mouse.x * W * 0.22, H * 0.42 + mouse.y * H * 0.15]);
+    if (!calm && (!small || bits.length)) drawAir(dt);
+  }
+  function pose(shift) { // the layers move only when the mouse or the page has moved
+    var key = mouse.x.toFixed(3) + mouse.y.toFixed(3) + scrolled;
+    if (key === posed) return;
+    posed = key;
     him.style.transform = 'translate3d(' + shift.x.toFixed(2) + 'px,' + shift.y.toFixed(2) + 'px,0)';
-    crowd.style.transform = 'translate3d(' + (-mouse.x * 11).toFixed(2) + 'px,' + (scrolled * 0.18).toFixed(2) + 'px,0) scale(1.05)';
+    photo.style.transform = 'translate3d(' + (-mouse.x * 9).toFixed(2) + 'px,' + (scrolled * 0.14).toFixed(2) + 'px,0) scale(1.03)';
     words.style.transform = 'translate3d(' + (-mouse.x * 34).toFixed(2) + 'px,' + (-scrolled * 0.12).toFixed(2) + 'px,0)';
     name.style.transform = 'rotateX(' + (mouse.y * 7).toFixed(2) + 'deg) rotateY(' + (-mouse.x * 9).toFixed(2) + 'deg)';
     var side = (mouse.x * 1.1).toFixed(1);
     if (name.dataset.side !== side) { name.dataset.side = side; name.style.setProperty('--side', side); }
-    if (cloth) cloth.draw(clock + 3, flags(shift), [W / 2 + mouse.x * W * 0.22, H * 0.42 + mouse.y * H * 0.15]);
-    if (!calm) drawAir(dt);
   }
-  function loop(ms) { frame = seen && !document.hidden && !calm ? requestAnimationFrame(loop) : 0; render(ms); }
+  function loop(ms) {
+    if (!seen || document.hidden || calm) { frame = 0; return; }
+    if (small && ms - touched < 160) { frame = 0; setTimeout(wake, 200); return; } // a phone gives all it has to the scroll
+    frame = requestAnimationFrame(loop);
+    if (small && last && ms - last < 30) return; // 30 frames a second is plenty for cloth
+    render(ms);
+  }
   function wake() { last = 0; if (!frame) frame = requestAnimationFrame(loop); }
 
   function fit() {
     measure();
-    if (cloth) { scale = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.25); cloth.resize(scale); }
-    airScale = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (cloth) { scale = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.25); cloth.resize(scale); }
+    airScale = small ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    posed = '';
     air.width = Math.round(W * airScale); air.height = Math.round(H * airScale);
     if (calm) requestAnimationFrame(render); else wake();
   }
@@ -170,7 +182,7 @@
     mouse.tx = ((e.clientX - r.left) / W - 0.5) * 2; mouse.ty = ((e.clientY - r.top) / H - 0.5) * 2;
   });
   stage.addEventListener('pointerleave', function () { mouse.tx = mouse.ty = 0; });
-  window.addEventListener('scroll', function () { scrolled = calm ? 0 : Math.min(window.scrollY, H); }, { passive: true });
+  window.addEventListener('scroll', function () { touched = performance.now(); scrolled = calm ? 0 : Math.min(window.scrollY, H); }, { passive: true });
   window.addEventListener('resize', fit);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) wake(); }).observe(stage);

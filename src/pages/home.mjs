@@ -63,12 +63,15 @@ const body = `
 <section class="stage" data-stage data-music-level="1" aria-labelledby="rise-name">
   <script>(function(s){try{if(!location.hash&&!sessionStorage.getItem('amr-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('pre')}catch(e){}})(document.currentScript.parentNode)</script>
   <div class="stage-in">
-    <picture><source media="(max-width: 767px)" srcset="img/flag-still-phone.webp"><img class="stage-still" src="img/flag-still.webp" width="1600" height="900" alt=""></picture>
+    <picture><source media="(max-width: 1023px) and (max-aspect-ratio: 5/6)" srcset="img/stage-phone.webp" width="1080" height="1620"><img class="stage-photo" src="img/stage-wide.webp" width="1905" height="1069" fetchpriority="high" alt=""></picture>
+    <div class="stage-dim" aria-hidden="true"></div>
+    <img class="stage-still" src="img/flag-still.webp" width="1600" height="900" alt="">
     <canvas class="stage-flag" aria-hidden="true"></canvas>
     <div class="stage-glow" aria-hidden="true"></div>
-    <picture><source media="(max-width: 767px)" srcset="img/crowd-phone.webp" width="900" height="814"><img class="stage-crowd" src="img/crowd-wide.webp" width="1920" height="1209" alt=""></picture>
-    <div class="stage-him"><span class="stage-pole" aria-hidden="true"></span><img src="img/him.webp" width="470" height="941" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy with his fist raised, waving the BJP flag before the padayatra crowd', 'పాదయాత్ర జనసంద్రం ముందు పిడికిలి బిగించి బీజేపీ జెండా ఎగురవేస్తున్న ఏలేటి మహేశ్వర్ రెడ్డి'])}></div>
+    <div class="stage-him"><span class="stage-pole" aria-hidden="true"></span><img src="img/him.webp" width="940" height="1882" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy at the front of the Maha Padayatra, his fist raised with the BJP flag, the public all around him', 'మహా పాదయాత్ర ముందు వరుసలో పిడికిలి బిగించి బీజేపీ జెండా ఎత్తిన ఏలేటి మహేశ్వర్ రెడ్డి, చుట్టూ జనసంద్రం'])}></div>
     <div class="stage-foot" aria-hidden="true"></div>
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage-flash" aria-hidden="true"></div>
     <canvas class="stage-air" aria-hidden="true"></canvas>
     <div class="stage-words">
       <h1 class="stage-name" id="rise-name">${[['Alleti', 'ఏలేటి'], ['Maheshwar', 'మహేశ్వర్'], ['Reddy', 'రెడ్డి']].map(nameWord).join(' ')}</h1>

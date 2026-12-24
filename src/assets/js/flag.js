@@ -1,6 +1,6 @@
 /* Waving BJP flags, drawn in 3D with WebGL. No library.
    AMR.cloth(canvas) returns { draw(time, flags, eye), resize(scale) }, or null when the browser cannot draw it.
-   A flag: { x, y: top of the hoist in CSS px, w, h, lean: pole angle, amp: fold depth px, folds, speed, sag, light, fade, soft }. */
+   A flag: { x, y: top of the hoist in CSS px, w, h, lean: pole angle, amp: fold depth px, folds, speed, sag, light, fade, soft, alpha }. */
 (function () {
   'use strict';
   window.AMR = window.AMR || {};
@@ -32,7 +32,7 @@
 
   var FRAGMENT = [
     'precision mediump float;',
-    'uniform sampler2D tex; uniform vec3 mood;', // light, fade to dark at the foot, softness
+    'uniform sampler2D tex; uniform vec4 mood;', // light, fading out towards the foot, softness, transparency
     'varying vec2 uv; varying vec3 face; varying vec2 at;',
     'void main() {',
     '  vec3 n = normalize(face); if (n.z < 0.) n = -n;',
@@ -41,9 +41,8 @@
     '  float sheen = pow(max(dot(n, normalize(vec3(-.38, -.3, .9))), 0.), 26.) * .2;',
     '  vec3 c = texture2D(tex, uv, mood.z).rgb;',
     '  c = c * light + sheen * vec3(1., .88, .66);',
-    '  float edge = 1. - .5 * smoothstep(.45, 1.35, length(at * vec2(.9, .8)));',
-    '  float foot = 1. - mood.y * smoothstep(-.1, .95, at.y);',
-    '  gl_FragColor = vec4(c * mood.x * mix(1., edge * foot, step(.001, mood.y)), 1.);',
+    '  float a = mood.w * (1. - mood.y * smoothstep(-.5, .35, at.y));',
+    '  gl_FragColor = vec4(min(c * mood.x, 1.) * a, a);',
     '}'].join('\n');
 
   function program(gl) {
@@ -87,14 +86,14 @@
   }
 
   AMR.cloth = function (canvas) {
-    var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    var gl = canvas.getContext('webgl', { alpha: true, antialias: window.innerWidth >= 768, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) return null;
     var p;
     try { p = program(gl); } catch (e) { return null; }
     var at = {};
     ['origin', 'size', 'middle', 'eye', 'wave', 'time', 'lean', 'mood'].forEach(function (n) { at[n] = gl.getUniformLocation(p, n); });
 
-    var NX = 90, NY = 34, verts = [], index = [];
+    var NX = window.innerWidth < 768 ? 48 : 90, NY = window.innerWidth < 768 ? 18 : 34, verts = [], index = [];
     for (var j = 0; j <= NY; j++) for (var i = 0; i <= NX; i++) verts.push(i / NX, j / NY);
     for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) {
       var q = j * (NX + 1) + i;
@@ -131,7 +130,7 @@
         gl.uniform2f(at.size, f.w, f.h);
         gl.uniform4f(at.wave, f.amp, f.folds, f.speed, f.sag);
         gl.uniform1f(at.lean, f.lean || 0);
-        gl.uniform3f(at.mood, f.light, f.fade || 0, f.soft || 0);
+        gl.uniform4f(at.mood, f.light, f.fade || 0, f.soft || 0, f.alpha === undefined ? 1 : f.alpha);
         gl.drawElements(gl.TRIANGLES, index.length, gl.UNSIGNED_SHORT, 0);
       });
     };

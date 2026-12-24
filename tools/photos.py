@@ -5,7 +5,7 @@ Crop boxes are fractions of the original: (left, top, right, bottom).
 Camera metadata is not copied into the output files.
 """
 from pathlib import Path
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "AMR Photos"
@@ -123,21 +123,12 @@ def main():
             resize(c, min(w, c.width)).save(OUT / "events" / f"{name}-{w}.webp", quality=78, method=6)
         print(f'"{name}": [{c.width}, {c.height}],')
 
-    # Opening scene: him cut just above the fist (the pole and flag are drawn live) and the padayatra crowd, lit saffron
-    if (SRC / "hero" / "fg-wide.png").exists():
-        import numpy as np
-        him = np.array(Image.open(SRC / "hero" / "fg-wide.png").convert("RGBA"))
-        him[:459, :, 3] = 0
-        Image.fromarray(him).crop((239, 459, 709, 1400)).save(OUT / "him.webp", quality=90, alpha_quality=95, method=6)
-        grey = Image.open(SRC / "social" / "pad-crowd.jpg").convert("L")
-        ink = np.array([[4, 12, 30], [96, 22, 6], [226, 84, 10], [255, 196, 96]], float)
-        for name, box, size, blur in (("crowd-wide", (0, 330, 1080, 1010), (1920, 1209), 0.8), ("crowd-phone", (120, 330, 960, 1090), (900, 814), 0.6)):
-            g = ImageOps.autocontrast(grey.crop(box).resize(size, Image.LANCZOS), cutoff=1).filter(ImageFilter.GaussianBlur(blur))
-            v = (np.asarray(g, float) / 255) ** 1.35
-            y = np.linspace(0, 1, size[1])[:, None]
-            rgb = np.stack([np.interp(v, [0, 0.38, 0.75, 1], ink[:, c]) for c in range(3)], -1) * (1 - 0.62 * np.clip((y - 0.35) / 0.65, 0, 1))[..., None]
-            alpha = np.repeat(np.clip((y - 0.02) / 0.34, 0, 1) ** 1.3 * 255, size[0], 1)
-            Image.fromarray(np.dstack([rgb, alpha]).astype("uint8"), "RGBA").save(OUT / f"{name}.webp", quality=74, method=6)
+    # Opening scene. The three pictures in AMR Photos/hero were prepared by hand from his padayatra reel and photo:
+    # him-2x (cut out above the fist; about 20 frames of the reel merged for sharpness), stage-phone and stage-wide (the public around him)
+    for name, quality in (("him-2x", 84), ("stage-phone", 78), ("stage-wide", 80)):
+        src = SRC / "hero" / f"{name}.png"
+        if src.exists():
+            Image.open(src).save(OUT / f"{name.removesuffix('-2x')}.webp", quality=quality, alpha_quality=92, method=6)
 
     # Covers for the padayatra reels (content/padayatra.mjs), 4:5
     (OUT / "reels").mkdir(exist_ok=True)

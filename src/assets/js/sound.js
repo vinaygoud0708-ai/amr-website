@@ -70,7 +70,6 @@
     level(0.3); show(); refresh();
   }
   dock.hidden = false;
-  window.addEventListener('scroll', function () { dock.classList.toggle('dock-small', window.scrollY > 320); }, { passive: true }); // phones: only the icon
   slider.value = Math.round(volume * 100);
   slider.addEventListener('input', function () {
     volume = slider.value / 100; store.set('amr-volume', volume);

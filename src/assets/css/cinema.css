@@ -13,19 +13,25 @@
 .home .lang button[aria-pressed="true"] { background: var(--saffron); color: var(--navy-deep); }
 .home .menu-button { border-color: rgb(255 255 255 / 0.55); background: transparent; }
 
-/* ---------- the stage ---------- */
-.stage { --h: clamp(34rem, calc(100svh - 7.25rem), 64rem); position: relative; height: var(--h); overflow: hidden; background: #050C1A; color: var(--white); isolation: isolate; }
+/* ---------- the stage ----------
+   --hh, --hx, --hb: his height, left edge and foot. The upright photo is placed by the same numbers, so he covers himself in it exactly. */
+.stage { --h: clamp(34rem, calc(100svh - 7.25rem), 64rem); --hh: calc(var(--h) * 0.84); --hb: 0px; --hx: calc(50% - var(--hh) * 0.218); position: relative; height: var(--h); overflow: hidden; background: #050C1A; color: var(--white); isolation: isolate; }
 .stage-in { position: absolute; inset: 0; }
-.stage-still, .stage-flag, .stage-air { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage-still { object-fit: cover; }
+.stage-photo, .stage-still, .stage-flag, .stage-air { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.stage-photo { object-fit: cover; object-position: 50% 8%; }
+.stage-dim, .stage-shade, .stage-flash { position: absolute; inset: 0; }
+.stage-dim { background: radial-gradient(calc(var(--h) * 0.62) calc(var(--h) * 0.74) at calc(var(--hx) + var(--hh) * 0.25) 48%, rgb(5 12 26 / 0.06) 30%, rgb(5 12 26 / 0.38)); }
+.stage-still { object-fit: cover; opacity: 0.24; }
+.stage:has(.stage-flag.on) .stage-still { display: none; }
 .stage-flag { opacity: 0; transition: opacity 0.7s; }
 .stage-flag.on { opacity: 1; }
-.stage-glow { position: absolute; left: 37%; top: 40%; width: calc(var(--h) * 1.5); aspect-ratio: 1; margin: calc(var(--h) * -0.75) 0 0 calc(var(--h) * -0.75); background: radial-gradient(closest-side, rgb(255 196 110 / 0.62), rgb(255 140 40 / 0.22) 48%, transparent); mix-blend-mode: screen; opacity: 0.5; }
-.stage-crowd { position: absolute; inset: auto 0 0 -2%; width: 104%; max-width: none; height: 62%; object-fit: cover; object-position: 50% 0; }
-.stage-him { position: absolute; left: calc(37% - var(--h) * 0.21); bottom: 0; height: 84%; aspect-ratio: 470 / 941; will-change: transform; }
-.stage-him img { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 0 28px rgb(255 160 60 / 0.35)); }
+.stage-glow { position: absolute; left: calc(var(--hx) + var(--hh) * 0.27); bottom: calc(var(--hb) + var(--hh) * 0.1); width: calc(var(--hh) * 1.05); height: calc(var(--hh) * 1.05); margin-left: calc(var(--hh) * -0.525); background: radial-gradient(closest-side, rgb(255 236 200 / 0.75), rgb(255 190 110 / 0.34) 46%, transparent); }
+.stage-him { position: absolute; left: var(--hx); bottom: var(--hb); height: var(--hh); aspect-ratio: 470 / 941; }
+.stage-him img { position: relative; width: 100%; height: 100%; }
 .stage-pole { position: absolute; left: 4.4%; bottom: 98.6%; width: 1.7%; height: 25.5%; border-radius: 99px 99px 0 0; transform: rotate(-30deg); transform-origin: 50% 100%; background: linear-gradient(90deg, #6d4a2a, #e2bd8d 38%, #a87a4c 62%, #4c3119); }
-.stage-foot { position: absolute; inset: 44% 0 0; background: linear-gradient(to top, #050C1A 3%, rgb(5 12 26 / 0.86) 26%, rgb(5 12 26 / 0.34) 62%, transparent); }
+.stage-foot { position: absolute; inset: 48% 0 0; background: linear-gradient(to top, #050C1A 2%, rgb(5 12 26 / 0.82) 24%, rgb(5 12 26 / 0.3) 62%, transparent); }
+.stage-shade { background: #03060F; opacity: 0; }
+.stage-flash { background: radial-gradient(75% 75% at 50% 45%, #FFF3DC, #FF9A2A 70%); opacity: 0; pointer-events: none; }
 .stage-air { pointer-events: none; }
 .stage-logo { position: absolute; z-index: 3; top: clamp(1rem, 2vw, 2rem); right: var(--gutter); width: clamp(5rem, 8vw, 8.25rem); height: auto; }
 
@@ -45,16 +51,13 @@ html[lang="te"] .stage-caption > span { padding-block: 0.34em 0.04em; line-heigh
 /* Waiting for the visitor: a dark flag, his outline, two choices */
 .stage-enter { display: none; position: absolute; z-index: 4; inset: auto 0 clamp(4rem, 13%, 8rem); flex-direction: column; align-items: center; gap: 0.75rem; }
 .stage.pre .stage-enter { display: flex; }
-.stage-enter .button { min-height: 4.25rem; padding-inline: 2.25rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem); font-weight: 750; box-shadow: 0 0 0 0 rgb(255 107 0 / 0.55); }
+.stage-enter .button { min-height: 4.25rem; padding-inline: 2.25rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem); font-weight: 750; position: relative; }
+.stage-enter .button::after { content: ""; position: absolute; inset: -1.5px; border: 3px solid var(--saffron); border-radius: 6px; pointer-events: none; }
 .stage-enter .button .icon { width: 1.75rem; height: 1.75rem; }
 .stage-silent { min-height: 2.75rem; padding: 0 1rem; border: 0; background: none; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
-.stage.pre .stage-words { visibility: hidden; }
+.stage.pre .stage-words { opacity: 0.001; } /* painted ahead, so the entrance starts without a stumble */
 body:has(.stage.pre) .dock { display: none; }
-.stage.pre .stage-still { filter: brightness(0.16); }
-.stage.pre .stage-crowd { opacity: 0.22; }
-.stage.pre .stage-him img { filter: brightness(0.13) drop-shadow(0 0 20px rgb(255 130 30 / 0.5)); }
-.stage.pre .stage-pole { filter: brightness(0.25); }
-.stage.pre .stage-glow { opacity: 0.22; }
+.stage.pre .stage-shade { opacity: 0.8; }
 .stage.pre .stage-in { cursor: pointer; }
 .stage::before, .stage::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; height: 8%; background: #000; transform: scaleY(0); transition: transform 1s 0.25s cubic-bezier(0.7, 0, 0.2, 1); pointer-events: none; }
 .stage::before { top: 0; transform-origin: top; }
@@ -68,16 +71,16 @@ html[lang="te"] .stage-after p { line-height: 1.7; }
 .stage-after .actions { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stage-enter .button { animation: call 1.8s ease-out infinite; }
-  @keyframes call { to { box-shadow: 0 0 0 1.5rem rgb(255 107 0 / 0); } }
+  .stage-enter .button::after { animation: call 1.8s ease-out infinite; }
+  @keyframes call { to { transform: scale(1.14, 1.5); opacity: 0; } }
 
   .stage.go .stage-in { animation: pull 2.4s cubic-bezier(0.1, 0.75, 0.2, 1) both, shake 0.4s 1.4s, shake 0.4s 2.2s, shake 0.4s 3s, shake 0.5s 3.9s; }
   @keyframes pull { from { scale: 1.26; } to { scale: 1; } }
   @keyframes shake { 0%, 100% { translate: 0 0; } 12% { translate: -12px 9px; } 30% { translate: 10px -7px; } 50% { translate: -7px 5px; } 72% { translate: 4px -3px; } }
-  .stage.go .stage-him img { animation: lit 0.5s both; }
-  @keyframes lit { from { filter: brightness(0.13); } 30% { filter: brightness(1.9); } to { filter: brightness(1) drop-shadow(0 0 28px rgb(255 160 60 / 0.35)); } }
-  .stage.go .stage-crowd { animation: crowd-up 1.6s both; }
-  @keyframes crowd-up { from { opacity: 0.22; } }
+  .stage.go .stage-shade { animation: lights 0.3s both; }
+  @keyframes lights { from { opacity: 0.8; } to { opacity: 0; } }
+  .stage.go .stage-flash { animation: flash 0.7s ease-out, flash 0.5s 1.4s ease-out, flash 0.5s 2.2s ease-out, flash 0.5s 3s ease-out, flash 0.8s 3.9s ease-out; }
+  @keyframes flash { from { opacity: 0.6; } to { opacity: 0; } }
   .stage.go .stage-word { animation: slam 0.36s 1.1s both cubic-bezier(0.6, 0, 0.9, 0.55); }
   .stage.go .stage-word:nth-child(2) { animation-delay: 1.9s; }
   .stage.go .stage-word:nth-child(3) { animation-delay: 2.7s; }
@@ -163,20 +166,19 @@ html[lang="te"].home .epic, html[lang="te"] .home .epic { font-size: clamp(2.5re
 /* ---------- phones and tablets ---------- */
 @media (max-width: 1023px) {
   .stage-after .wrap { grid-template-columns: minmax(0, 1fr); }
-  .stage-him { left: calc(40% - var(--h) * 0.21); }
 }
 @media (max-width: 767px) {
-  .stage { --h: clamp(30rem, calc(100svh - 10.25rem), 46rem); }
-  .stage-him { left: calc(43% - var(--h) * 0.175); bottom: 13%; height: 70%; }
-  .stage-crowd { height: 66%; }
-  .stage-glow { left: 45%; }
+  .stage { --h: clamp(30rem, calc(100svh - 10.25rem), 46rem); --hh: calc(var(--h) * 0.7); --hb: calc(var(--h) * 0.13); }
   .stage-foot { inset: 50% 0 0; background: linear-gradient(to top, #050C1A 22%, rgb(5 12 26 / 0.8) 48%, transparent); }
   .stage-logo { width: 4.75rem; }
   .stage-words { padding: 0 0.5rem 1.25rem; }
   .stage-name { font-size: min(15vw, 7rem); white-space: normal; }
   html[lang="te"] .stage-name { font-size: min(19.5vw, 9rem); line-height: 1.06; }
   .stage-word:first-child { display: table; margin-inline: auto; }
-  .stage-caption, html[lang="te"] .stage-caption { font-size: min(6.4vw, 2.5rem); }
+  .stage-caption { font-size: min(5vw, 2rem); }
+  .stage-caption > span { padding-inline: 1.4em; }
+  html[lang="te"] .stage-caption { font-size: min(6.4vw, 2.5rem); }
+  html[lang="te"] .stage-caption > span { padding-inline: 2.1em; }
   .stage-enter { bottom: 15%; }
   .stage-after .button { flex: 1 1 100%; min-height: 3.5rem; }
   .home .epic { font-size: clamp(2.5rem, 12.5vw, 5rem); }
@@ -186,6 +188,32 @@ html[lang="te"].home .epic, html[lang="te"] .home .epic { font-size: clamp(2.5re
   .wall-panel .vplay { right: 0.625rem; bottom: auto; top: 0.625rem; }
   .wall-panel .wall-text { padding-right: 0.875rem; }
   .wall .march-pause { display: none; }
+}
+/* Upright screens: the photo itself, with him lit in front of himself */
+@media (max-width: 1023px) and (max-aspect-ratio: 5/6) {
+  .stage { --hx: calc(45% - var(--hh) * 0.25); }
+  .stage-photo { inset: auto auto calc(var(--hb) - var(--hh) * 0.0478) calc(var(--hx) - var(--hh) * 0.254); width: calc(var(--hh) * 1.1477); height: calc(var(--hh) * 1.7216); object-fit: fill; }
+}
+@media (max-width: 767px) and (max-aspect-ratio: 5/6) {
+  .stage { --hh: max(calc(var(--h) * 0.7), 92vw); --hx: calc(43% - var(--hh) * 0.25); }
+}
+@media (min-width: 541px) and (max-width: 767px) and (max-aspect-ratio: 5/6) {
+  .stage { --h: clamp(30rem, calc(100svh - 10.25rem), 64rem); }
+}
+
+/* Phones: the same page with the costly effects left out, so it scrolls smoothly */
+@media (max-width: 767px) {
+  main > section:not(.stage) { content-visibility: auto; contain-intrinsic-size: auto 50rem; }
+  .home .epic, .march-screen, .fight-row > li, .crowd > li, .march-photos > li, .march-reels > li { animation: none; }
+  .ring.ready li { -webkit-box-reflect: unset; }
+  .ring .shot { box-shadow: 0 0 0 3px #F3C878; }
+  .fight-shot { box-shadow: none; }
+  .home .epic { text-shadow: 0 0.016em 0 #A63E00, 0 0.032em 0 #8A3300, 0 0.048em 0 #6E2800; }
+  .word-side { text-shadow: 0 0.014em 0 #9A3800, 0 0.028em 0 #863000, 0 0.042em 0 #702700, 0 0.056em 0 #591E00, 0 0.1em 0.14em rgb(0 0 0 / 0.7); }
+  .stage.go .stage-in { animation: shake 0.4s 1.4s, shake 0.4s 2.2s, shake 0.4s 3s, shake 0.5s 3.9s; }
+  .stage-word { will-change: transform; }
+  .stage.go .stage-word { animation-name: slam-light; }
+  @keyframes slam-light { from { opacity: 0; scale: 1.7; } 30% { opacity: 1; } 82% { scale: 0.955; } to { opacity: 1; scale: 1; } }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
   .stage { --h: max(31rem, calc(100svh - 7.25rem)); }
