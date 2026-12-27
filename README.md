@@ -10,8 +10,8 @@ YouTube uploads from his channel.
 
 | To change | Edit |
 |---|---|
-| Opening scene: the flag, his cut-out, the crowd, the entrance | `src/pages/home.mjs`, `src/assets/js/stage.js`, `src/assets/js/flag.js`, `src/assets/css/cinema.css`, `src/assets/img/bjp-flag.svg`, `him.webp`, `stage-phone.webp` (upright screens), `stage-wide.webp`. How faint the big flag is: `alpha` in `stage.js` |
-| Opening music | replace `src/assets/audio/theme.m4a`, or edit and run `python tools/theme.py path/to/ffmpeg`. Drum hits at 1.4, 2.2, 3.0 and 3.9 seconds match the name and caption |
+| Opening film and its still pictures | `src/assets/video/opening.mp4` (wide), `opening-phone.mp4` (upright), `src/assets/img/opening.webp`, `opening-phone.webp`. Real footage only, slowed to 48%, from his full Maha Padayatra video (YouTube `cZLMrpXiyGc`): 1:33:00 crowd and flag, 47:27 him with the flags, 1:33:01 and 1:40:28 him waving. Timing: `src/assets/js/stage.js`, `src/assets/css/cinema.css` |
+| Opening song | `src/assets/audio/theme.m4a`: 66 seconds of his campaign song (YouTube `8rn6qcBY9vQ`, from 0:10). The drums come in at 5.03 seconds, when he appears; the words of his name land on the next beats. A new song needs new times in `cinema.css` and `LOOP` in `sound.js` |
 | Sound button, music level, videos that play under the mouse | `src/assets/js/sound.js` |
 | Poster caption and text, the fight, public service, causes, campaigns, Assembly sessions, journey | `content/leader.mjs` |
 | Maha Padayatra section: text, reels, background loop | `content/padayatra.mjs` (video files in `src/assets/video/`) |

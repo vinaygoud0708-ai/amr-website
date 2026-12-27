@@ -12,7 +12,7 @@
   function live() { return wanted && allowed(); }
 
   /* ---------- music ---------- */
-  var file = document.body.dataset.music, LOOP = [4.4, 42.8]; // the part after the opening repeats
+  var file = document.body.dataset.music, LOOP = [5.025, 65.326]; // his campaign song: the 24 bars from where the drums come in repeat
   var context = null, gain = null, buffer = null, loading = null, source = null;
   var busy = 0;      // videos with sound now playing
   var place = 1;     // music level for the part of the page on screen
@@ -104,7 +104,7 @@
       asked = false;
       set(true);
       var started = false;
-      var go = function (ok) { if (started) return; started = true; play(); if (ok) music(0); };
+      var go = function (ok) { if (started) return; started = true; Promise.resolve(play()).then(function () { if (ok) music(0); }); }; // the song starts with the first moving picture
       ready().then(go);
       setTimeout(function () { if (!started) { started = true; play(); ready().then(function (ok) { if (ok) music(LOOP[0]); }); } }, 2500);
     },

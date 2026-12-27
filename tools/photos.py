@@ -123,13 +123,6 @@ def main():
             resize(c, min(w, c.width)).save(OUT / "events" / f"{name}-{w}.webp", quality=78, method=6)
         print(f'"{name}": [{c.width}, {c.height}],')
 
-    # Opening scene. The three pictures in AMR Photos/hero were prepared by hand from his padayatra reel and photo:
-    # him-2x (cut out above the fist; about 20 frames of the reel merged for sharpness), stage-phone and stage-wide (the public around him)
-    for name, quality in (("him-2x", 84), ("stage-phone", 78), ("stage-wide", 80)):
-        src = SRC / "hero" / f"{name}.png"
-        if src.exists():
-            Image.open(src).save(OUT / f"{name.removesuffix('-2x')}.webp", quality=quality, alpha_quality=92, method=6)
-
     # Covers for the padayatra reels (content/padayatra.mjs), 4:5
     (OUT / "reels").mkdir(exist_ok=True)
     for f in (SRC / "social").glob("reel-*.jpg"):
