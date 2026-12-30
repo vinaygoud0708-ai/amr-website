@@ -57,7 +57,7 @@ const fightItem = (f) => {
 };
 
 const body = `
-<section class="stage" data-stage data-music-level="1" aria-labelledby="rise-name">
+<section class="stage" data-stage aria-labelledby="rise-name">
   <script>(function(s){try{if(!location.hash&&!sessionStorage.getItem('amr-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('pre')}catch(e){}})(document.currentScript.parentNode)</script>
   <div class="stage-in">
     <picture><source media="(max-width: 1023px) and (max-aspect-ratio: 5/6)" srcset="img/opening-phone.webp" width="720" height="960"><img class="stage-still" src="img/opening.webp" width="1920" height="1080" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy waves to the people walking with him at the Maha Padayatra in Nirmal, flower petals on every head', 'నిర్మల్ మహా పాదయాత్రలో వెంట నడుస్తున్న ప్రజలకు అభివాదం చేస్తున్న ఏలేటి మహేశ్వర్ రెడ్డి, అందరిపై పూల వర్షం'])}></picture>
@@ -83,12 +83,12 @@ const body = `
   </div>
 </div></div>
 
-<section class="fight" id="fight" data-music-level="0.6" aria-labelledby="fight-title"><div class="wrap">
+<section class="fight" id="fight" aria-labelledby="fight-title"><div class="wrap">
   <h2 class="epic" id="fight-title">${t(fight.title)}</h2>
   <ol class="fight-row">${fight.items.map(fightItem).join('')}</ol>
 </div></section>
 
-<section class="march" data-music-level="0.35" aria-labelledby="march-title">
+<section class="march" aria-labelledby="march-title">
   <div class="march-screen" data-full="${padayatra.sound}" data-focus="52% 35%">
     <img src="img/events/pad-march-1280.webp" srcset="img/events/pad-march-640.webp 640w, img/events/pad-march-1280.webp 1280w, img/events/pad-march-1920.webp 1905w" sizes="(max-width: 767px) 180vw, 100vw" width="1905" height="1069" loading="lazy" decoding="async" ${attr('alt', ['He walks at the front of the padayatra holding a flag, with the crowd filling the street behind', 'జెండా చేతబట్టి పాదయాత్ర ముందు వరుసలో నడుస్తున్న ఆయన, వెనుక వీధి నిండా జనం'])}>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-loop="${padayatra.loop.wide}" data-loop-phone="${padayatra.loop.phone}"></video>
@@ -115,7 +115,7 @@ const body = `
   </div>
 </section>
 
-<section class="leaders" data-music-level="0.35" aria-labelledby="leaders-title">
+<section class="leaders" aria-labelledby="leaders-title">
   <div class="wrap"><h2 class="epic" id="leaders-title">${t(leaders.title)}</h2></div>
   <div class="ring" data-ring role="group" ${attr('aria-label', ['Photos with national leaders', 'జాతీయ నాయకులతో ఫొటోలు'])}>
     <ul>${leaders.photos.map((f) => `<li style="--ar:${(photo(f).size[0] / photo(f).size[1]).toFixed(3)}">${photoButton(f, '(max-width: 767px) 80vw, 720px')}</li>`).join('')}</ul>
@@ -126,7 +126,7 @@ const body = `
   </div>
 </section>
 
-<section class="people" data-music-level="0.35" aria-labelledby="people-title">
+<section class="people" aria-labelledby="people-title">
   <div class="wrap"><h2 class="epic" id="people-title">${t(people.title)}</h2></div>
   <div class="wall">
     <ul>${people.wall.map(wallPanel).join('')}</ul>
@@ -143,7 +143,7 @@ const body = `
   </div>
 </section>
 
-<section class="serve" data-music-level="0" aria-labelledby="serve-title"><div class="wrap">
+<section class="serve" aria-labelledby="serve-title"><div class="wrap">
   <div class="serve-head"><h2 id="serve-title">${t(service.title)}</h2><p class="lead">${t(service.lead)}</p></div>
   <div class="serve-grid">
     <article class="serve-main">${eventImg(service.main.photo, '(max-width: 1023px) 94vw, 56vw')}

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/assets/js/core.js';
 
-const { ticketId, normaliseTicket, cleanPhone, checkFiles, whatsappLink, dateLimits, createStore } = globalThis.AMR;
+const { ticketId, normaliseTicket, cleanPhone, checkFiles, whatsappLink, dateLimits, createStore, soundAt, songAt } = globalThis.AMR;
 const day = new Date(2026, 11, 23);
 
 test('ticket ID uses prefix, year-month and five clear characters', () => {
@@ -57,4 +57,23 @@ test('store saves and finds tickets, and survives blocked storage', () => {
   const blocked = createStore({ getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } });
   assert.equal(blocked.save({ id: 'PD-2612-4F7KX' }), false);
   assert.equal(blocked.find('PD-2612-4F7KX').id, 'PD-2612-4F7KX');
+});
+
+test('sound follows the picture: full on screen, falling as it is scrolled away, silent by half way', () => {
+  assert.equal(soundAt(1), 1);
+  assert.equal(soundAt(0.95), 1);
+  const steps = [0.9, 0.8, 0.7, 0.6].map(soundAt);
+  steps.reduce((before, now) => { assert.ok(now < before && now > 0, `${now} after ${before}`); return now; }, 1);
+  for (const share of [0.5, 0.3, 0, -2]) assert.equal(soundAt(share), 0);
+});
+
+test('the song comes back in step with the film, near where it stopped, inside the part that repeats', () => {
+  const loop = [5.025, 65.326], film = 60.301 / 4;
+  for (const last of [0, 5.03, 20, 41.7, 65.3]) for (const at of [0, 3, 5.03, 9.9, 15.07]) {
+    const song = songAt(at, last, loop);
+    assert.ok(song >= loop[0] && song < loop[1], `${song} is outside the loop`);
+    const off = (((song - at) % film) + film) % film;
+    assert.ok(Math.min(off, film - off) < 1e-6, `film ${at}, song ${song}`);
+  }
+  assert.ok(Math.abs(songAt(6, 37, loop) - (6 + 2 * film)) < 1e-6);
 });

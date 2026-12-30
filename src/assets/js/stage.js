@@ -46,7 +46,7 @@
       ending = setTimeout(function () { stage.classList.remove('go'); }, 9000);
     });
   }
-  AMR.stage = { play: play, atTop: function () { return window.scrollY < stage.clientHeight * 0.6; } };
+  AMR.stage = { play: play, time: function () { return film.currentTime || 0; } };
 
   if (stage.classList.contains('pre')) {
     var start = function (sound) {

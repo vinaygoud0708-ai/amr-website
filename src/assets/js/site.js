@@ -66,7 +66,7 @@
   if (player) {
     var playerFrame = $('.player-frame', player);
     var lastButton = null;
-    var openPlayer = function () { // previews under the mouse stop, and the music steps back
+    var openPlayer = function () { // previews under the mouse stop, and the song steps back
       if (AMR.preview) AMR.preview.stop();
       if (!player.open && AMR.sound) AMR.sound.claim(true);
       if (!player.open) player.showModal();
@@ -152,16 +152,16 @@
   /* TV: a playlist item, or the screen itself, plays on the big screen. */
   $$('.tv').forEach(function (tv) {
     var screen = $('.tv-screen', tv), title = $('[data-tv-title]', tv), date = $('[data-tv-date]', tv);
-    var items = $$('[data-tv]', tv), tvTabs = $$('[role="tab"]', tv), claimed = false;
+    var items = $$('[data-tv]', tv), tvTabs = $$('[role="tab"]', tv);
     function play(id, label) {
       if (AMR.preview) AMR.preview.stop();
-      if (AMR.sound && !claimed) { claimed = true; AMR.sound.claim(true); }
       var iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1';
       iframe.title = label;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       screen.replaceChildren(iframe);
+      if (AMR.sound) AMR.sound.follow(iframe); // scrolled away, it fades and pauses
     }
     $('[data-tv-first]', tv).addEventListener('click', function (e) {
       play(e.currentTarget.dataset.tvFirst, e.currentTarget.getAttribute('data-' + AMR.lang() + '-title'));

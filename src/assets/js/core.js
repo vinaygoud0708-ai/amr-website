@@ -76,6 +76,22 @@
     };
   }
 
+  /** Loudness (0 to 1) for the share of the picture still on screen: full at first, then falling fast, silent at half. */
+  function soundAt(share) {
+    var x = Math.min(1, Math.max(0, (share - 0.5) / 0.42));
+    return x * x;
+  }
+
+  /** Where to pick the song up when the film returns: on the film's own beat, close to where the song stopped.
+      The repeating part of the song is exactly four times as long as the film. */
+  function songAt(film, last, loop) {
+    var round = (loop[1] - loop[0]) / 4;
+    var at = film + Math.round((last - film) / round) * round;
+    while (at < loop[0]) at += round;
+    while (at >= loop[1]) at -= round;
+    return at;
+  }
+
   root.AMR = {
     ticketId: ticketId,
     normaliseTicket: normaliseTicket,
@@ -83,6 +99,8 @@
     checkFiles: checkFiles,
     whatsappLink: whatsappLink,
     dateLimits: dateLimits,
-    createStore: createStore
+    createStore: createStore,
+    soundAt: soundAt,
+    songAt: songAt
   };
 })(globalThis);
