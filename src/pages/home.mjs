@@ -58,7 +58,7 @@ const fightItem = (f) => {
 
 const body = `
 <section class="stage" data-stage aria-labelledby="rise-name">
-  <script>(function(s){try{if(!location.hash&&!sessionStorage.getItem('amr-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('pre')}catch(e){}})(document.currentScript.parentNode)</script>
+  <script>(function(s){try{if(!location.hash&&!sessionStorage.getItem('amr-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)s.classList.add('pre')}catch(e){}s.addEventListener('click',function(e){if(window.AMR&&AMR.stage)return;var b=e.target.closest('[data-enter]');s.dataset.pressed=b?b.dataset.enter:'sound'})})(document.currentScript.parentNode)</script>
   <div class="stage-in">
     <picture><source media="(max-width: 1023px) and (max-aspect-ratio: 5/6)" srcset="img/opening-phone.webp" width="720" height="960"><img class="stage-still" src="img/opening.webp" width="1920" height="1080" fetchpriority="high" ${attr('alt', ['Alleti Maheshwar Reddy waves to the people walking with him at the Maha Padayatra in Nirmal, flower petals on every head', 'నిర్మల్ మహా పాదయాత్రలో వెంట నడుస్తున్న ప్రజలకు అభివాదం చేస్తున్న ఏలేటి మహేశ్వర్ రెడ్డి, అందరిపై పూల వర్షం'])}></picture>
     <video class="stage-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-wide="video/opening.mp4" data-upright="video/opening-phone.mp4"></video>

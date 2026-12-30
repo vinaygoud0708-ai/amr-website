@@ -57,10 +57,12 @@
     };
     var leave = function () { if (window.scrollY > 90) start(false); };
     var waiting = setTimeout(function () { start(false); }, 20000);
-    enter.querySelector('[data-enter="sound"]').addEventListener('click', function () { start(true); });
-    enter.querySelector('[data-enter="silent"]').addEventListener('click', function () { if (AMR.sound) AMR.sound.set(false); start(false); });
+    var choose = function (sound) { if (!sound && AMR.sound) AMR.sound.set(false); start(sound); };
+    enter.querySelector('[data-enter="sound"]').addEventListener('click', function () { choose(true); });
+    enter.querySelector('[data-enter="silent"]').addEventListener('click', function () { choose(false); });
     window.addEventListener('scroll', leave, { passive: true });
     if (!calm) { if (document.readyState === 'complete') load(); else window.addEventListener('load', load); } // ready before the button is pressed
+    if (stage.dataset.pressed) choose(stage.dataset.pressed === 'sound'); // pressed before this script arrived (the page keeps note)
   }
   inner.addEventListener('click', function () { // the picture itself starts the opening with sound
     if (stage.classList.contains('pre')) enter.querySelector('[data-enter="sound"]').click();
